@@ -19,10 +19,6 @@ export const personalInfo = {
   github: 'https://github.com/Sujitapatel11',
   githubUser: 'Sujitapatel11',
   linkedin: 'https://www.linkedin.com/in/suji57/',
-  whatsapp: 'https://wa.me/9779815280946',
-  phone: '+9779815280946',
-  phoneDisplay: '+977 9815280946',
-  phoneCall: 'tel:+9779815280946',
   resume: '/resume.pdf',
 };
 
