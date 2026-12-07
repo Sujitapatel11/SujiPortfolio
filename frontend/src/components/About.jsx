@@ -138,7 +138,7 @@ export default function About() {
                     Education
                   </p>
                   <p className="text-sm font-semibold leading-5 text-text-main">B.Tech CSE</p>
-                  <p className="text-xs leading-relaxed text-text-secondary">Parul University (2023 — Present)</p>
+                  <p className="text-xs leading-relaxed text-text-secondary">Parul University (2023 — 2026)</p>
                 </div>
               </div>
 
