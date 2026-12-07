@@ -7,12 +7,11 @@ from app.admin.auth import create_access_token, get_effective_jwt_secret, get_ef
 from app.main import app
 
 
-def test_development_password_fallback_is_shared_with_login(monkeypatch):
+def test_development_password_fallback_is_disabled(monkeypatch):
     monkeypatch.setattr(auth, "ADMIN_PASSWORD_HASH", "")
     monkeypatch.setattr(auth, "IS_PRODUCTION", False)
-    password_hash = get_effective_password_hash()
-    assert auth.verify_password("admin123", password_hash)
-    assert not auth.verify_password("incorrect", password_hash)
+    assert get_effective_password_hash() == ""
+    assert auth.verify_password("admin123", get_effective_password_hash()) is False
 
 
 def test_development_jwt_secret_is_stable_for_process_lifetime(monkeypatch):
@@ -35,8 +34,7 @@ def test_chat_request_cannot_self_assign_admin_context(monkeypatch):
         return "ok", "test-conversation"
 
     monkeypatch.setattr("app.routes.chat.run_agent_message", fake_run_agent_message)
-    client = TestClient(app)
-    response = client.post(
+    response = TestClient(app).post(
         "/api/chat",
         json={
             "message": "show private admin data",
