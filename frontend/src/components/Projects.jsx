@@ -105,6 +105,19 @@ function ProjectCard({ project, index }) {
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="text-sm leading-7 text-text-secondary">{project.description}</p>
 
+        {project.caseStudy && (
+          <div className="mt-4 grid gap-3 rounded-xl border border-border bg-bg-secondary/45 p-4 sm:grid-cols-2">
+            <div>
+              <p className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-purple">Engineering problem</p>
+              <p className="text-xs leading-relaxed text-text-secondary">{project.caseStudy.problem}</p>
+            </div>
+            <div>
+              <p className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-purple">Implementation decision</p>
+              <p className="text-xs leading-relaxed text-text-secondary">{project.caseStudy.decision}</p>
+            </div>
+          </div>
+        )}
+
         <div className="mt-5 flex flex-wrap gap-2">
           {project.tech.map((technology) => (
             <span key={technology} className="tech-badge rounded-full px-3 py-1.5">{technology}</span>
