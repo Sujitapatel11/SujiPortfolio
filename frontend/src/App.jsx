@@ -8,7 +8,6 @@ import Stats from './components/Stats';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
-import EngineeringLab from './components/EngineeringLab';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -43,7 +42,6 @@ function PublicPortfolio() {
         <About />
         <Skills />
         <Projects />
-        <EngineeringLab />
         <Experience />
         <Contact />
       </main>
