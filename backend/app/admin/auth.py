@@ -24,20 +24,18 @@ logger = logging.getLogger("sujis_world.auth")
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 security = HTTPBearer()
 
-# One process-local key keeps development tokens verifiable for the lifetime
-# of the process. Production must always provide JWT_SECRET_KEY.
+# Keep development tokens verifiable for this process lifetime without
+# introducing a predictable or publicly documented fallback credential.
 _DEV_JWT_SECRET = secrets.token_urlsafe(48)
-_DEV_PASSWORD_HASH = "$2b$12$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW"
 
 
 def get_effective_password_hash() -> str:
-    """Return configured credentials; allow the documented fallback only in development."""
+    """Return the configured password hash; never ship a default admin password."""
     if ADMIN_PASSWORD_HASH:
         return ADMIN_PASSWORD_HASH
     if IS_PRODUCTION:
         raise RuntimeError("ADMIN_PASSWORD_HASH must be configured in production.")
-    logger.warning("Using the development-only admin password fallback. Never use it in production.")
-    return _DEV_PASSWORD_HASH
+    return ""
 
 
 def get_effective_jwt_secret() -> str:
@@ -51,6 +49,8 @@ def get_effective_jwt_secret() -> str:
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
+    if not hashed_password:
+        return False
     return pwd_context.verify(plain_password, hashed_password)
 
 
