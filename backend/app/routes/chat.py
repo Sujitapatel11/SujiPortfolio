@@ -20,7 +20,6 @@ class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=4000, example="What services does Sujita offer?")
     conversation_id: Optional[str] = Field(None, max_length=128, example="conv_12345")
     # Kept for backwards compatibility only. The server never trusts this flag.
-    is_admin_context: Optional[bool] = Field(False, exclude=True)
 
 
 class ChatResponse(BaseModel):
