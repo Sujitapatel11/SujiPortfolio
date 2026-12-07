@@ -150,7 +150,7 @@ export default function About() {
                   <p className="font-mono text-[10px] text-text-muted uppercase tracking-wider">
                     Core Specialization
                   </p>
-                  <p className="text-sm font-semibold leading-5 text-text-main">Scalable Backends & AI</p>
+                  <p className="text-sm font-semibold leading-5 text-text-main">Backend Systems & Applied AI</p>
                   <p className="break-words text-xs leading-relaxed text-text-secondary">
                     FastAPI, Django, pgvector RAG, PostgreSQL, Redis
                   </p>
