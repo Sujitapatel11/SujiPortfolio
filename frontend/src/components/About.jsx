@@ -123,7 +123,7 @@ export default function About() {
                   </span>
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-text-secondary sm:text-sm">
-                  Full-Stack & Applied AI
+                  Backend & Applied AI
                 </p>
               </div>
             </div>
