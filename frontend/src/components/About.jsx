@@ -193,7 +193,7 @@ export default function About() {
                 }}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-bg-secondary px-3 py-2.5 text-center text-xs font-medium text-brand-purple transition-all hover:border-brand-purple/40 hover:bg-brand-purple/10"
               >
-                <span>View All 28 Technology Logos</span>
+                <span>View Technical Skills</span>
                 <ArrowRight size={13} />
               </a>
             </div>
