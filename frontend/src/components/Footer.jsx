@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, MessageSquare, Phone } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
 export default function Footer() {
@@ -22,24 +22,6 @@ export default function Footer() {
 
         {/* Direct Action Links */}
         <div className="flex items-center gap-2">
-          <a
-            href={personalInfo.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 border border-border transition-all"
-            aria-label="WhatsApp"
-            title="WhatsApp: +977 9815280946"
-          >
-            <MessageSquare size={16} />
-          </a>
-          <a
-            href={personalInfo.phoneCall}
-            className="w-9 h-9 rounded-xl flex items-center justify-center text-brand-purple hover:text-brand-purple hover:bg-brand-purple/10 border border-border transition-all"
-            aria-label="Call"
-            title="Call: +977 9815280946"
-          >
-            <Phone size={16} />
-          </a>
           <a
             href={personalInfo.github}
             target="_blank"
