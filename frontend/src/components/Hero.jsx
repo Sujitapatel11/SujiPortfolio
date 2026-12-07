@@ -6,8 +6,7 @@ import {
   Linkedin,
   Terminal,
   Sparkles,
-  Phone,
-  MessageSquare,
+  Download,
   Server,
   Cpu,
   Layers,
@@ -91,8 +90,7 @@ export default function Hero() {
                 <span className="h-px w-12 bg-border-accent" />
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight text-text-main">
-                Engineering Ideas into{' '}
-                <span className="text-gradient block sm:inline">Experiences.</span>
+                {personalInfo.headline}
               </h1>
             </motion.div>
 
@@ -126,34 +124,18 @@ export default function Hero() {
               {personalInfo.description}
             </motion.p>
 
-            {/* Terminal-style status element */}
-            <motion.div
+            <motion.p
               variants={fadeUp}
               initial="hidden"
               animate="visible"
               custom={0.3}
-              className="rounded-xl bg-bg-secondary/90 border border-border p-3.5 font-mono text-xs space-y-1.5 shadow-inner"
+              className="max-w-xl border-l-2 border-brand-purple/50 pl-4 text-sm leading-relaxed text-text-secondary"
             >
-              <div className="flex items-center justify-between text-text-muted pb-1 border-b border-border text-[11px]">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-brand-purple" />
-                  <span className="w-2 h-2 rounded-full bg-amber-400" />
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span className="ml-1 text-text-secondary">suji-core ~ status</span>
-                </span>
-                <span className="text-brand-violet text-[10px]">PORTFOLIO</span>
-              </div>
-              <div className="text-text-secondary">
-                <span className="text-brand-purple">$</span> suji.inspect()
-              </div>
-              <div className="text-text-muted pl-3 text-[11px] leading-relaxed">
-                &#10140; <span className="text-brand-violet font-semibold">Focus:</span> Backend development, data modelling, applied AI
-                <br />
-                &#10140; <span className="text-emerald-400 font-semibold">Integrations:</span> FastAPI &#8226; Django &#8226; LangChain &#8226; React
-              </div>
-            </motion.div>
+              <span className="font-semibold text-text-main">Engineering focus:</span>{' '}
+              Python APIs, PostgreSQL data modelling, authentication boundaries, and practical AI integrations.
+            </motion.p>
 
-            {/* Action Buttons: WhatsApp, Call, Projects, Links */}
+            {/* Recruiter-first actions */}
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -169,39 +151,24 @@ export default function Hero() {
                 }}
                 className="btn-primary"
               >
-                Explore Projects
+                View engineering work
                 <ArrowRight size={15} />
               </a>
-
-              {/* Direct WhatsApp CTA */}
               <a
-                href={personalInfo.whatsapp}
+                href={personalInfo.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ghost inline-flex items-center gap-2 border-emerald-500/40 text-emerald-400 hover:text-emerald-300 hover:border-emerald-400"
-                title="Chat directly on WhatsApp"
+                className="btn-ghost inline-flex items-center gap-2"
               >
-                <MessageSquare size={15} className="text-emerald-400" />
-                WhatsApp
+                Resume PDF
+                <Download size={15} />
               </a>
-
-              {/* Direct Phone Call CTA */}
-              <a
-                href={personalInfo.phoneCall}
-                className="btn-ghost inline-flex items-center gap-2 text-brand-lavender hover:text-white"
-                title="Call Sujita directly"
-              >
-                <Phone size={14} className="text-brand-purple" />
-                Call
-              </a>
-
-              {/* Social links */}
-              <div className="flex items-center gap-2 ml-auto sm:ml-0">
+              <div className="flex items-center gap-2">
                 <a
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-bg-card border border-border text-text-secondary hover:text-text-main hover:border-brand-violet/50 transition-colors"
+                  className="p-2.5 rounded-xl bg-bg-card border border-border text-text-secondary hover:text-text-main hover:border-brand-purple/50 transition-colors"
                   aria-label="GitHub Profile"
                   title="GitHub Profile"
                 >
@@ -212,7 +179,7 @@ export default function Hero() {
                     href={personalInfo.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-bg-card border border-border text-text-secondary hover:text-text-main hover:border-brand-violet/50 transition-colors"
+                    className="p-2.5 rounded-xl bg-bg-card border border-border text-text-secondary hover:text-text-main hover:border-brand-purple/50 transition-colors"
                     aria-label="LinkedIn Profile"
                     title="LinkedIn Profile"
                   >
