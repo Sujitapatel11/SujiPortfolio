@@ -9,8 +9,6 @@ import {
   CheckCircle2,
   ArrowUpRight,
   Terminal,
-  Phone,
-  MessageSquare,
   AlertCircle,
   Loader2,
 } from 'lucide-react';
@@ -18,24 +16,6 @@ import { personalInfo } from '../data/portfolio';
 import { submitInquiry } from '../api/inquiries';
 
 const contactCards = [
-  {
-    label: 'WhatsApp',
-    value: personalInfo.phoneDisplay,
-    icon: MessageSquare,
-    href: personalInfo.whatsapp,
-    isExternal: true,
-    accentClass: 'text-emerald-400',
-    tag: 'Instant Chat',
-  },
-  {
-    label: 'Direct Call',
-    value: personalInfo.phoneDisplay,
-    icon: Phone,
-    href: personalInfo.phoneCall,
-    isExternal: false,
-    accentClass: 'text-brand-purple',
-    tag: 'Telephone',
-  },
   {
     label: 'Email',
     value: personalInfo.email,
@@ -175,7 +155,7 @@ export default function Contact() {
               </div>
               <h3 className="text-xl font-bold text-text-main">Message received</h3>
               <p className="text-xs sm:text-sm text-text-secondary max-w-md mx-auto leading-relaxed">
-                Thank you for reaching out! {status.emailSent ? 'Your inquiry was saved and an email notification was sent to Sujita.' : 'Your inquiry was saved, but the email notification could not be confirmed. Please use the direct email or WhatsApp links below.'}
+                Thank you for reaching out! {status.emailSent ? 'Your inquiry was saved and an email notification was sent to Sujita.' : 'Your inquiry was saved, but the email notification could not be confirmed. Please use the inquiry form or email.'}
               </p>
               <div className="pt-3">
                 <button
@@ -206,14 +186,6 @@ export default function Contact() {
                   <div className="flex-1">
                     <p className="font-semibold">{status.error}</p>
                     <div className="mt-1 flex items-center gap-3">
-                      <a
-                        href={personalInfo.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline text-emerald-400 font-mono text-[11px]"
-                      >
-                        Message on WhatsApp &#10140;
-                      </a>
                       <a
                         href={`mailto:${personalInfo.email}`}
                         className="underline text-brand-lavender font-mono text-[11px]"
