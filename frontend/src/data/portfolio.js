@@ -1,6 +1,7 @@
 /**
  * SUJI — Portfolio Data
- * Single source of truth for all portfolio content.
+ * Source of truth for portfolio profile, project, and experience content.
+ * Technical skills are maintained centrally in skillsData.js.
  * Derived from actual repository data and backend profile.py.
  * No fabricated metrics, projects, or experience.
  */
@@ -196,39 +197,6 @@ export const engineeringTopics = [
 ];
 
 /* Skills — verified technical proficiencies */
-export const skillCategories = [
-  {
-    category: 'Programming',
-    skills: ['Python', 'Java', 'JavaScript', 'C++', 'C'],
-    icon: 'code',
-  },
-  {
-    category: 'Backend',
-    skills: ['Django', 'FastAPI', 'Node.js', 'REST APIs'],
-    icon: 'server',
-  },
-  {
-    category: 'Frontend',
-    skills: ['React', 'HTML5', 'CSS3', 'Tailwind CSS'],
-    icon: 'layout',
-  },
-  {
-    category: 'Databases',
-    skills: ['PostgreSQL', 'MongoDB', 'Redis'],
-    icon: 'database',
-  },
-  {
-    category: 'AI / ML',
-    skills: ['Machine Learning', 'NLP', 'Scikit-learn', 'TensorFlow', 'LLM Integration'],
-    icon: 'cpu',
-  },
-  {
-    category: 'DevOps',
-    skills: ['Git', 'GitHub', 'Docker', 'Vercel', 'Railway'],
-    icon: 'git',
-  },
-];
-
 /* Experience / Timeline — distinguish education from independent product work */
 export const experience = [
   {
