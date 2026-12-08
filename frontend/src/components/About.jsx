@@ -14,33 +14,8 @@ import {
   MessageSquare,
   ArrowRight,
 } from 'lucide-react';
-import {
-  SiPython,
-  SiJavascript,
-  SiTypescript,
-  SiCplusplus,
-  SiC,
-  SiReact,
-  SiHtml5,
-  SiTailwindcss,
-  SiFastapi,
-  SiDjango,
-  SiNodedotjs,
-  SiPostman,
-  SiPostgresql,
-  SiMongodb,
-  SiRedis,
-  SiTensorflow,
-  SiLangchain,
-  SiScikitlearn,
-  SiDocker,
-  SiVercel,
-  SiRailway,
-  SiGit,
-  SiGithub,
-} from 'react-icons/si';
-import { FaJava, FaCss3Alt } from 'react-icons/fa6';
-import { personalInfo, skillCategories } from '../data/portfolio';
+import { personalInfo } from '../data/portfolio';
+import { skillOverviewCategories } from '../data/skillsData';
 
 const categoryIcons = {
   code: Code2,
@@ -49,38 +24,6 @@ const categoryIcons = {
   database: Database,
   cpu: Cpu,
   git: GitBranch,
-};
-
-const skillLogoMap = {
-  Python: { icon: SiPython, color: '#3776AB' },
-  Java: { icon: FaJava, color: '#ED8B00' },
-  JavaScript: { icon: SiJavascript, color: '#F7DF1E' },
-  TypeScript: { icon: SiTypescript, color: '#3178C6' },
-  'C++': { icon: SiCplusplus, color: '#00599C' },
-  C: { icon: SiC, color: '#A8B9CC' },
-  Django: { icon: SiDjango, color: '#2BA977' },
-  FastAPI: { icon: SiFastapi, color: '#009688' },
-  'Node.js': { icon: SiNodedotjs, color: '#5FA04E' },
-  'REST APIs': { icon: SiPostman, color: '#FF6C37' },
-  React: { icon: SiReact, color: '#61DAFB' },
-  HTML5: { icon: SiHtml5, color: '#E34F26' },
-  HTML: { icon: SiHtml5, color: '#E34F26' },
-  CSS3: { icon: FaCss3Alt, color: '#1572B6' },
-  CSS: { icon: FaCss3Alt, color: '#1572B6' },
-  'Tailwind CSS': { icon: SiTailwindcss, color: '#06B6D4' },
-  PostgreSQL: { icon: SiPostgresql, color: '#4169E1' },
-  MongoDB: { icon: SiMongodb, color: '#47A248' },
-  Redis: { icon: SiRedis, color: '#FF4438' },
-  'Machine Learning': { icon: SiTensorflow, color: '#FF6F00' },
-  NLP: { icon: SiLangchain, color: '#2DD4BF' },
-  'Scikit-learn': { icon: SiScikitlearn, color: '#F7931E' },
-  TensorFlow: { icon: SiTensorflow, color: '#FF6F00' },
-  'LLM Integration': { icon: SiLangchain, color: '#2DD4BF' },
-  Git: { icon: SiGit, color: '#F05032' },
-  GitHub: { icon: SiGithub, color: '#FFFFFF' },
-  Docker: { icon: SiDocker, color: '#2496ED' },
-  Vercel: { icon: SiVercel, color: '#FFFFFF' },
-  Railway: { icon: SiRailway, color: '#76618F' },
 };
 
 export default function About() {
@@ -201,7 +144,7 @@ export default function About() {
 
           {/* Categorized Skills Grid with Official SVG Logos */}
           <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
-            {skillCategories.map((cat, i) => {
+            {skillOverviewCategories.map((cat, i) => {
               const CategoryIcon = categoryIcons[cat.icon] || Code2;
               return (
                 <motion.div
@@ -225,14 +168,13 @@ export default function About() {
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     {cat.skills.map((skill) => {
-                      const logoMeta = skillLogoMap[skill];
-                      const SkillIcon = logoMeta ? logoMeta.icon : Code2;
-                      const brandColor = logoMeta ? logoMeta.color : '#76618F';
+                      const SkillIcon = skill.icon || Code2;
+                      const brandColor = skill.brandColor || '#76618F';
                       return (
                         <span
-                          key={skill}
+                          key={skill.name}
                           className="group/item inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-xl border border-border/80 bg-bg-secondary px-2.5 py-1.5 font-mono text-xs leading-4 text-text-main shadow-sm transition-all hover:border-brand-violet/50 hover:bg-bg-tertiary"
-                          title={`${skill} (Official Technology)`}
+                          title={`${skill.name} (Official Technology)`}
                         >
                           <SkillIcon
                             size={14}
@@ -240,7 +182,7 @@ export default function About() {
                             className="flex-shrink-0 group-hover/item:scale-110 transition-transform"
                             aria-hidden="true"
                           />
-                          <span>{skill}</span>
+                          <span>{skill.name}</span>
                         </span>
                       );
                     })}
