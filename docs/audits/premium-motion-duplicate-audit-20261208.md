@@ -22,13 +22,15 @@ The implementation should enhance these existing elements instead of creating pa
 
 ## Duplicate / redundancy findings
 
-### Confirmed duplicated data model
+### Resolved: duplicated skills data model
 
-- `frontend/src/data/portfolio.js` exports a `skillCategories` array with `category / skills / icon` fields.
-- `frontend/src/data/skillsData.js` independently exports another `skillCategories` array with `id / name` fields and a separate `skillsList`.
-- `About.jsx` imports the former; `Skills.jsx` imports the latter.
+- `skillsData.js` is now the canonical source for category metadata and the detailed `skillsList` records.
+- `skillOverviewCategories` is derived from those same records for the About overview; it is not separately maintained data.
+- `portfolio.js` no longer exports a second `skillCategories` array.
+- `Skills.jsx` retains the interactive filter / carousel; `About.jsx` now renders the same canonical technologies with their existing icon and brand colour.
+- The About overview now reflects all seven canonical categories. Skills that previously existed only in the About-only list (for example generic NLP / LLM Integration labels) are no longer independently asserted; add them to the canonical list only when they represent concrete, supportable skills.
 
-They are not exact duplicates: About groups named technologies for a static overview, while Skills defines filter IDs and a richer interactive list. They overlap conceptually, so changes can drift, but each currently serves a different UI contract. Do not consolidate blindly; either derive the About overview from the canonical skills list in a later data-model refactor, or explicitly document why both representations remain.
+This is a data-model cleanup, not a deletion of the Skills section or a visual redesign.
 
 ### Likely orphaned 3D prototype group — verify before deletion
 
