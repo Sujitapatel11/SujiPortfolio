@@ -40,9 +40,20 @@ function ProjectCard({ project, index }) {
     <motion.article
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -3, rotateX: 0.8, rotateY: -0.8 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.38, delay: index * 0.06 }}
-      className="surface-card flex min-w-0 h-full flex-col overflow-hidden"
+      onMouseMove={(event) => {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.style.setProperty('--card-pointer-x', `${event.clientX - bounds.left}px`);
+        event.currentTarget.style.setProperty('--card-pointer-y', `${event.clientY - bounds.top}px`);
+      }}
+      onMouseLeave={(event) => {
+        event.currentTarget.style.removeProperty('--card-pointer-x');
+        event.currentTarget.style.removeProperty('--card-pointer-y');
+      }}
+      style={{ transformStyle: 'preserve-3d' }}
+      className="surface-card project-depth-card flex min-w-0 h-full flex-col overflow-hidden"
     >
       <div className="flex flex-col gap-3 border-b border-border px-5 py-5 sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
