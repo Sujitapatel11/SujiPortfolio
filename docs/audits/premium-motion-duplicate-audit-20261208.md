@@ -74,6 +74,26 @@ Do not reinsert the section automatically. If the diagram is desired later, plac
 
 On the audited PR #37 base, `Navbar.jsx` contains hard-coded phone-number text in WhatsApp / Call title attributes, while the current `personalInfo` object in `portfolio.js` does not define the referenced `whatsapp` and `phoneCall` fields. This can expose a number in the DOM and leave those links without valid destinations. Fix this separately with a privacy-preserving contact-link approach; do not expose the number in visible text, title, or aria-label.
 
+### Active portfolio versus legacy 3D prototype
+
+The distinction is about which code is actually rendered by the public website—not which files look newer.
+
+**Active public portfolio**
+- `frontend/src/App.jsx` defines the live route `/` and renders `Navbar`, `Hero`, `Stats`, `About`, `Skills`, `Projects`, `Experience`, `Contact`, and `Footer`.
+- The active hero is `components/Hero.jsx`, which uses the workspace / portrait presentation and CSS depth treatment.
+- `components/WorkspaceScene.jsx` is the current workspace illustration. It is an SVG / DOM visual, not the old full-screen WebGL world.
+- This is the implementation that should be enhanced and preserved.
+
+**Legacy immersive prototype**
+- `components/SceneCanvas.jsx` is a separate full-screen Three.js / React Three Fiber experience with six zones: Origin, Workshop, AI Lab, Gallery, Office, and Contact.
+- `components/UIOverlay.jsx`, `lib/JourneyController.jsx`, `lib/cameraPath.js`, `data/zones.js`, and `scenes/*` support that separate six-zone experience.
+- Repository code-reference search shows the SceneCanvas / UIOverlay / JourneyController / cameraPath group only references itself internally and is not imported by the active `App.jsx` route. README references to the old zones are documentation, not runtime usage.
+- `components/HeroCanvas.jsx` is another separate avatar Canvas. Its only code-search reference is its own file; it is not the active hero. It imports `AvatarCore.jsx`.
+- `AvatarCore.jsx` is also imported by `scenes/Origin.jsx`, so it belongs to the legacy prototype dependency group.
+
+**Recommendation**
+Treat the immersive world and standalone avatar canvas as archived experiments, not as active portfolio features. Do not mix their old navigation, global wheel/touch handlers, styling, or scene code into the public page. For now, keep the files in the repository and mark them as legacy; deleting them is a separate cleanup after a full dependency and history review. The new premium hero should be a small optional visual integrated into the existing `Hero.jsx`, not a revival of the six-zone world.
+
 ## Visual enhancement plan
 
 Add / refine the following in the public portfolio while preserving all existing copy and behavior:
