@@ -3,28 +3,11 @@ import { motion } from 'framer-motion';
 import SectionHeading from './SectionHeading';
 import {
   GraduationCap,
-  Code2,
   Server,
-  Layout,
-  Database,
-  Cpu,
-  GitBranch,
-  MapPin,
-  Mail,
   MessageSquare,
   ArrowRight,
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
-import { skillOverviewCategories } from '../data/skillsData';
-
-const categoryIcons = {
-  code: Code2,
-  server: Server,
-  layout: Layout,
-  database: Database,
-  cpu: Cpu,
-  git: GitBranch,
-};
 
 export default function About() {
   return (
@@ -36,7 +19,7 @@ export default function About() {
           accent="Core Foundation"
         />
 
-        <div className="grid min-w-0 grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(260px,0.82fr)_minmax(0,1.55fr)] lg:gap-6">
+        <div className="mx-auto grid w-full max-w-2xl min-w-0 grid-cols-1 items-stretch gap-5">
           {/* Profile Summary Card */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -142,55 +125,6 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Categorized Skills Grid with Official SVG Logos */}
-          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
-            {skillOverviewCategories.map((cat, i) => {
-              const CategoryIcon = categoryIcons[cat.icon] || Code2;
-              return (
-                <motion.div
-                  key={cat.category}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: i * 0.04 }}
-                  className="surface-card group min-w-0 rounded-2xl p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-purple/35 sm:p-5"
-                >
-                  <div className="mb-4 flex min-w-0 items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-bg-secondary border border-border group-hover:scale-105 transition-transform">
-                      <CategoryIcon size={16} className="text-brand-purple" />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-bold leading-5 text-text-main">{cat.category}</h3>
-                      <span className="font-mono text-[10px] text-text-muted">
-                        Official Stack
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {cat.skills.map((skill) => {
-                      const SkillIcon = skill.icon || Code2;
-                      const brandColor = skill.brandColor || '#76618F';
-                      return (
-                        <span
-                          key={skill.name}
-                          className="group/item inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-xl border border-border/80 bg-bg-secondary px-2.5 py-1.5 font-mono text-xs leading-4 text-text-main shadow-sm transition-all hover:border-brand-violet/50 hover:bg-bg-tertiary"
-                          title={`${skill.name} (Official Technology)`}
-                        >
-                          <SkillIcon
-                            size={14}
-                            style={{ color: brandColor }}
-                            className="flex-shrink-0 group-hover/item:scale-110 transition-transform"
-                            aria-hidden="true"
-                          />
-                          <span>{skill.name}</span>
-                        </span>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
         </div>
       </div>
     </section>
