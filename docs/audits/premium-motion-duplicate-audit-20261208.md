@@ -28,7 +28,7 @@ The implementation should enhance these existing elements instead of creating pa
 - `frontend/src/data/skillsData.js` independently exports another `skillCategories` array with `id / name` fields and a separate `skillsList`.
 - `About.jsx` imports the former; `Skills.jsx` imports the latter.
 
-These are two category definitions serving adjacent portfolio sections. Consolidate into one canonical data model only after mapping the About and Skills display needs. Do not blindly delete either export.
+They are not exact duplicates: About groups named technologies for a static overview, while Skills defines filter IDs and a richer interactive list. They overlap conceptually, so changes can drift, but each currently serves a different UI contract. Do not consolidate blindly; either derive the About overview from the canonical skills list in a later data-model refactor, or explicitly document why both representations remain.
 
 ### Likely orphaned 3D prototype group — verify before deletion
 
