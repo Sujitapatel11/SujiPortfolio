@@ -23,7 +23,15 @@ export default function Experience() {
         {/* Timeline */}
         <div className="relative pl-8 sm:pl-10">
           {/* Vertical line with gradient glow */}
-          <div className="absolute left-3 sm:left-4 top-2 bottom-2 w-0.5 bg-brand-violet/40" />
+          <motion.div
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: 'top' }}
+            className="absolute left-3 sm:left-4 top-2 bottom-2 w-0.5 bg-brand-violet/40"
+            aria-hidden="true"
+          />
 
           <div className="space-y-6">
             {experience.map((item, i) => {
