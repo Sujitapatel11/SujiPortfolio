@@ -11,6 +11,7 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import PointerSpotlight from './components/PointerSpotlight';
 import ChatDrawer from './components/ChatDrawer';
 import { AdminAuthProvider } from './admin/AdminAuthContext';
 
@@ -35,6 +36,7 @@ function PublicPortfolio() {
   return (
     <div className="relative min-h-screen bg-bg-primary text-text-main transition-colors duration-200">
       <div className="ambient-glow" />
+      <PointerSpotlight />
       <Navbar />
       <main className="relative z-10">
         <Hero />
