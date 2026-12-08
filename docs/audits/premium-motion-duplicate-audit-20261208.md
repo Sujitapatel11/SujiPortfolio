@@ -1,0 +1,108 @@
+# SujiPortfolio visual upgrade and duplicate audit
+
+Date: 2026-12-08
+Audit base: `audit/recruiter-first-portfolio-20261207` (PR #37 head)
+Implementation branch: `feat/sujiportfolio-premium-motion-20261208`
+
+## Scope and safety
+
+This audit targets the public React portfolio only. Existing content, project facts, routes, Ask Suji, admin access, backend APIs, database, deployment configuration, and project business logic must remain unchanged. Visual enhancements are additive. No production deployment or merge is part of this work.
+
+## Existing foundations to reuse
+
+- React 18, Tailwind CSS, Framer Motion, GSAP, Three.js, React Three Fiber, Drei, and postprocessing are already dependencies in `frontend/package.json`.
+- The public page is assembled in `frontend/src/App.jsx`.
+- The current hero is `Hero.jsx`, with the portrait / workspace switch and `WorkspaceScene.jsx`.
+- The current muted-plum / lavender design tokens and reduced-motion rules live in `frontend/src/index.css`.
+- Projects already use animated cards, preview tabs, case-study content, expandable notes, and project-specific preview components.
+- Skills already has a draggable 3D-style carousel.
+- Stats and Experience already use Framer Motion reveal animations.
+
+The implementation should enhance these existing elements instead of creating parallel sections or installing more animation packages.
+
+## Duplicate / redundancy findings
+
+### Confirmed duplicated data model
+
+- `frontend/src/data/portfolio.js` exports a `skillCategories` array with `category / skills / icon` fields.
+- `frontend/src/data/skillsData.js` independently exports another `skillCategories` array with `id / name` fields and a separate `skillsList`.
+- `About.jsx` imports the former; `Skills.jsx` imports the latter.
+
+These are two category definitions serving adjacent portfolio sections. Consolidate into one canonical data model only after mapping the About and Skills display needs. Do not blindly delete either export.
+
+### Likely orphaned 3D prototype group — verify before deletion
+
+The active public `App.jsx` on the audit base imports `Hero`, `Stats`, `About`, `Skills`, `Projects`, `Experience`, `Contact`, and `Footer`. It does not import the old immersive scene components.
+
+Potentially orphaned files / group:
+- `components/HeroCanvas.jsx`
+- `components/SceneCanvas.jsx`
+- `components/UIOverlay.jsx`
+- `components/AvatarCore.jsx`
+- `lib/JourneyController.jsx`
+- `lib/cameraPath.js`
+- `data/zones.js`
+- `scenes/*`
+- `lib/faceMesh.js` (used by AvatarCore)
+
+The group has internal dependencies (for example, AvatarCore is used by the older scene prototype), so treat it as one legacy experiment. It is not safe to delete individual files based only on the public App entry point. Check dynamic imports, tests, routes, and any alternate entry points first.
+
+### Likely inactive public section
+
+- `components/EngineeringLab.jsx` uses `engineeringTopics` from `portfolio.js`.
+- The PR #37 public `App.jsx` does not import EngineeringLab.
+- The component contains an architecture overview diagram, but the recruiter-first PR intentionally removed this section from the public landing flow.
+
+Do not reinsert the section automatically. If the diagram is desired later, place a project-specific, source-accurate architecture visual inside the relevant case study rather than restoring the entire old section.
+
+### Styling overlap to review
+
+- `.glow-card` and `.surface-card` both provide card surfaces, borders, shadows, and hover treatment. They are similar but not identical; inspect usages before merging.
+- `.section-label` is declared in more than one CSS layer / block. The later declaration appears to refine letter spacing, so consolidate carefully.
+- There are two reduced-motion media blocks: one global rule and one hero-cube-specific rule. These have different scopes and should not be removed as duplicates without combining their declarations.
+- `.text-gradient` and `.text-gradient-purple` intentionally share a compatibility selector; preserve compatibility unless all usages are migrated.
+
+### Not considered duplicates
+
+- `react-icons` and `lucide-react` serve different existing icon usages. Removing either would be a broad refactor.
+- Project preview components are intentionally project-specific and should not be collapsed into one generic preview.
+- `WorkspaceScene.jsx` is the active 2D workspace illustration; it is not interchangeable with the legacy WebGL avatar.
+
+## Functional / privacy issue spotted
+
+On the audited PR #37 base, `Navbar.jsx` contains hard-coded phone-number text in WhatsApp / Call title attributes, while the current `personalInfo` object in `portfolio.js` does not define the referenced `whatsapp` and `phoneCall` fields. This can expose a number in the DOM and leave those links without valid destinations. Fix this separately with a privacy-preserving contact-link approach; do not expose the number in visible text, title, or aria-label.
+
+## Visual enhancement plan
+
+Add / refine the following in the public portfolio while preserving all existing copy and behavior:
+1. Optional lazy-loaded 3D hero view (do not replace portrait or workspace views).
+2. Low-poly / metallic plum 3D object with slow motion and pointer response.
+3. Floating orbital ring accents.
+4. Sparse particle field.
+5. Hero pointer parallax.
+6. Hero spotlight.
+7. Headline reveal while retaining the original text and heading semantics.
+8. Desktop-only custom cursor follower.
+9. Contextual cursor labels on project previews.
+10. Magnetic primary CTA interaction.
+11. Project-card spotlight.
+12. Subtle 3D project-card hover depth.
+13. Project preview mask / image reveal.
+14. Refine the existing Skills carousel rather than adding another carousel.
+15. Keep existing scroll reveals and refine their stagger only where needed.
+16. Animate numeric stats without changing their values or inventing metrics.
+17. Draw the existing Experience timeline line on reveal.
+18. Maintain responsive, touch, keyboard, and reduced-motion fallbacks.
+
+## Validation required before merge
+
+- Frontend production build.
+- Existing backend / companion tests remain unaffected.
+- Browser QA on desktop and mobile.
+- Verify light and dark themes.
+- Verify keyboard navigation and focus visibility.
+- Verify reduced-motion mode and no-hover / touch behavior.
+- Verify no WebGL failure breaks the hero; the original portrait and workspace views must remain available.
+- Verify no new external asset request is required for the 3D fallback.
+- Confirm no changes to backend, database, admin, Ask Suji, Hey Suji, deployment, or project facts.
+- Review all suspected duplicate files before any deletion.
