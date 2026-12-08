@@ -11,8 +11,10 @@ import {
   Terminal,
   AlertCircle,
   Loader2,
+  MessageCircle,
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
+import { apiUrl } from '../api/config';
 import { submitInquiry } from '../api/inquiries';
 
 const contactCards = [
@@ -135,6 +137,20 @@ export default function Contact() {
               </motion.a>
             );
           })}
+          <motion.a
+            href={apiUrl('/api/contact/whatsapp')}
+            aria-label="Contact Sujita on WhatsApp"
+            title="WhatsApp"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.35, delay: contactCards.length * 0.04 }}
+            className="flex min-h-[126px] min-w-0 items-center justify-center rounded-2xl border border-border bg-bg-card px-2.5 py-4 text-center shadow-md transition-all duration-200 group hover:-translate-y-1 hover:border-brand-purple/50 sm:min-h-[136px] sm:px-3.5"
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-bg-secondary text-emerald-400 transition-transform group-hover:scale-110">
+              <MessageCircle size={23} aria-hidden="true" />
+            </span>
+          </motion.a>
         </div>
 
         {/* Direct Inquiries API Form */}
