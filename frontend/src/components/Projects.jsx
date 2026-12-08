@@ -40,9 +40,20 @@ function ProjectCard({ project, index }) {
     <motion.article
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -3, rotateX: 0.8, rotateY: -0.8 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.38, delay: index * 0.06 }}
-      className="surface-card flex min-w-0 h-full flex-col overflow-hidden"
+      onMouseMove={(event) => {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.style.setProperty('--card-pointer-x', `${event.clientX - bounds.left}px`);
+        event.currentTarget.style.setProperty('--card-pointer-y', `${event.clientY - bounds.top}px`);
+      }}
+      onMouseLeave={(event) => {
+        event.currentTarget.style.removeProperty('--card-pointer-x');
+        event.currentTarget.style.removeProperty('--card-pointer-y');
+      }}
+      style={{ transformStyle: 'preserve-3d' }}
+      className="surface-card project-depth-card flex min-w-0 h-full flex-col overflow-hidden"
     >
       <div className="flex flex-col gap-3 border-b border-border px-5 py-5 sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
@@ -104,6 +115,19 @@ function ProjectCard({ project, index }) {
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="text-sm leading-7 text-text-secondary">{project.description}</p>
+
+        {project.caseStudy && (
+          <div className="mt-4 grid gap-3 rounded-xl border border-border bg-bg-secondary/45 p-4 sm:grid-cols-2">
+            <div>
+              <p className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-purple">Engineering problem</p>
+              <p className="text-xs leading-relaxed text-text-secondary">{project.caseStudy.problem}</p>
+            </div>
+            <div>
+              <p className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-purple">Implementation decision</p>
+              <p className="text-xs leading-relaxed text-text-secondary">{project.caseStudy.decision}</p>
+            </div>
+          </div>
+        )}
 
         <div className="mt-5 flex flex-wrap gap-2">
           {project.tech.map((technology) => (

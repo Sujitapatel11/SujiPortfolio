@@ -37,30 +37,37 @@ export const skillCategories = [
   },
   {
     id: 'programming',
+    overviewIcon: 'code',
     name: 'Programming Languages',
   },
   {
     id: 'frontend',
+    overviewIcon: 'layout',
     name: 'Frontend Development',
   },
   {
     id: 'backend',
+    overviewIcon: 'server',
     name: 'Backend Development',
   },
   {
     id: 'databases',
+    overviewIcon: 'database',
     name: 'Databases',
   },
   {
     id: 'ai-ml',
+    overviewIcon: 'cpu',
     name: 'AI & Machine Learning',
   },
   {
     id: 'cloud-devops',
+    overviewIcon: 'git',
     name: 'Cloud & DevOps',
   },
   {
     id: 'developer-tools',
+    overviewIcon: 'git',
     name: 'Developer Tools',
   },
 ];
@@ -359,3 +366,12 @@ export const skillsList = [
     tooltip: 'REST API profiling, collection testing, and endpoint simulation',
   },
 ];
+
+// The About overview is derived from the same skill records used by the carousel.
+export const skillOverviewCategories = skillCategories
+  .filter((category) => category.id !== 'all')
+  .map((category) => ({
+    category: category.name,
+    icon: category.overviewIcon,
+    skills: skillsList.filter((skill) => skill.category === category.id),
+  }));

@@ -9,33 +9,15 @@ import {
   CheckCircle2,
   ArrowUpRight,
   Terminal,
-  Phone,
-  MessageSquare,
   AlertCircle,
   Loader2,
+  MessageCircle,
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
+import { apiUrl } from '../api/config';
 import { submitInquiry } from '../api/inquiries';
 
 const contactCards = [
-  {
-    label: 'WhatsApp',
-    value: personalInfo.phoneDisplay,
-    icon: MessageSquare,
-    href: personalInfo.whatsapp,
-    isExternal: true,
-    accentClass: 'text-emerald-400',
-    tag: 'Instant Chat',
-  },
-  {
-    label: 'Direct Call',
-    value: personalInfo.phoneDisplay,
-    icon: Phone,
-    href: personalInfo.phoneCall,
-    isExternal: false,
-    accentClass: 'text-brand-purple',
-    tag: 'Telephone',
-  },
   {
     label: 'Email',
     value: personalInfo.email,
@@ -155,6 +137,20 @@ export default function Contact() {
               </motion.a>
             );
           })}
+          <motion.a
+            href={apiUrl('/api/contact/whatsapp')}
+            aria-label="Contact Sujita on WhatsApp"
+            title="WhatsApp"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.35, delay: contactCards.length * 0.04 }}
+            className="flex min-h-[126px] min-w-0 items-center justify-center rounded-2xl border border-border bg-bg-card px-2.5 py-4 text-center shadow-md transition-all duration-200 group hover:-translate-y-1 hover:border-brand-purple/50 sm:min-h-[136px] sm:px-3.5"
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-bg-secondary text-emerald-400 transition-transform group-hover:scale-110">
+              <MessageCircle size={23} aria-hidden="true" />
+            </span>
+          </motion.a>
         </div>
 
         {/* Direct Inquiries API Form */}
@@ -175,7 +171,7 @@ export default function Contact() {
               </div>
               <h3 className="text-xl font-bold text-text-main">Message received</h3>
               <p className="text-xs sm:text-sm text-text-secondary max-w-md mx-auto leading-relaxed">
-                Thank you for reaching out! {status.emailSent ? 'Your inquiry was saved and an email notification was sent to Sujita.' : 'Your inquiry was saved, but the email notification could not be confirmed. Please use the direct email or WhatsApp links below.'}
+                Thank you for reaching out! {status.emailSent ? 'Your inquiry was saved and an email notification was sent to Sujita.' : 'Your inquiry was saved, but the email notification could not be confirmed. Please use the inquiry form or email.'}
               </p>
               <div className="pt-3">
                 <button
@@ -206,14 +202,6 @@ export default function Contact() {
                   <div className="flex-1">
                     <p className="font-semibold">{status.error}</p>
                     <div className="mt-1 flex items-center gap-3">
-                      <a
-                        href={personalInfo.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline text-emerald-400 font-mono text-[11px]"
-                      >
-                        Message on WhatsApp &#10140;
-                      </a>
                       <a
                         href={`mailto:${personalInfo.email}`}
                         className="underline text-brand-lavender font-mono text-[11px]"

@@ -1,6 +1,7 @@
 /**
  * SUJI — Portfolio Data
- * Single source of truth for all portfolio content.
+ * Source of truth for portfolio profile, project, and experience content.
+ * Technical skills are maintained centrally in skillsData.js.
  * Derived from actual repository data and backend profile.py.
  * No fabricated metrics, projects, or experience.
  */
@@ -10,19 +11,15 @@ export const personalInfo = {
   fullName: 'Sujita Patel',
   brand: 'SUJI',
   greeting: "> Hello, I'm SUJI_",
-  headline: 'Engineering Ideas into Experiences.',
-  roles: ['Software Engineer', 'Backend Developer', 'Applied AI Engineer'],
+  headline: 'I build backend systems and practical AI products.',
+  roles: ['Python Backend', 'Applied AI', 'Product Engineering'],
   description:
-    'I build full-stack products with a backend-first mindset — from API design and data modelling to practical AI features and thoughtful user experiences.',
-  availability: 'Open to selected opportunities',
+    'I build Python backends and AI-assisted product features, with hands-on work across APIs, PostgreSQL data models, authentication, and real-time workflows. Recent projects include a creator platform, a multi-tenant study-abroad system, and an AI-assisted intake experience.',
+  availability: 'Seeking remote Backend & Applied AI roles',
   email: 'sujitapatel787@gmail.com',
   github: 'https://github.com/Sujitapatel11',
   githubUser: 'Sujitapatel11',
-  linkedin: null,
-  whatsapp: 'https://wa.me/9779815280946',
-  phone: '+9779815280946',
-  phoneDisplay: '+977 9815280946',
-  phoneCall: 'tel:+9779815280946',
+  linkedin: 'https://www.linkedin.com/in/suji57/',
   resume: '/resume.pdf',
 };
 
@@ -31,15 +28,14 @@ export const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Engineering Lab', href: '#engineering-lab' },
-  { label: 'Experience', href: '#experience' },
+    { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
 
 /* Portfolio highlights — kept intentionally factual and modest */
 export const stats = [
-  { label: 'Featured Projects', value: '03', icon: 'projects' },
-  { label: 'Technology Areas', value: '06', icon: 'tech' },
+  { label: 'Featured builds', value: '03', icon: 'projects' },
+  { label: 'Python backend frameworks', value: '02', icon: 'tech' },
   { label: 'Education', value: 'B.Tech CSE', icon: 'status' },
 ];
 
@@ -60,6 +56,10 @@ export const projects = [
     liveDemo: 'https://soul-care-one.vercel.app',
     status: 'in-development',
     statusLabel: 'Active development',
+    caseStudy: {
+      problem: 'A creator platform combines conventional resource APIs with live interactions such as messaging and synchronized watch rooms.',
+      decision: 'Use Django REST Framework for resource workflows, Django Channels with Redis for real-time communication, and PostgreSQL for persistent application data. The product remains in active development; this architecture is not a claim of proven scale.',
+    },
     featureGroups: [
       {
         title: 'Implemented in the repository',
@@ -114,6 +114,10 @@ export const projects = [
     liveDemo: 'https://aiec-three.vercel.app',
     status: 'live-preview',
     statusLabel: 'AIEC tenant preview',
+    caseStudy: {
+      problem: 'A study-abroad consultancy needs a traceable path from student enquiry through counselling, enrolment, applications, and offers, while keeping tenant and staff ownership clear.',
+      decision: 'Model consultancy and membership ownership in the Django/PostgreSQL backend, expose workflows through Django REST Framework, and keep AI recommendations backed by a rule-based fallback.',
+    },
     featureGroups: [
       {
         title: 'Platform foundation',
@@ -156,9 +160,13 @@ export const projects = [
     tech: ['React', 'FastAPI', 'PostgreSQL', 'LangChain', 'Tailwind CSS'],
     github: 'https://github.com/Sujitapatel11/SujiPortfolio',
     isPrivateRepo: false,
-    liveDemo: 'https://suji-portfolio-local-preview.vercel.app',
+    liveDemo: 'https://sujiportfolio.vercel.app',
     status: 'shipped',
     statusLabel: 'Live portfolio',
+    caseStudy: {
+      problem: 'The public portfolio needs to collect visitor enquiries without exposing private owner operations or privileged assistant tools.',
+      decision: 'Separate public inquiry/chat capabilities from JWT-authenticated admin workflows, with FastAPI services and PostgreSQL persistence.',
+    },
     featureGroups: [
       {
         title: 'Implemented in the repository',
@@ -189,71 +197,22 @@ export const engineeringTopics = [
 ];
 
 /* Skills — verified technical proficiencies */
-export const skillCategories = [
-  {
-    category: 'Programming',
-    skills: ['Python', 'Java', 'JavaScript', 'C++', 'C'],
-    icon: 'code',
-  },
-  {
-    category: 'Backend',
-    skills: ['Django', 'FastAPI', 'Node.js', 'REST APIs'],
-    icon: 'server',
-  },
-  {
-    category: 'Frontend',
-    skills: ['React', 'HTML5', 'CSS3', 'Tailwind CSS'],
-    icon: 'layout',
-  },
-  {
-    category: 'Databases',
-    skills: ['PostgreSQL', 'MongoDB', 'Redis'],
-    icon: 'database',
-  },
-  {
-    category: 'AI / ML',
-    skills: ['Machine Learning', 'NLP', 'Scikit-learn', 'TensorFlow', 'LLM Integration'],
-    icon: 'cpu',
-  },
-  {
-    category: 'DevOps',
-    skills: ['Git', 'GitHub', 'Docker', 'Vercel', 'Railway'],
-    icon: 'git',
-  },
-];
-
-/* Experience / Timeline — only verifiable information */
+/* Experience / Timeline — distinguish education from independent product work */
 export const experience = [
   {
     type: 'education',
     title: 'B.Tech Computer Science and Engineering',
     org: 'Parul University',
-    period: '2023 — Present',
-    description: 'Pursuing Computer Science and Engineering with focus on backend systems, applied AI, and full-stack product development.',
-    current: true,
-  },
-  {
-    type: 'project',
-    title: 'SoulCare — Social & Creator Platform',
-    org: 'Featured Engineering Project',
-    period: '2025 — Present',
-    description: 'Building a React and Django platform with PostgreSQL persistence, creator/community modules, private journaling workflows, and Redis-backed real-time infrastructure. The product remains under active development and feature validation.',
-    current: true,
-  },
-  {
-    type: 'project',
-    title: 'UrmiNexus (AIEC) — Consultancy Platform',
-    org: 'Featured Engineering Project',
-    period: '2025',
-    description: 'Engineered an overseas education platform with an administrative dashboard, counsellor-student matching, and university recommendation pipeline using FastAPI, PostgreSQL, and React.',
+    period: '2023 — 2026',
+    description: 'Completed a B.Tech in Computer Science and Engineering. Focused independent work on Python backend development, data modelling, and applied AI products.',
     current: false,
   },
   {
     type: 'project',
-    title: 'SujiPortfolio — Spatial Intake Platform',
-    org: 'Production Engineering Project',
-    period: '2026',
-    description: 'Architected and built an automated AI client intake platform and engineering showcase using FastAPI, PostgreSQL pgvector RAG agent, and responsive React frontend.',
+    title: 'Independent Product Engineering',
+    org: 'Self-directed product development',
+    period: '2025 — Present',
+    description: 'Designing and implementing end-to-end products, including API contracts, relational data models, authentication boundaries, real-time workflows, and deployment integrations. This is independent project work, not formal employment.',
     current: true,
   },
 ];

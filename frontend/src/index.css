@@ -332,3 +332,54 @@ section[id] {
   }
 }
 
+
+
+/* Restrained pointer illumination: desktop only, decorative and non-interactive. */
+.pointer-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgba(168, 149, 184, 0.075),
+    transparent 72%
+  );
+  transition: opacity 180ms ease;
+}
+.pointer-spotlight.is-visible { opacity: 1; }
+
+/* Project card depth and local cursor illumination. */
+.project-depth-card {
+  position: relative;
+  isolation: isolate;
+  perspective: 1100px;
+  transition: transform 260ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.project-depth-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    300px circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 50%),
+    rgba(168, 149, 184, 0.12),
+    transparent 72%
+  );
+  transition: opacity 220ms ease;
+}
+.project-depth-card:hover::before { opacity: 1; }
+.project-depth-card > * { position: relative; z-index: 1; }
+
+@media (hover: none), (pointer: coarse) {
+  .pointer-spotlight { display: none; }
+  .project-depth-card:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pointer-spotlight { display: none; }
+  .project-depth-card { transition: none; }
+}
