@@ -12,7 +12,7 @@ export const personalInfo = {
   brand: 'SUJI',
   greeting: "> Hello, I'm SUJI_",
   headline: 'I build backend systems and practical AI products.',
-  roles: ['Python Backend', 'Applied AI', 'Product Engineering'],
+  roles: ['Full Stack Developer', 'Backend Engineer', 'Applied AI Engineer', 'Frontend Developer', 'Python Developer', 'AI Application Developer'],
   description:
     'I build Python backends and AI-assisted product features, with hands-on work across APIs, PostgreSQL data models, authentication, and real-time workflows. Recent projects include a creator platform, a multi-tenant study-abroad system, and an AI-assisted intake experience.',
   availability: 'Seeking remote Backend & Applied AI roles',
