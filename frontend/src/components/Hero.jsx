@@ -72,9 +72,9 @@ export default function Hero() {
       className="portfolio-section relative flex min-h-[92vh] items-center overflow-hidden pt-28 pb-16"
     >
       <div className="site-container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Headline, Bio & Primary CTAs */}
-          <div className="lg:col-span-7 flex flex-col gap-6">
+        <div className="flex flex-col gap-8 lg:gap-10 items-center">
+          {/* Supporting introduction follows the portrait and identity. */}
+          <div className="order-2 w-full max-w-4xl flex flex-col gap-6 text-center items-center">
             {/* Terminal greeting badge */}
             <motion.div
               variants={fadeUp}
@@ -239,54 +239,8 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Column: Portrait & Workspace with Floating Status Badges */}
-          <div className="lg:col-span-5 relative">
-            {/* View Switcher: Portrait vs Workspace */}
-            <div className="flex items-center justify-end mb-2.5">
-              <div
-                role="tablist"
-                aria-label="Hero visual"
-                aria-orientation="horizontal"
-                onKeyDown={handleTabKeyDown}
-                className="inline-flex items-center p-1 rounded-xl bg-bg-secondary/90 border border-border text-xs font-mono"
-              >
-                <button
-                  ref={portraitTabRef}
-                  id={portraitTabId}
-                  type="button"
-                  role="tab"
-                  aria-selected={viewMode === 'portrait'}
-                  aria-controls={portraitPanelId}
-                  tabIndex={viewMode === 'portrait' ? 0 : -1}
-                  onClick={() => setViewMode('portrait')}
-                  className={`px-3 py-1 rounded-lg transition-all ${
-                    viewMode === 'portrait'
-                      ? 'bg-brand-violet text-white font-medium shadow-sm'
-                      : 'text-text-secondary hover:text-text-main'
-                  }`}
-                >
-                  Developer Portrait
-                </button>
-                <button
-                  ref={workspaceTabRef}
-                  id={workspaceTabId}
-                  type="button"
-                  role="tab"
-                  aria-selected={viewMode === 'workspace'}
-                  aria-controls={workspacePanelId}
-                  tabIndex={viewMode === 'workspace' ? 0 : -1}
-                  onClick={() => setViewMode('workspace')}
-                  className={`px-3 py-1 rounded-lg transition-all ${
-                    viewMode === 'workspace'
-                      ? 'bg-brand-violet text-white font-medium shadow-sm'
-                      : 'text-text-secondary hover:text-text-main'
-                  }`}
-                >
-                  2D Workspace
-                </button>
-              </div>
-            </div>
-
+          {/* Portrait is the first and primary element in the hero. */}
+          <div className="order-1 relative w-full max-w-[560px]">
             {/* Main Visual Container */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -429,6 +383,63 @@ export default function Hero() {
                   </div>
                 </div>
               </motion.div>
+            {/* View Switcher: Portrait vs Workspace */}
+            <div className="flex items-center justify-end mb-2.5">
+              <div
+                role="tablist"
+                aria-label="Hero visual"
+                aria-orientation="horizontal"
+                onKeyDown={handleTabKeyDown}
+                className="inline-flex items-center p-1 rounded-xl bg-bg-secondary/90 border border-border text-xs font-mono"
+              >
+                <button
+                  ref={portraitTabRef}
+                  id={portraitTabId}
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === 'portrait'}
+                  aria-controls={portraitPanelId}
+                  tabIndex={viewMode === 'portrait' ? 0 : -1}
+                  onClick={() => setViewMode('portrait')}
+                  className={`px-3 py-1 rounded-lg transition-all ${
+                    viewMode === 'portrait'
+                      ? 'bg-brand-violet text-white font-medium shadow-sm'
+                      : 'text-text-secondary hover:text-text-main'
+                  }`}
+                >
+                  Developer Portrait
+                </button>
+                <button
+                  ref={workspaceTabRef}
+                  id={workspaceTabId}
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === 'workspace'}
+                  aria-controls={workspacePanelId}
+                  tabIndex={viewMode === 'workspace' ? 0 : -1}
+                  onClick={() => setViewMode('workspace')}
+                  className={`px-3 py-1 rounded-lg transition-all ${
+                    viewMode === 'workspace'
+                      ? 'bg-brand-violet text-white font-medium shadow-sm'
+                      : 'text-text-secondary hover:text-text-main'
+                  }`}
+                >
+                  2D Workspace
+                </button>
+              </div>
+            </div>
+
+
+              <div className="mt-6 text-center space-y-3">
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-brand-violet">Hello, I’m</p>
+                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-text-main">{personalInfo.fullName}</h1>
+                <p className="text-base sm:text-xl font-semibold text-text-secondary">Backend Engineer · Applied AI Engineer</p>
+                <div className="flex flex-wrap justify-center gap-2 pt-1">
+                  {personalInfo.roles.map((role) => (
+                    <span key={role} className="rounded-full border border-border bg-bg-secondary/80 px-3 py-1.5 text-xs font-mono text-text-secondary">{role}</span>
+                  ))}
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
