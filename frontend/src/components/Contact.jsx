@@ -19,21 +19,12 @@ import { submitInquiry } from '../api/inquiries';
 const contactCards = [
   {
     label: 'WhatsApp',
-    value: personalInfo.phoneDisplay,
+    value: 'Open private chat',
     icon: MessageSquare,
-    href: personalInfo.whatsapp,
+    href: '/api/contact/whatsapp',
     isExternal: true,
     accentClass: 'text-emerald-400',
     tag: 'Instant Chat',
-  },
-  {
-    label: 'Direct Call',
-    value: personalInfo.phoneDisplay,
-    icon: Phone,
-    href: personalInfo.phoneCall,
-    isExternal: false,
-    accentClass: 'text-brand-pink',
-    tag: 'Telephone',
   },
   {
     label: 'Email',
