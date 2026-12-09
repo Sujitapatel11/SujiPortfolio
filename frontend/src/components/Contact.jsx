@@ -176,6 +176,11 @@ export default function Contact() {
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-bg-secondary text-emerald-400 transition-transform group-hover:scale-110">
               <MessageCircle size={23} aria-hidden="true" />
             </span>
+            <span className="w-full">
+              <span className="block font-mono text-[9px] uppercase tracking-wider text-text-muted">Direct message</span>
+              <span className="mt-0.5 block text-xs font-bold text-text-main">WhatsApp</span>
+              <span className="mt-0.5 flex items-center justify-center gap-0.5 font-mono text-[10px] text-text-secondary">Open chat <ArrowUpRight size={10} /></span>
+            </span>
           </motion.a>
         </div>
 
