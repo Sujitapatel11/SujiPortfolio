@@ -837,9 +837,14 @@ button {
 #home .hero-reveal-window {
   position: relative;
   width: 100%;
-  overflow: visible;
+  height: 454px;
+  overflow: hidden;
   padding-top: 0;
 }
 #home .hero-reveal-frame {
   z-index: 12;
+}
+
+@media (max-width: 639px) {
+  #home .hero-reveal-window { height: 374px; }
 }
