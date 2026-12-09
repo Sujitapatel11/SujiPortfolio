@@ -461,13 +461,13 @@ section[id] {
   top: 8%;
   left: -14%;
   background: radial-gradient(circle, rgba(168, 149, 184, 0.48), transparent 68%);
-  transform: translate3d(calc(var(--ambient-x, 0) * -18px), calc(var(--scroll-depth, 0) * -46px), 0);
+  transform: translate3d(var(--ambient-left-x, 0px), var(--ambient-left-y, 0px), 0);
 }
 .ambient-glow::after {
   right: -16%;
   top: 48%;
   background: radial-gradient(circle, rgba(118, 97, 143, 0.42), transparent 68%);
-  transform: translate3d(calc(var(--ambient-x, 0) * 22px), calc(var(--scroll-depth, 0) * -72px), 0);
+  transform: translate3d(var(--ambient-right-x, 0px), var(--ambient-right-y, 0px), 0);
 }
 
 .project-depth-card {
