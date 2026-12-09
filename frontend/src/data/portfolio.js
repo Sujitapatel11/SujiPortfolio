@@ -273,6 +273,14 @@ export const engineeringTopics = [
 /* Experience / Timeline — distinguish education from independent product work */
 export const experience = [
   {
+    type: 'work',
+    title: 'Marketing Director',
+    org: 'Aradhya International Education Consultancy (AIEC) · Birgunj, Nepal',
+    period: 'Dates to confirm',
+    description: 'Marketing leadership role at an education consultancy focused on study-abroad services. Role title and organization are provided; employment dates and specific responsibilities are pending confirmation.',
+    current: false,
+  },
+  {
     type: 'education',
     title: 'B.Tech Computer Science and Engineering',
     org: 'Parul University',
