@@ -53,7 +53,7 @@ export default function ChatDrawer({ isOpen, onClose }) {
         ...prev,
         { id: (Date.now() + 1).toString(), role: 'assistant', text: data.reply },
       ]);
-    } catch {
+    } catch (error) {
       setMessages((prev) => [
         ...prev,
         {
