@@ -18,7 +18,7 @@ Required secrets/settings:
 - `ADMIN_USERNAME`: client-approved admin username.
 - `ADMIN_PASSWORD_HASH`: bcrypt hash of a newly chosen client password; never use the example hash.
 - `JWT_SECRET_KEY`: random secret of at least 32 characters.
-- `CORS_ORIGINS`: exact public Vercel origin(s), comma-separated.
+- `CORS_ORIGINS`: exact public Vercel origin(s), comma-separated.\n- `PUBLIC_WHATSAPP_NUMBER`: destination in international format with country code, digits only; used only by the backend redirect endpoint and never embedded in frontend assets.
 - `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`: required for LLM-powered chat; without either the app uses its limited fallback mode.
 - `SERPAPI_API_KEY`: optional; enables Google Jobs search. Freelancer.com connector is attempted without this key.
 
