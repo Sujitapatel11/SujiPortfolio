@@ -1,6 +1,6 @@
 /** FastAPI chat client with bounded cold-start detection for sleeping hosts. */
 
-const API_BASE = import.meta.env.VITE_API_URL || "/api";
+// Production always uses the same-origin Vercel proxy to the existing Render API.\n// Local development can use VITE_API_URL or the Vite proxy.\nconst API_BASE = import.meta.env.PROD ? "/api" : (import.meta.env.VITE_API_URL || "/api");
 
 export async function sendChatMessage(message, conversationId = null) {
   const payload = { message };
