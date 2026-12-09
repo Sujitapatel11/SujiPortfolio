@@ -151,7 +151,7 @@ export default function Hero() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              custom={0.72}
+              custom={0.4}
               className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-xl"
             >
               {personalInfo.description}
@@ -300,8 +300,8 @@ export default function Hero() {
                 const bounds = stage.getBoundingClientRect();
                 const x = (event.clientX - bounds.left) / bounds.width;
                 const y = (event.clientY - bounds.top) / bounds.height;
-                stage.style.setProperty('--hero-pointer-x', `${x * 100}%`);
-                stage.style.setProperty('--hero-pointer-y', `${y * 100}%`);
+                stage.style.setProperty('--hero-parallax-x', `${(x - 0.5) * 14}px`);
+                stage.style.setProperty('--hero-parallax-y', `${(y - 0.5) * 14}px`);
                 const frame = stage.querySelector('.hero-depth-frame');
                 if (!frame) return;
                 frame.style.transform = `perspective(1100px) rotateX(${(0.5 - y) * 9}deg) rotateY(${(x - 0.5) * 11}deg) translateZ(12px)`;
@@ -310,8 +310,8 @@ export default function Hero() {
                 const stage = event.currentTarget;
                 const frame = stage.querySelector('.hero-depth-frame');
                 if (frame) frame.style.transform = '';
-                stage.style.removeProperty('--hero-pointer-x');
-                stage.style.removeProperty('--hero-pointer-y');
+                stage.style.removeProperty('--hero-parallax-x');
+                stage.style.removeProperty('--hero-parallax-y');
               }}
             >
               {/* Quiet 3D backplate gives the hero visual a little physical depth. */}
