@@ -5,6 +5,7 @@ import SectionHeading from './SectionHeading';
 import { projects } from '../data/portfolio';
 import SoulCarePreview from './previews/SoulCarePreview';
 import ResumeRoastPreview from './previews/ResumeRoastPreview';
+import HabitFlowPreview from './previews/HabitFlowPreview';
 import UrmiNexusPreview from './previews/UrmiNexusPreview';
 import SujiPortfolioPreview from './previews/SujiPortfolioPreview';
 import LiveFramePreview from './previews/LiveFramePreview';
@@ -15,6 +16,7 @@ const previews = {
   sujiportfolio: SujiPortfolioPreview,
   resumeroast: ResumeRoastPreview,
   careeros: ResumeRoastPreview,
+  habitflow: HabitFlowPreview,
 };
 
 const filters = [
@@ -74,6 +76,11 @@ function ProjectCard({ project, index }) {
           <div className="min-w-0">
             <h3 className="text-xl font-bold leading-tight tracking-tight text-text-main sm:text-2xl">{project.name}</h3>
             <p className="mt-1 text-xs leading-relaxed text-text-muted">{project.contextLabel || 'Independent project'}</p>
+            {project.repositoryName && (
+              <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-secondary px-2 py-1 font-mono text-[10px] text-text-secondary">
+                <Github size={10} /> GitHub repository: {project.repositoryName}
+              </p>
+            )}
           </div>
           {project.isPrivateRepo && (
             <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-bg-secondary px-2 py-1 text-[10px] text-text-muted">
