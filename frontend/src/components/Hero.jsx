@@ -111,12 +111,12 @@ export default function Hero() {
                 animate="visible"
                 className="hero-headline text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight text-text-main"
               >
-                {personalInfo.headline.split(/\\s+/).map((word, index) => (
+                {personalInfo.headline.split(/\s+/).map((word, index) => (
                   <motion.span
                     key={`${word}-${index}`}
                     variants={headlineWord}
                     className="inline-block"
-                    style={{ marginRight: index === personalInfo.headline.split(/\\s+/).length - 1 ? 0 : '0.22em' }}
+                    style={{ marginRight: index === personalInfo.headline.split(/\s+/).length - 1 ? 0 : '0.22em' }}
                   >
                     {word}
                   </motion.span>
