@@ -360,7 +360,8 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Pull the ribbon down to reveal the portrait from its concealed position above. */}
+              {/* Fixed reveal window clips the portrait until its ribbon is pulled down. */}
+              <div className="hero-reveal-window">
               <motion.div
                 className="hero-reveal-frame hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
                 initial={shouldReduceMotion ? false : { y: -portraitTravel }}
@@ -438,6 +439,7 @@ export default function Hero() {
                 <span className="hero-pull-ribbon-label">{portraitReveal >= 0.5 ? 'PULL UP' : 'PULL DOWN'}</span>
                 <span className="hero-pull-ribbon-arrow" aria-hidden="true">{portraitReveal >= 0.5 ? '↑' : '↓'}</span>
               </button>
+              </div>
             {/* View Switcher: Portrait vs Workspace */}
             <div className="flex items-center justify-end mb-2.5">
               <div
