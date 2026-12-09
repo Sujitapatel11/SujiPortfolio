@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Download, Github, Linkedin } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
@@ -14,14 +14,17 @@ const fadeUp = {
 export default function Hero() {
   const reduceMotion = useReducedMotion();
   const [activeRoleIndex, setActiveRoleIndex] = useState(0);
+  const [portraitReveal, setPortraitReveal] = useState(0);
+  const portraitFrameRef = useRef(null);
+  const pullDragRef = useRef(null);
 
   useEffect(() => {
-    if (reduceMotion || personalInfo.roles.length < 2) return undefined;
+    if (personalInfo.roles.length < 2) return undefined;
     const timer = window.setInterval(() => {
       setActiveRoleIndex((index) => (index + 1) % personalInfo.roles.length);
     }, 3000);
     return () => window.clearInterval(timer);
-  }, [reduceMotion]);
+  }, []);
 
   return (
     <section id="home" className="portfolio-section relative min-h-[92vh] overflow-hidden pt-28 pb-16">
@@ -96,20 +99,70 @@ export default function Hero() {
 
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.42}
             className="hero-reference-portrait mt-3 w-full max-w-[560px]">
-            <div className="relative overflow-hidden rounded-2xl border border-border-accent bg-bg-secondary p-1.5 shadow-xl">
+            <div ref={portraitFrameRef} className="portrait-reveal-frame relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border-accent bg-bg-secondary shadow-xl">
               <img src="/assets/suji-portrait.jpg"
-                alt="Sujita Patel — Software Engineer & Applied AI"
-                className="block h-auto max-h-[560px] min-h-[360px] w-full rounded-xl object-cover object-top sm:min-h-[440px]"
+                alt="Sujita Patel portrait in black and white"
+                className="portrait-reveal-image portrait-reveal-base"
+                draggable="false"
                 onError={(event) => {
                   event.currentTarget.onerror = null;
                   event.currentTarget.src = '/sujita.png';
                 }} />
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-border/80 bg-bg-card/90 p-3 text-left backdrop-blur-md">
-                <div>
-                  <p className="text-sm font-bold text-text-main">{personalInfo.fullName}</p>
-                  <p className="font-mono text-[11px] text-brand-lavender">B.Tech CSE · Parul University</p>
-                </div>
-                <span className="rounded-full border border-brand-purple/40 bg-brand-purple/20 px-2 py-1 font-mono text-[10px] font-semibold text-brand-purple">SUJI</span>
+              <img src="/assets/suji-portrait.jpg"
+                alt=""
+                aria-hidden="true"
+                className="portrait-reveal-image portrait-reveal-colour"
+                draggable="false"
+                style={{ clipPath: `inset(0 0 ${100 - portraitReveal * 100}% 0)` }}
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = '/sujita.png';
+                }} />
+              <div className="portrait-pull-track" style={{ height: `${8 + portraitReveal * 78}%` }} aria-hidden="true" />
+              <button
+                type="button"
+                className="portrait-pull-handle"
+                style={{ top: `${8 + portraitReveal * 78}%` }}
+                aria-label="Pull down to reveal the colour portrait"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(portraitReveal * 100)}
+                onPointerDown={(event) => {
+                  event.preventDefault();
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  pullDragRef.current = { startY: event.clientY, startProgress: portraitReveal };
+                }}
+                onPointerMove={(event) => {
+                  if (!pullDragRef.current || !portraitFrameRef.current) return;
+                  const height = portraitFrameRef.current.getBoundingClientRect().height;
+                  const delta = (event.clientY - pullDragRef.current.startY) / height;
+                  setPortraitReveal(Math.max(0, Math.min(1, pullDragRef.current.startProgress + delta)));
+                }}
+                onPointerUp={() => { pullDragRef.current = null; }}
+                onPointerCancel={() => { pullDragRef.current = null; }}
+                onLostPointerCapture={() => { pullDragRef.current = null; }}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    setPortraitReveal((value) => Math.min(1, value + 0.1));
+                  } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    setPortraitReveal((value) => Math.max(0, value - 0.1));
+                  } else if (event.key === 'Home') {
+                    event.preventDefault();
+                    setPortraitReveal(0);
+                  } else if (event.key === 'End' || event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setPortraitReveal((value) => value >= 0.5 ? 0 : 1);
+                  }
+                }}
+              >
+                <span className="portrait-pull-knob" aria-hidden="true" />
+                <span className="portrait-pull-label">PULL</span>
+                <span className="portrait-pull-arrow" aria-hidden="true">↓</span>
+              </button>
+              <div className="portrait-reveal-hint" aria-live="polite">
+                {portraitReveal >= 0.98 ? 'COLOUR REVEALED' : 'DRAG DOWN TO REVEAL COLOUR'}
               </div>
             </div>
           </motion.div>
