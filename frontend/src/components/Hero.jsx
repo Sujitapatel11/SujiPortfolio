@@ -40,6 +40,35 @@ const headlineWord = {
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
   const [viewMode, setViewMode] = useState('portrait'); // 'portrait' | 'workspace'
+  const [portraitReveal, setPortraitReveal] = useState(0);
+  const ribbonDrag = useRef(null);
+  const ribbonDidDrag = useRef(false);
+  const portraitTravel = 382;
+
+  const handleRibbonPointerDown = (event) => {
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    ribbonDrag.current = { startY: event.clientY, startProgress: portraitReveal };
+    ribbonDidDrag.current = false;
+  };
+
+  const handleRibbonPointerMove = (event) => {
+    if (!ribbonDrag.current) return;
+    const delta = event.clientY - ribbonDrag.current.startY;
+    if (Math.abs(delta) > 4) ribbonDidDrag.current = true;
+    const next = Math.max(0, Math.min(1, ribbonDrag.current.startProgress + delta / portraitTravel));
+    setPortraitReveal(next);
+  };
+
+  const handleRibbonPointerUp = () => {
+    if (!ribbonDrag.current) return;
+    const wasDragged = ribbonDidDrag.current;
+    ribbonDrag.current = null;
+    setPortraitReveal((progress) => {
+      if (!wasDragged) return progress >= 0.5 ? 0 : 1;
+      return progress >= 0.42 ? 1 : 0;
+    });
+  };
   const tabsId = useId();
   const portraitTabId = `${tabsId}-portrait-tab`;
   const workspaceTabId = `${tabsId}-workspace-tab`;
@@ -331,25 +360,16 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* The portrait hangs from a fixed hook; the whole assembly drops and settles as one piece. */}
+              {/* Pull the ribbon down to reveal the portrait from its concealed position above. */}
               <motion.div
-                className="hero-hanging-assembly relative"
-                initial={shouldReduceMotion ? false : { y: -112, rotate: 0, opacity: 0.82 }}
-                animate={shouldReduceMotion
-                  ? { y: 0, rotate: 0, opacity: 1 }
-                  : { y: [ -112, 0, 0 ], rotate: [ 0, 2.4, -1.35, 0 ], opacity: [ 0.82, 1, 1, 1 ] }}
+                className="hero-reveal-frame hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
+                initial={shouldReduceMotion ? false : { y: -portraitTravel }}
+                animate={{ y: shouldReduceMotion ? 0 : -portraitTravel + portraitReveal * portraitTravel }}
                 transition={shouldReduceMotion
                   ? { duration: 0 }
-                  : { y: { duration: 1.05, delay: 0.22, ease: [0.22, 0.72, 0.24, 1] }, rotate: { duration: 1.85, delay: 0.92, times: [0, 0.28, 0.62, 1], ease: [0.2, 0.72, 0.25, 1] }, opacity: { duration: 0.5, delay: 0.22 } }}
-                style={{ transformOrigin: '50% 0%', transformStyle: 'preserve-3d' }}
+                  : { type: 'spring', stiffness: 115, damping: 22, mass: 0.9 }}
+                style={{ transformStyle: 'preserve-3d' }}
               >
-                <span className="hero-hanging-hook" aria-hidden="true" />
-                <span className="hero-hanging-cord" aria-hidden="true" />
-                <motion.div
-                  transition={{ type: 'spring', stiffness: 150, damping: 24 }}
-                  style={{ transformStyle: 'preserve-3d' }}
-                  className="hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
-                >
                 <div className="relative rounded-[22px] overflow-hidden bg-bg-secondary">
                   <div
                     id={portraitPanelId}
@@ -396,8 +416,28 @@ export default function Hero() {
                     <WorkspaceScene />
                   </div>
                 </div>
-                </motion.div>
               </motion.div>
+              <button
+                type="button"
+                className="hero-pull-ribbon"
+                aria-label={portraitReveal >= 0.5 ? "Pull ribbon up to hide portrait" : "Pull ribbon down to reveal portrait"}
+                aria-expanded={portraitReveal >= 0.5}
+                onPointerDown={handleRibbonPointerDown}
+                onPointerMove={handleRibbonPointerMove}
+                onPointerUp={handleRibbonPointerUp}
+                onPointerCancel={handleRibbonPointerUp}
+                onClick={() => {
+                  if (ribbonDidDrag.current) {
+                    ribbonDidDrag.current = false;
+                    return;
+                  }
+                  setPortraitReveal((progress) => progress >= 0.5 ? 0 : 1);
+                }}
+              >
+                <span className="hero-pull-ribbon-tail" aria-hidden="true" />
+                <span className="hero-pull-ribbon-label">{portraitReveal >= 0.5 ? 'PULL UP' : 'PULL DOWN'}</span>
+                <span className="hero-pull-ribbon-arrow" aria-hidden="true">{portraitReveal >= 0.5 ? '↑' : '↓'}</span>
+              </button>
             {/* View Switcher: Portrait vs Workspace */}
             <div className="flex items-center justify-end mb-2.5">
               <div
