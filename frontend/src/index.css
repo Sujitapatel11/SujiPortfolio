@@ -760,79 +760,25 @@ button {
 
 
 
-/* Pull-ribbon portrait reveal: tactile fabric tab, visible below the concealed frame. */
-#home .hero-reveal-frame {
-  position: relative;
-  z-index: 12;
-  will-change: transform;
-}
-#home .hero-pull-ribbon {
-  position: absolute;
-  z-index: 35;
-  left: 50%;
-  top: calc(100% - 0.35rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  width: 4.1rem;
-  min-height: 5.2rem;
-  padding: 0.6rem 0.35rem 0.55rem;
-  border: 1px solid rgba(220, 210, 232, 0.55);
-  border-top: 0;
-  border-radius: 0 0 0.75rem 0.75rem;
-  color: #fff;
-  background: linear-gradient(100deg, #655174 0%, #9b83ad 48%, #6c587d 100%);
-  box-shadow: 0 9px 18px rgba(12, 7, 18, 0.25), inset 1px 0 rgba(255,255,255,0.18), inset -1px 0 rgba(0,0,0,0.12);
-  transform: translateX(-50%);
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-#home .hero-pull-ribbon:active { cursor: grabbing; }
-#home .hero-pull-ribbon::before {
-  content: '';
-  position: absolute;
-  top: 0.35rem;
-  left: 50%;
-  width: 1.1rem;
-  height: 0.22rem;
-  border-radius: 999px;
-  background: rgba(245, 238, 250, 0.48);
-  transform: translateX(-50%);
-}
-#home .hero-pull-ribbon-tail {
-  display: block;
-  width: 1.3rem;
-  height: 1.7rem;
-  margin-top: 0.28rem;
-  background: linear-gradient(90deg, #594568, #b29bc3 48%, #715c82);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.18));
-}
-#home .hero-pull-ribbon-label {
-  font: 700 0.55rem/1 'Inter', system-ui, sans-serif;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-}
-#home .hero-pull-ribbon-arrow {
-  font-size: 1rem;
-  line-height: 1;
-  opacity: 0.92;
-}
-#home .hero-pull-ribbon:focus-visible {
-  outline: 2px solid var(--accent-lavender);
-  outline-offset: 4px;
-}
+/* Editorial spiral-bound role card inspired by the supplied reference. */
+#home .hero-role-card-wrap { position: relative; width: min(100%, 38rem); margin: 1.5rem auto .35rem; padding-top: 1.05rem; perspective: 900px; }
+#home .hero-role-spirals { position: absolute; z-index: 3; top: 0; left: 2.5%; right: 2.5%; display: flex; justify-content: space-between; padding-inline: .2rem; pointer-events: none; }
+#home .hero-role-spirals span { display: block; width: .8rem; height: 1.45rem; margin-top: -.05rem; border: 2px solid #858585; border-bottom-color: #3f3f3f; border-radius: 999px; background: linear-gradient(90deg,#f4f1eb 0%,#777 28%,#f8f8f6 54%,#555 100%); box-shadow: 1px 2px 2px rgba(0,0,0,.25); transform: rotate(4deg); }
+#home .hero-role-paper { position: relative; display: grid; min-height: clamp(5.8rem,14vw,8.2rem); place-items: center; overflow: visible; padding: 1.05rem 1.4rem 1.35rem; border: 1px solid rgba(20,18,16,.16); border-radius: .8rem; color: #171514; background: linear-gradient(180deg,#fffefa 0%,#f0eee8 100%); box-shadow: 0 4px 0 #d7d4cc,0 7px 0 #c9c6be,0 13px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.95); transform: rotate(-1deg); }
+#home .hero-role-paper::after { content: ''; position: absolute; inset: auto 0 -.42rem; height: .5rem; z-index: -1; border-radius: 0 0 .8rem .8rem; background: #d4d1c9; box-shadow: 0 3px 0 #bcb9b1; }
+#home .hero-role-title { width: 100%; color: #171514; font-size: clamp(1.55rem,5.2vw,3.15rem); font-weight: 800; line-height: 1.08; letter-spacing: -.045em; text-align: center; overflow-wrap: anywhere; transform-origin: center; }
+#home .hero-role-counter { position: absolute; right: .75rem; bottom: .35rem; color: #8b8983; font: 500 .68rem/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing: .08em; }
+#home .hero-hanging-pull { position: absolute; z-index: 25; top: 0; right: 8%; width: 1.1rem; height: 11rem; pointer-events: none; }
+#home .hero-hanging-pull::before { content: ''; position: absolute; top: 0; left: 50%; width: 3px; height: calc(100% - 1.35rem); background: linear-gradient(90deg,#6c655a,#e2d6bd 45%,#756c5e); transform: translateX(-50%); }
+#home .hero-hanging-pull::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 1rem; height: 1.55rem; border-radius: 48% 48% 42% 42%; background: linear-gradient(90deg,#50311e,#b47b43 45%,#6a3e23); box-shadow: 3px 5px 7px rgba(0,0,0,.25),inset 1px 0 rgba(255,255,255,.25); transform: translateX(-50%); }
 @media (max-width: 639px) {
-  #home .hero-pull-ribbon {
-    width: 3.7rem;
-    min-height: 4.7rem;
-  }
+  #home .hero-role-card-wrap { margin-top: 1.25rem; }
+  #home .hero-role-paper { padding-inline: .8rem; }
+  #home .hero-role-title { font-size: clamp(1.45rem,7vw,2.4rem); }
+  #home .hero-role-spirals span { width: .65rem; height: 1.25rem; }
+  #home .hero-hanging-pull { right: 7%; height: 8.5rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  #home .hero-reveal-frame { will-change: auto; }
-}
+@media (prefers-reduced-motion: reduce) { #home .hero-role-title { transition: none; } }
 
 #home .hero-reveal-window {
   position: relative;
