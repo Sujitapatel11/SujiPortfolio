@@ -263,6 +263,20 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="relative hero-depth-stage"
               style={{ perspective: 1100, transformStyle: 'preserve-3d' }}
+              onPointerMove={(event) => {
+                if (event.pointerType !== 'mouse') return;
+                const stage = event.currentTarget;
+                const bounds = stage.getBoundingClientRect();
+                const x = (event.clientX - bounds.left) / bounds.width;
+                const y = (event.clientY - bounds.top) / bounds.height;
+                const frame = stage.querySelector('.hero-depth-frame');
+                if (!frame) return;
+                frame.style.transform = `perspective(1100px) rotateX(${(0.5 - y) * 9}deg) rotateY(${(x - 0.5) * 11}deg) translateZ(12px)`;
+              }}
+              onPointerLeave={(event) => {
+                const frame = event.currentTarget.querySelector('.hero-depth-frame');
+                if (frame) frame.style.transform = '';
+              }}
             >
               {/* Quiet 3D backplate gives the hero visual a little physical depth. */}
               <div className="hero-depth-backplate" aria-hidden="true" />
@@ -323,7 +337,7 @@ export default function Hero() {
                 whileHover={{ rotateX: 2.1, rotateY: -2.8, y: -4 }}
                 transition={{ type: 'spring', stiffness: 150, damping: 24 }}
                 style={{ transformStyle: 'preserve-3d' }}
-                className="relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
+                className="hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
               >
                 <div className="relative rounded-[22px] overflow-hidden bg-bg-secondary">
                   <div
