@@ -432,3 +432,142 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   .hero-orbit-anchor { display: none; }
 }
+
+
+/* Interactive 3D system: pointer-driven depth, tactile controls, and ambient parallax. */
+.ambient-glow {
+  overflow: hidden;
+  isolation: isolate;
+}
+.ambient-glow::before,
+.ambient-glow::after {
+  content: '';
+  position: absolute;
+  width: min(42vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(72px);
+  opacity: 0.16;
+  will-change: transform;
+}
+.ambient-glow::before {
+  top: 8%;
+  left: -14%;
+  background: radial-gradient(circle, rgba(168, 149, 184, 0.48), transparent 68%);
+  transform: translate3d(calc(var(--ambient-x, 0) * -18px), calc(var(--scroll-depth, 0) * -46px), 0);
+}
+.ambient-glow::after {
+  right: -16%;
+  top: 48%;
+  background: radial-gradient(circle, rgba(118, 97, 143, 0.42), transparent 68%);
+  transform: translate3d(calc(var(--ambient-x, 0) * 22px), calc(var(--scroll-depth, 0) * -72px), 0);
+}
+
+.project-depth-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 180ms cubic-bezier(.2,.75,.25,1), border-color 220ms ease, box-shadow 220ms ease;
+}
+.project-depth-card:hover {
+  border-color: rgba(168, 149, 184, 0.56);
+  box-shadow: 0 28px 64px rgba(8, 5, 12, 0.28), 0 0 0 1px rgba(168, 149, 184, 0.10);
+}
+.project-depth-card::after,
+.interactive-depth-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(280px circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 50%), rgba(220, 210, 232, 0.18), transparent 70%);
+  transition: opacity 180ms ease;
+}
+.project-depth-card:hover::after,
+.interactive-depth-card:hover::after { opacity: 1; }
+
+.skill-depth-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem;
+  text-align: center;
+  transform: perspective(900px) rotateX(var(--skill-tilt-x, 0deg)) rotateY(var(--skill-tilt-y, 0deg)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 180ms cubic-bezier(.2,.75,.25,1), box-shadow 180ms ease;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--skill-pointer-x, 50%) var(--skill-pointer-y, 50%), rgba(220, 210, 232, 0.13), transparent 72%);
+}
+.skill-depth-inner > * { transform: translateZ(18px); }
+.skill-depth-inner h3 { transform: translateZ(30px); }
+.skill-depth-inner > div:nth-child(2) { transform: translateZ(42px); }
+
+.interactive-depth-card {
+  position: relative;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 180ms cubic-bezier(.2,.75,.25,1), border-color 220ms ease, box-shadow 220ms ease;
+}
+.interactive-depth-card:hover {
+  box-shadow: 0 20px 42px rgba(8, 5, 12, 0.24), 0 0 0 1px rgba(168, 149, 184, 0.12);
+}
+.interactive-depth-card:active,
+.btn-primary:active,
+.btn-ghost:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 3px 10px rgba(8, 5, 12, 0.2);
+}
+.btn-primary,
+.btn-ghost,
+.tech-badge,
+button {
+  transform-style: preserve-3d;
+}
+.btn-primary:hover,
+.btn-ghost:hover {
+  transform: translateY(-3px) rotateX(3deg);
+  box-shadow: 0 12px 24px rgba(118, 97, 143, 0.22);
+}
+.tech-badge {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.tech-badge:hover {
+  transform: translateY(-3px) rotateX(8deg) rotateY(-5deg);
+  border-color: var(--border-accent);
+  box-shadow: 0 10px 18px rgba(8, 5, 12, 0.16);
+}
+.floating-depth-action {
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 26px rgba(8, 5, 12, 0.28), 0 0 0 1px rgba(220, 210, 232, 0.14);
+  animation: floating-depth-bob 5s ease-in-out infinite;
+}
+.floating-depth-action:hover {
+  transform: perspective(500px) translateY(-6px) rotateX(12deg) rotateY(-12deg) scale(1.06);
+  box-shadow: 0 18px 36px rgba(118, 97, 143, 0.34), 0 0 24px rgba(168, 149, 184, 0.2);
+}
+@keyframes floating-depth-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@media (hover: none), (pointer: coarse) {
+  .project-depth-card,
+  .interactive-depth-card { transform: none !important; }
+  .skill-depth-inner { transform: none !important; }
+  .interactive-depth-card:active,
+  .floating-depth-action:active {
+    transform: translateY(1px) scale(0.96) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow::before,
+  .ambient-glow::after,
+  .floating-depth-action { animation: none !important; }
+  .project-depth-card,
+  .interactive-depth-card,
+  .skill-depth-inner,
+  .tech-badge { transition: none !important; }
+}
