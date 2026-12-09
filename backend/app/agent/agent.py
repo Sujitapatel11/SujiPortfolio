@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 
 from app.database import SessionLocal
-from app.data.profile import PROFILE_DATA
+from app.data.profile import PROFILE_DATA, get_profile_context_str
 from app.agent.tools import (
     save_client_inquiry,
     book_appointment_request,
@@ -192,14 +192,13 @@ def fallback_conversational_response(user_msg: str, history: List[Dict[str, str]
             f"Sujita has received your details ({email}) and will follow up with you personally very soon!"
         )
 
-    # Check for projects query
-    if any(k in msg_lower for k in ["project", "portfolio", "work", "soulcare", "aiec"]):
-        return (
-            "Sujita has built two featured platforms:\n"
-            "1. **SoulCare**: Private journaling with AI mood insights and an anonymous community with trust-based identity reveal.\n"
-            "2. **AIEC**: Education consultancy platform featuring an admin panel, student inquiry management, counsellor matching, application tracking, and university recommendations.\n\n"
-            "Would you like to discuss building a project with similar features or schedule a consultation call?"
-        )
+    # Keep the non-LLM fallback aligned with the current canonical profile.
+    if any(k in msg_lower for k in ["project", "portfolio", "work", "soulcare", "aiec", "habitflow", "careeros", "resumeroast"]):
+        project_lines = []
+        for project in PROFILE_DATA.get("projects", []):
+            status = f" ({project['status']})" if project.get("status") else ""
+            project_lines.append(f"- **{project['title']}**{status}: {project['description']}")
+        return "Here is the current project overview:\\n" + "\\n".join(project_lines)
 
     # Check for services, pricing, or appointment query
     if any(k in msg_lower for k in ["service", "pricing", "cost", "price", "rate", "budget", "mvp", "backend", "meet", "call"]):
@@ -260,6 +259,14 @@ def run_agent_message(
             retrieved_chunks=retrieved_chunks,
             persona=SUJI_PERSONA,
             is_admin_context=is_admin_context
+        )
+        # Current structured profile is authoritative over stale vector chunks.
+        system_prompt += (
+            "\\n\\n=== CURRENT CANONICAL PORTFOLIO DATA (AUTHORITATIVE) ===\\n"
+            + get_profile_context_str()
+            + "\\nUse this current profile when it conflicts with older retrieved chunks. "
+              "Never describe SoulCare as journaling or mental wellness. Distinguish shipped "
+              "features from roadmap items and projects marked in development."
         )
 
         # Step 3: Agent initialization with LangChain and context-isolated tools
