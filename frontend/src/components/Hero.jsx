@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useId, useRef, useState } from 'react';
+import React, { lazy, Suspense, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
@@ -13,7 +13,6 @@ import {
   Code2,
   CheckCircle2,
 } from 'lucide-react';
-import WorkspaceScene from './WorkspaceScene';
 
 const HeroOrbitScene = lazy(() => import('./HeroOrbitScene'));
 import { personalInfo } from '../data/portfolio';
@@ -39,7 +38,6 @@ const headlineWord = {
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
-  const [viewMode, setViewMode] = useState('portrait'); // 'portrait' | 'workspace'
   const [portraitReveal, setPortraitReveal] = useState(0);
   const ribbonDrag = useRef(null);
   const ribbonDidDrag = useRef(false);
@@ -69,33 +67,6 @@ export default function Hero() {
       return progress >= 0.42 ? 1 : 0;
     });
   };
-  const tabsId = useId();
-  const portraitTabId = `${tabsId}-portrait-tab`;
-  const workspaceTabId = `${tabsId}-workspace-tab`;
-  const portraitPanelId = `${tabsId}-portrait-panel`;
-  const workspacePanelId = `${tabsId}-workspace-panel`;
-  const portraitTabRef = useRef(null);
-  const workspaceTabRef = useRef(null);
-
-  const focusTab = (nextMode) => {
-    setViewMode(nextMode);
-    (nextMode === 'portrait' ? portraitTabRef : workspaceTabRef).current?.focus();
-  };
-
-  const handleTabKeyDown = (event) => {
-    let nextMode = null;
-
-    if (event.key === 'ArrowRight') nextMode = viewMode === 'portrait' ? 'workspace' : 'portrait';
-    if (event.key === 'ArrowLeft') nextMode = viewMode === 'portrait' ? 'workspace' : 'portrait';
-    if (event.key === 'Home') nextMode = 'portrait';
-    if (event.key === 'End') nextMode = 'workspace';
-
-    if (nextMode) {
-      event.preventDefault();
-      focusTab(nextMode);
-    }
-  };
-
   return (
     <section
       id="home"
@@ -374,10 +345,6 @@ export default function Hero() {
               >
                 <div className="relative rounded-[22px] overflow-hidden bg-bg-secondary">
                   <div
-                    id={portraitPanelId}
-                    role="tabpanel"
-                    aria-labelledby={portraitTabId}
-                    tabIndex={0}
                     className={`w-full min-h-[360px] sm:min-h-[440px] items-center justify-center ${
                       viewMode === 'portrait' ? 'flex' : 'hidden'
                     }`}
@@ -405,18 +372,6 @@ export default function Hero() {
                       </div>
                     </div>
                   </div>
-
-                  <div
-                    id={workspacePanelId}
-                    role="tabpanel"
-                    aria-labelledby={workspaceTabId}
-                    tabIndex={0}
-                    className={`w-full min-h-[360px] sm:min-h-[440px] items-center justify-center ${
-                      viewMode === 'workspace' ? 'flex' : 'hidden'
-                    }`}
-                  >
-                    <WorkspaceScene />
-                  </div>
                 </div>
               </motion.div>
                 </div>
@@ -439,50 +394,9 @@ export default function Hero() {
                 <span className="hero-pull-ribbon-arrow" aria-hidden="true">{portraitReveal >= 0.5 ? '↑' : '↓'}</span>
               </button>}
               </div>
-            {/* View Switcher: Portrait vs Workspace */}
-            <div className="flex items-center justify-end mb-2.5">
-              <div
-                role="tablist"
-                aria-label="Hero visual"
-                aria-orientation="horizontal"
-                onKeyDown={handleTabKeyDown}
-                className="inline-flex items-center p-1 rounded-xl bg-bg-secondary/90 border border-border text-xs font-mono"
-              >
-                <button
-                  ref={portraitTabRef}
-                  id={portraitTabId}
-                  type="button"
-                  role="tab"
-                  aria-selected={viewMode === 'portrait'}
-                  aria-controls={portraitPanelId}
-                  tabIndex={viewMode === 'portrait' ? 0 : -1}
-                  onClick={() => setViewMode('portrait')}
-                  className={`px-3 py-1 rounded-lg transition-all ${
-                    viewMode === 'portrait'
-                      ? 'bg-brand-violet text-white font-medium shadow-sm'
-                      : 'text-text-secondary hover:text-text-main'
-                  }`}
-                >
-                  Developer Portrait
-                </button>
-                <button
-                  ref={workspaceTabRef}
-                  id={workspaceTabId}
-                  type="button"
-                  role="tab"
-                  aria-selected={viewMode === 'workspace'}
-                  aria-controls={workspacePanelId}
-                  tabIndex={viewMode === 'workspace' ? 0 : -1}
-                  onClick={() => setViewMode('workspace')}
-                  className={`px-3 py-1 rounded-lg transition-all ${
-                    viewMode === 'workspace'
-                      ? 'bg-brand-violet text-white font-medium shadow-sm'
-                      : 'text-text-secondary hover:text-text-main'
-                  }`}
-                >
-                  2D Workspace
-                </button>
-              </div>
+            {/* Identity nameplate replaces the old visual-mode switcher. */}
+            <div className="hero-portrait-nameplate" aria-label={personalInfo.fullName}>
+              <span>{personalInfo.fullName}</span>
             </div>
 
 
