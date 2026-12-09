@@ -1,7 +1,10 @@
-from fastapi import FastAPI
+import re
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import CORS_ORIGINS, validate_production_config
+from app.config import ADMIN_WHATSAPP_NUMBER, CORS_ORIGINS, validate_production_config
 from app.routes import inquiries, chat, admin, assistant
 from app.data.profile import PROFILE_DATA
 
@@ -40,3 +43,15 @@ def health_check():
 def get_profile():
     """Single source of truth profile data endpoint."""
     return PROFILE_DATA
+
+
+@app.get("/api/contact/whatsapp", include_in_schema=False)
+def contact_whatsapp():
+    """Redirect to the private WhatsApp destination without exposing it in the frontend."""
+    digits = re.sub(r"\D", "", ADMIN_WHATSAPP_NUMBER)
+    if not 8 <= len(digits) <= 15:
+        raise HTTPException(
+            status_code=503,
+            detail="WhatsApp contact is not configured. Please use the email contact option.",
+        )
+    return RedirectResponse(url=f"https://wa.me/{digits}", status_code=307)

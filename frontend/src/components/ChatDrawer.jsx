@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { X, Send, Bot, MessageSquare, Phone, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import { sendChatMessage, waitForChatBackend } from '../api/chat';
 import { submitInquiry } from '../api/inquiries';
-import { personalInfo } from '../data/portfolio';
+import { apiUrl } from '../api/config';
 
 export default function ChatDrawer({ isOpen, onClose }) {
   const [messages, setMessages] = useState([
@@ -64,7 +64,7 @@ export default function ChatDrawer({ isOpen, onClose }) {
         {
           id: (Date.now() + 1).toString(),
           role: 'assistant',
-          text: `${error.message || 'The AI service is temporarily unavailable.'} You can also contact Sujita on WhatsApp (${personalInfo.phoneDisplay}) or email sujitapatel787@gmail.com.`,
+          text: `${error.message || 'The AI service is temporarily unavailable.'} Please retry in a moment or use the WhatsApp or email contact options below.`,
         },
       ]);
     } finally {
@@ -297,7 +297,7 @@ export default function ChatDrawer({ isOpen, onClose }) {
         <div className="px-4 py-1.5 bg-bg-secondary border-t border-border flex items-center justify-between text-[11px] font-mono">
           <span className="text-text-muted">Need urgent answer?</span>
           <a
-            href={personalInfo.whatsapp}
+            href={apiUrl('/api/contact/whatsapp')}
             target="_blank"
             rel="noopener noreferrer"
             className="text-emerald-400 hover:underline flex items-center gap-1"
