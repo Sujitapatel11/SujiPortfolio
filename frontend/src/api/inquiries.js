@@ -2,7 +2,7 @@
  * Helper functions to communicate with FastAPI /api/inquiries backend.
  */
 
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+// Keep production requests on the same-origin Vercel proxy to avoid stale API env values.\nconst API_BASE = import.meta.env.PROD ? '/api' : (import.meta.env.VITE_API_URL || '/api');
 
 export async function submitInquiry(inquiryData) {
   const response = await fetch(`${API_BASE}/inquiries`, {
