@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useId, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   Github,
@@ -38,7 +38,37 @@ const headlineWord = {
 };
 
 export default function Hero() {
+  const shouldReduceMotion = useReducedMotion();
   const [viewMode, setViewMode] = useState('portrait'); // 'portrait' | 'workspace'
+  const [portraitReveal, setPortraitReveal] = useState(0);
+  const ribbonDrag = useRef(null);
+  const ribbonDidDrag = useRef(false);
+  const portraitTravel = 360;
+
+  const handleRibbonPointerDown = (event) => {
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    ribbonDrag.current = { startY: event.clientY, startProgress: portraitReveal };
+    ribbonDidDrag.current = false;
+  };
+
+  const handleRibbonPointerMove = (event) => {
+    if (!ribbonDrag.current) return;
+    const delta = event.clientY - ribbonDrag.current.startY;
+    if (Math.abs(delta) > 4) ribbonDidDrag.current = true;
+    const next = Math.max(0, Math.min(1, ribbonDrag.current.startProgress + delta / portraitTravel));
+    setPortraitReveal(next);
+  };
+
+  const handleRibbonPointerUp = () => {
+    if (!ribbonDrag.current) return;
+    const wasDragged = ribbonDidDrag.current;
+    ribbonDrag.current = null;
+    setPortraitReveal((progress) => {
+      if (!wasDragged) return progress >= 0.5 ? 0 : 1;
+      return progress >= 0.42 ? 1 : 0;
+    });
+  };
   const tabsId = useId();
   const portraitTabId = `${tabsId}-portrait-tab`;
   const workspaceTabId = `${tabsId}-workspace-tab`;
@@ -330,11 +360,17 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Visual Frame */}
+              {/* Fixed reveal window clips the portrait until its ribbon is pulled down. */}
+              <div className="hero-reveal-window">
+                <div className="hero-reveal-clip">
               <motion.div
-                transition={{ type: 'spring', stiffness: 150, damping: 24 }}
+                className="hero-reveal-frame hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
+                initial={shouldReduceMotion ? false : { y: '-100%' }}
+                animate={{ y: shouldReduceMotion || viewMode === 'workspace' ? '0%' : `${-100 + portraitReveal * 100}%` }}
+                transition={shouldReduceMotion
+                  ? { duration: 0 }
+                  : { type: 'spring', stiffness: 115, damping: 22, mass: 0.9 }}
                 style={{ transformStyle: 'preserve-3d' }}
-                className="hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
               >
                 <div className="relative rounded-[22px] overflow-hidden bg-bg-secondary">
                   <div
@@ -383,6 +419,26 @@ export default function Hero() {
                   </div>
                 </div>
               </motion.div>
+                </div>
+              {viewMode === 'portrait' && <button
+                type="button"
+                className="hero-pull-ribbon"
+                aria-label={portraitReveal >= 0.5 ? "Pull ribbon up to hide portrait" : "Pull ribbon down to reveal portrait"}
+                aria-expanded={portraitReveal >= 0.5}
+                onPointerDown={handleRibbonPointerDown}
+                onPointerMove={handleRibbonPointerMove}
+                onPointerUp={handleRibbonPointerUp}
+                onPointerCancel={handleRibbonPointerUp}
+                onClick={(event) => {
+                  if (event.detail !== 0) return;
+                  setPortraitReveal((progress) => progress >= 0.5 ? 0 : 1);
+                }}
+              >
+                <span className="hero-pull-ribbon-tail" aria-hidden="true" />
+                <span className="hero-pull-ribbon-label">{portraitReveal >= 0.5 ? 'PULL UP' : 'PULL DOWN'}</span>
+                <span className="hero-pull-ribbon-arrow" aria-hidden="true">{portraitReveal >= 0.5 ? '↑' : '↓'}</span>
+              </button>}
+              </div>
             {/* View Switcher: Portrait vs Workspace */}
             <div className="flex items-center justify-end mb-2.5">
               <div

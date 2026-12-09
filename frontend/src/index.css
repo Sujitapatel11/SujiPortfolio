@@ -758,3 +758,101 @@ button {
   }
 }
 
+
+
+/* Pull-ribbon portrait reveal: tactile fabric tab, visible below the concealed frame. */
+#home .hero-reveal-frame {
+  position: relative;
+  z-index: 12;
+  will-change: transform;
+}
+#home .hero-pull-ribbon {
+  position: absolute;
+  z-index: 35;
+  left: 50%;
+  top: calc(100% - 0.35rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 4.1rem;
+  min-height: 5.2rem;
+  padding: 0.6rem 0.35rem 0.55rem;
+  border: 1px solid rgba(220, 210, 232, 0.55);
+  border-top: 0;
+  border-radius: 0 0 0.75rem 0.75rem;
+  color: #fff;
+  background: linear-gradient(100deg, #655174 0%, #9b83ad 48%, #6c587d 100%);
+  box-shadow: 0 9px 18px rgba(12, 7, 18, 0.25), inset 1px 0 rgba(255,255,255,0.18), inset -1px 0 rgba(0,0,0,0.12);
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+#home .hero-pull-ribbon:active { cursor: grabbing; }
+#home .hero-pull-ribbon::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  width: 1.1rem;
+  height: 0.22rem;
+  border-radius: 999px;
+  background: rgba(245, 238, 250, 0.48);
+  transform: translateX(-50%);
+}
+#home .hero-pull-ribbon-tail {
+  display: block;
+  width: 1.3rem;
+  height: 1.7rem;
+  margin-top: 0.28rem;
+  background: linear-gradient(90deg, #594568, #b29bc3 48%, #715c82);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.18));
+}
+#home .hero-pull-ribbon-label {
+  font: 700 0.55rem/1 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+#home .hero-pull-ribbon-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.92;
+}
+#home .hero-pull-ribbon:focus-visible {
+  outline: 2px solid var(--accent-lavender);
+  outline-offset: 4px;
+}
+@media (max-width: 639px) {
+  #home .hero-pull-ribbon {
+    width: 3.7rem;
+    min-height: 4.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .hero-reveal-frame { will-change: auto; }
+}
+
+#home .hero-reveal-window {
+  position: relative;
+  width: 100%;
+  height: 454px;
+  overflow: visible;
+  padding-top: 0;
+}
+#home .hero-reveal-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+#home .hero-reveal-frame {
+  z-index: 12;
+}
+
+@media (max-width: 639px) {
+  #home .hero-reveal-window { height: 374px; }
+}
