@@ -1,4 +1,7 @@
-from fastapi import FastAPI
+import re
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import CORS_ORIGINS, PUBLIC_WHATSAPP_NUMBER, validate_production_config
@@ -45,7 +48,7 @@ def get_profile():
 @app.get("/api/contact/whatsapp", include_in_schema=False)
 def contact_whatsapp():
     """Redirect visitors to WhatsApp without exposing the number in frontend source."""
-    digits = re.sub(r"\\D", "", PUBLIC_WHATSAPP_NUMBER)
+    digits = re.sub(r"\D", "", PUBLIC_WHATSAPP_NUMBER)
     if not 8 <= len(digits) <= 15:
         raise HTTPException(
             status_code=503,
