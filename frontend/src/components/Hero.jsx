@@ -334,7 +334,6 @@ export default function Hero() {
 
               {/* Visual Frame */}
               <motion.div
-                whileHover={{ rotateX: 2.1, rotateY: -2.8, y: -4 }}
                 transition={{ type: 'spring', stiffness: 150, damping: 24 }}
                 style={{ transformStyle: 'preserve-3d' }}
                 className="hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
