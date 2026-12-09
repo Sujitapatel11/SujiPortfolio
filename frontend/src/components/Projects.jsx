@@ -26,7 +26,7 @@ const filters = [
   { id: 'engineering', label: 'Engineering' },
 ];
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index, featured = false }) {
   const [expanded, setExpanded] = useState(false);
   const [showLive, setShowLive] = useState(false);
   const Preview = previews[project.id];
@@ -45,29 +45,11 @@ function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.38, delay: index * 0.06 }}
-      onPointerMove={(event) => {
-        if (event.pointerType !== 'mouse') return;
-        const card = event.currentTarget;
-        const bounds = card.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width;
-        const y = (event.clientY - bounds.top) / bounds.height;
-        const rotateY = (x - 0.5) * 12;
-        const rotateX = (0.5 - y) * 10;
-        card.style.setProperty('--card-pointer-x', `${x * 100}%`);
-        card.style.setProperty('--card-pointer-y', `${y * 100}%`);
-        card.style.transform = `perspective(1200px) translateY(-7px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      }}
-      onPointerLeave={(event) => {
-        const card = event.currentTarget;
-        card.style.transform = '';
-        card.style.removeProperty('--card-pointer-x');
-        card.style.removeProperty('--card-pointer-y');
-      }}
-      style={{ transformStyle: 'preserve-3d' }}
-      className="surface-card project-depth-card flex min-w-0 h-full flex-col overflow-hidden"
+      className={`surface-card project-depth-card flex min-w-0 h-full flex-col overflow-hidden ${featured ? 'xl:col-span-3' : 'xl:col-span-2'}`}
     >
       <div className="flex flex-col gap-3 border-b border-border px-5 py-5 sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
+          {featured && <span className="rounded-full border border-brand-purple/25 bg-brand-purple/10 px-2.5 py-1 text-[10px] font-semibold text-brand-purple">Featured case study</span>}
           <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-brand-purple">{project.number}</span>
           <span className="rounded-full border border-border bg-bg-secondary px-2.5 py-1 text-[10px] font-medium text-text-secondary">{project.category}</span>
           <span className={`ml-auto rounded-full border px-2.5 py-1 text-[10px] font-semibold ${statusTone}`}>{project.statusLabel || project.status}</span>
@@ -180,7 +162,7 @@ function ProjectCard({ project, index }) {
             className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold text-brand-purple transition hover:bg-brand-purple/10"
             aria-expanded={expanded}
           >
-            {expanded ? 'Hide project notes' : 'Architecture & scope'}
+            {expanded ? 'Hide technical details' : 'Technical details & scope'}
             <ChevronDown size={14} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
           </button>
         </div>
@@ -255,9 +237,14 @@ export default function Projects() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-2 xl:gap-6">
+        <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-6 xl:gap-6">
           {filteredProjects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              featured={project.id === 'soulcare' || project.id === 'urminexus'}
+            />
           ))}
         </div>
 
