@@ -383,3 +383,52 @@ section[id] {
   .pointer-spotlight { display: none; }
   .project-depth-card { transition: none; }
 }
+
+
+/* Lazy-loaded 3D accent for the hero visual. */
+.hero-orbit-anchor {
+  position: absolute;
+  z-index: 8;
+  top: -2.5rem;
+  right: -1.1rem;
+  width: clamp(6.5rem, 13vw, 9.5rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.hero-orbit-canvas,
+.hero-orbit-fallback {
+  width: 100%;
+  height: 100%;
+}
+.hero-orbit-canvas canvas {
+  display: block;
+}
+.hero-orbit-fallback {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.hero-orbit-fallback span {
+  width: 3.2rem;
+  aspect-ratio: 1;
+  border: 1px solid rgba(220, 210, 232, 0.55);
+  border-radius: 30% 48% 34% 44%;
+  background: linear-gradient(145deg, rgba(220, 210, 232, 0.25), rgba(118, 97, 143, 0.2));
+  box-shadow: 0 0 28px rgba(168, 149, 184, 0.16), inset 0 0 14px rgba(220, 210, 232, 0.12);
+  transform: rotate(28deg);
+}
+.hero-orbit-fallback i {
+  position: absolute;
+  width: 5.2rem;
+  height: 2rem;
+  border: 1px solid rgba(168, 149, 184, 0.65);
+  border-radius: 50%;
+  transform: rotate(-28deg);
+}
+@media (max-width: 639px), (pointer: coarse) {
+  .hero-orbit-anchor { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-anchor { display: none; }
+}
