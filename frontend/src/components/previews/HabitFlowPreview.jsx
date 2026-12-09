@@ -1,7 +1,7 @@
 import React from 'react';
 import { Activity, Flame, Users, Trophy, Sparkles } from 'lucide-react';
 
-/** Illustrative UI based on the HabitFlow README; not a live product. */
+/** Illustrative UI based on the HabitFlow README; all displayed activity is sample data, not real user analytics. */
 export default function HabitFlowPreview() {
   const habits = [
     { name: 'Read 20 pages', streak: '12-day streak', progress: '80%' },
@@ -21,7 +21,7 @@ export default function HabitFlowPreview() {
           <p className="text-sm font-bold text-text-main">HabitFlow</p>
           <p className="text-[10px] text-text-muted">Consistency grows together</p>
         </div>
-        <span className="rounded-full border border-amber-500/25 bg-amber-500/10 px-2 py-1 font-mono text-[9px] font-semibold text-amber-600 dark:text-amber-400">CONCEPT PREVIEW</span>
+        <span className="rounded-full border border-amber-500/25 bg-amber-500/10 px-2 py-1 font-mono text-[9px] font-semibold text-amber-600 dark:text-amber-400">CONCEPT PREVIEW · SAMPLE DATA</span>
       </div>
       <div className="grid grid-cols-3 gap-2 px-3 pt-3">
         {metrics.map(({ Icon, value, label }) => (
@@ -78,7 +78,7 @@ export default function HabitFlowPreview() {
           </div>
         </div>
       </div>
-      <div className="border-t border-border bg-bg-secondary/50 px-3 py-1.5 text-[9px] text-text-muted">Illustrative interface · README-described scope, not a live deployment</div>
+      <div className="border-t border-border bg-bg-secondary/50 px-3 py-1.5 text-[9px] text-text-muted">Sample names, streaks and metrics · not real users or live analytics</div>
     </div>
   );
 }
