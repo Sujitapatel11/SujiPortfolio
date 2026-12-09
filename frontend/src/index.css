@@ -760,60 +760,76 @@ button {
 
 
 
-/* Hanging portrait reveal — lightweight CSS hardware, animated as one assembly. */
-#home .hero-hanging-assembly {
+/* Pull-ribbon portrait reveal: tactile fabric tab, visible below the concealed frame. */
+#home .hero-reveal-frame {
   position: relative;
   z-index: 12;
-  transform-origin: 50% 0%;
-  will-change: transform, opacity;
+  will-change: transform;
 }
-#home .hero-hanging-hook {
+#home .hero-pull-ribbon {
   position: absolute;
-  z-index: 14;
-  top: -3.15rem;
+  z-index: 35;
   left: 50%;
-  width: 1.15rem;
-  height: 1.45rem;
-  border: 2px solid #9b8aab;
-  border-bottom-color: transparent;
-  border-radius: 0.7rem 0.7rem 0.25rem 0.25rem;
-  transform: translateX(-50%) rotate(180deg);
-  filter: drop-shadow(0 2px 2px rgba(8, 5, 12, 0.22));
+  top: calc(100% - 0.35rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 4.1rem;
+  min-height: 5.2rem;
+  padding: 0.6rem 0.35rem 0.55rem;
+  border: 1px solid rgba(220, 210, 232, 0.55);
+  border-top: 0;
+  border-radius: 0 0 0.75rem 0.75rem;
+  color: #fff;
+  background: linear-gradient(100deg, #655174 0%, #9b83ad 48%, #6c587d 100%);
+  box-shadow: 0 9px 18px rgba(12, 7, 18, 0.25), inset 1px 0 rgba(255,255,255,0.18), inset -1px 0 rgba(0,0,0,0.12);
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
-#home .hero-hanging-hook::after {
+#home .hero-pull-ribbon:active { cursor: grabbing; }
+#home .hero-pull-ribbon::before {
   content: '';
   position: absolute;
+  top: 0.35rem;
   left: 50%;
-  bottom: -0.3rem;
-  width: 0.42rem;
-  height: 0.42rem;
-  border: 1.5px solid #b7a8c4;
-  border-radius: 50%;
-  background: #76618f;
-  transform: translateX(-50%);
-}
-#home .hero-hanging-cord {
-  position: absolute;
-  z-index: 13;
-  top: -1.95rem;
-  left: 50%;
-  width: 2px;
-  height: 1.98rem;
+  width: 1.1rem;
+  height: 0.22rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, #71647d 0%, #e2d8e9 48%, #76618f 100%);
-  box-shadow: 0 0 3px rgba(220, 210, 232, 0.38);
+  background: rgba(245, 238, 250, 0.48);
   transform: translateX(-50%);
-  transform-origin: 50% 0%;
 }
-#home .hero-hanging-assembly .hero-depth-frame {
-  position: relative;
+#home .hero-pull-ribbon-tail {
+  display: block;
+  width: 1.3rem;
+  height: 1.7rem;
+  margin-top: 0.28rem;
+  background: linear-gradient(90deg, #594568, #b29bc3 48%, #715c82);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.18));
+}
+#home .hero-pull-ribbon-label {
+  font: 700 0.55rem/1 'Inter', system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+#home .hero-pull-ribbon-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.92;
+}
+#home .hero-pull-ribbon:focus-visible {
+  outline: 2px solid var(--accent-lavender);
+  outline-offset: 4px;
 }
 @media (max-width: 639px) {
-  #home .hero-hanging-hook { top: -2.75rem; }
-  #home .hero-hanging-cord { top: -1.65rem; height: 1.68rem; }
+  #home .hero-pull-ribbon {
+    width: 3.7rem;
+    min-height: 4.7rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  #home .hero-hanging-assembly {
-    will-change: auto;
-  }
+  #home .hero-reveal-frame { will-change: auto; }
 }
