@@ -401,8 +401,6 @@ export default function Hero() {
 
 
               <div className="mt-6 text-center space-y-3">
-                <p className="font-mono text-xs uppercase tracking-[0.22em] text-brand-violet">Hello, I’m</p>
-                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-text-main">{personalInfo.fullName}</h1>
                 <p className="text-base sm:text-xl font-semibold text-text-secondary">Backend Engineer · Applied AI Engineer</p>
                 <div className="flex flex-wrap justify-center gap-2 pt-1">
                   {personalInfo.roles.map((role) => (
