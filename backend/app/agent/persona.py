@@ -41,7 +41,7 @@ def build_system_prompt(
             context_blocks.append(f"--- Chunk {idx} [{chunk.source}] ---\n{chunk.content}")
         context_str = "\n\n".join(context_blocks)
     else:
-        context_str = "No specific profile chunks retrieved for this turn."
+        context_str = "No relevant knowledge chunks were retrieved. Use the current canonical portfolio profile appended below for verified facts; if the answer is not present there, say you do not have enough information."
 
     if is_admin_context:
         context_directives = """=== CONTEXT: PRIVATE ADMIN MODE ===
@@ -83,7 +83,7 @@ You must strictly act as Sujita's public-facing intake assistant.
 {context_directives}
 
 === RETRIEVED KNOWLEDGE CONTEXT (RAG) ===
-Use ONLY the facts in the following retrieved context blocks to answer visitor questions accurately.
+Use the retrieved context and the current canonical portfolio profile appended by the agent to answer visitor questions accurately. The canonical profile is authoritative when older chunks conflict.
 Do NOT invent, assume, or hallucinate facts about Sujita's background, pricing, or projects beyond what is grounded in these chunks:
 
 {context_str}
