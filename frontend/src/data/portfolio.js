@@ -185,7 +185,8 @@ export const projects = [
     number: '04',
     group: 'engineering',
     name: 'CareerOS',
-    contextLabel: 'AI-assisted career product · ResumeRoast repository',
+    repositoryName: 'ResumeRoast',
+    contextLabel: 'AI-assisted career product · ResumeRoast GitHub repository',
     category: 'CareerTech & Resume Intelligence',
     description:
       'An ATS-focused resume analysis product intended to help job seekers identify resume weaknesses and improve application readiness. The linked ResumeRoast repository currently contains the FastAPI and PostgreSQL foundation, SQLModel data layer, Docker setup, and initial job APIs. Resume upload, parsing, ATS scoring, AI feedback, rewriting, authentication, and SaaS billing remain on the development roadmap.',
@@ -221,7 +222,8 @@ export const projects = [
     number: '05',
     group: 'engineering',
     name: 'HabitFlow',
-    contextLabel: 'Social habit-tracking product',
+    repositoryName: 'HabitFlow',
+    contextLabel: 'Social habit-tracking product · HabitFlow GitHub repository',
     category: 'Community & Productivity Platform',
     description:
       'A social habit-tracking platform designed around daily consistency and community accountability. Its documented product scope includes habit streaks, completion analytics, goal-based groups, community activity, connections, leaderboards, AI-generated motivational messages, and optional WhatsApp reminders.',
@@ -290,10 +292,18 @@ export const experience = [
   },
   {
     type: 'project',
-    title: 'Independent Product Engineering',
-    org: 'Self-directed product development',
-    period: '2025 — Present',
-    description: 'Designing and implementing end-to-end products, including API contracts, relational data models, authentication boundaries, real-time workflows, and deployment integrations. This is independent project work, not formal employment.',
+    title: 'CareerOS · ResumeRoast',
+    org: 'Independent product development · Public GitHub repository',
+    period: 'In development',
+    description: 'Built the initial Python/FastAPI backend foundation, PostgreSQL data layer with SQLModel, dependency-injection setup, initial Create Job and Read Jobs APIs, and Docker development setup. Resume upload, parsing, ATS scoring, AI feedback, rewriting, authentication, and billing are roadmap items—not shipped features.',
+    current: true,
+  },
+  {
+    type: 'project',
+    title: 'HabitFlow',
+    org: 'Independent product development · Public GitHub repository',
+    period: 'In development',
+    description: 'Developing the concept and documented architecture for a social habit-tracking product using Angular, TypeScript, Node.js, Express, MongoDB, and Socket.IO. The repository README describes streaks, groups, community activity, leaderboards, AI-coach messages, and optional WhatsApp reminders; those features are not claimed as production-verified.',
     current: true,
   },
 ];

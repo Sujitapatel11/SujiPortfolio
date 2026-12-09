@@ -17,8 +17,8 @@ export default function Experience() {
       <div className="site-container max-w-4xl">
         <SectionHeading
           eyebrow="/ Timeline & Projects"
-          title="Engineering Journey &"
-          accent="Key Milestones"
+          title="Work, Education &"
+          accent="Project Experience"
         />
 
         {/* Timeline */}
