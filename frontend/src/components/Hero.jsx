@@ -1,4 +1,4 @@
-import React, { useId, useRef, useState } from 'react';
+import React, { lazy, Suspense, useId, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -14,6 +14,8 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import WorkspaceScene from './WorkspaceScene';
+
+const HeroOrbitScene = lazy(() => import('./HeroOrbitScene'));
 import { personalInfo } from '../data/portfolio';
 
 const fadeUp = {
@@ -273,6 +275,13 @@ export default function Hero() {
                 <span className="hero-cube-face hero-cube-left" />
                 <span className="hero-cube-face hero-cube-top" />
                 <span className="hero-cube-face hero-cube-bottom" />
+              </div>
+
+              {/* Lightweight WebGL accent; hidden on small screens and decorative only. */}
+              <div className="hero-orbit-anchor" aria-hidden="true">
+                <Suspense fallback={<div className="hero-orbit-fallback"><span /><i /></div>}>
+                  <HeroOrbitScene />
+                </Suspense>
               </div>
 
               {/* Floating Status Card 1: Top Left */}
