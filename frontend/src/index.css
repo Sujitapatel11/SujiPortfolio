@@ -938,3 +938,48 @@ button {
 @media (prefers-reduced-motion: reduce) {
   #home .hero-role-title { transition: none; }
 }
+
+
+/* Interactive monochrome-to-colour portrait reveal. The pull control stays inside the portrait,
+   below the name/headline and away from the spiral card and hero actions. */
+#home .portrait-reveal-frame { isolation: isolate; touch-action: pan-y; }
+#home .portrait-reveal-image {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top; user-select: none; pointer-events: none;
+}
+#home .portrait-reveal-base { filter: grayscale(1) contrast(1.04); }
+#home .portrait-reveal-colour { z-index: 2; transition: clip-path 70ms linear; }
+#home .portrait-pull-track {
+  position: absolute; z-index: 4; top: 0; right: 2.15rem; width: 3px;
+  border-radius: 999px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(70,60,75,.7), rgba(242,226,199,.95), rgba(93,72,95,.8));
+  box-shadow: 0 0 5px rgba(0,0,0,.3);
+}
+#home .portrait-pull-handle {
+  position: absolute; z-index: 5; top: 8%; right: .7rem;
+  display: flex; min-width: 2.9rem; min-height: 4.3rem;
+  flex-direction: column; align-items: center; justify-content: center; gap: .12rem;
+  padding: .45rem .35rem; border: 1px solid rgba(255,255,255,.62);
+  border-radius: .8rem; color: #fff; background: linear-gradient(145deg,#a58ab7,#72577f);
+  box-shadow: 0 8px 20px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.3);
+  transform: translateY(-12%); cursor: grab; touch-action: none; user-select: none;
+}
+#home .portrait-pull-handle:active { cursor: grabbing; }
+#home .portrait-pull-knob { width: 1.1rem; height: .22rem; border-radius: 999px; background: rgba(255,255,255,.65); }
+#home .portrait-pull-label { font: 700 .52rem/1 ui-monospace,monospace; letter-spacing: .1em; }
+#home .portrait-pull-arrow { font-size: 1.1rem; line-height: 1; }
+#home .portrait-reveal-hint {
+  position: absolute; z-index: 3; left: .8rem; bottom: .8rem;
+  max-width: calc(100% - 4.6rem); padding: .45rem .7rem;
+  border: 1px solid rgba(255,255,255,.24); border-radius: 999px;
+  color: #fff; background: rgba(15,12,18,.56); backdrop-filter: blur(8px);
+  font: 600 .58rem/1.2 ui-monospace,monospace; letter-spacing: .06em;
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  #home .portrait-pull-handle { right: .55rem; min-width: 2.65rem; min-height: 4rem; }
+  #home .portrait-pull-track { right: 1.85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .portrait-reveal-colour { transition: none; }
+}
