@@ -15,8 +15,10 @@ export default function DepthAtmosphere() {
     let scrollDepth = 0;
 
     const paint = () => {
-      root.style.setProperty('--ambient-x', pointerX.toFixed(3));
-      root.style.setProperty('--scroll-depth', scrollDepth.toFixed(3));
+      root.style.setProperty('--ambient-left-x', `${pointerX * -18}px`);
+      root.style.setProperty('--ambient-left-y', `${scrollDepth * -46}px`);
+      root.style.setProperty('--ambient-right-x', `${pointerX * 22}px`);
+      root.style.setProperty('--ambient-right-y', `${scrollDepth * -72}px`);
       frame = 0;
     };
 
@@ -47,8 +49,10 @@ export default function DepthAtmosphere() {
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('scroll', onScroll);
       if (frame) window.cancelAnimationFrame(frame);
-      root.style.removeProperty('--ambient-x');
-      root.style.removeProperty('--scroll-depth');
+      root.style.removeProperty('--ambient-left-x');
+      root.style.removeProperty('--ambient-left-y');
+      root.style.removeProperty('--ambient-right-x');
+      root.style.removeProperty('--ambient-right-y');
     };
   }, []);
 
