@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, Cpu, AlertTriangle, Layers, ArrowRight } from 'lucide-react';
+import { FileText, AlertTriangle, Layers } from 'lucide-react';
 
 export default function ResumeRoastPreview({ isVisible }) {
   const [selectedRole, setSelectedRole] = useState('Backend Engineer');
@@ -8,9 +8,9 @@ export default function ResumeRoastPreview({ isVisible }) {
   const roles = ['Backend Engineer', 'Full-Stack Developer', 'Applied AI Engineer'];
 
   const pipelineStages = [
-    { num: '01', name: 'PDF Parser', detail: 'Text extraction & tokenization (Planned)' },
-    { num: '02', name: 'LLM Evaluator', detail: 'Critique & roasting engine (In dev)' },
-    { num: '03', name: 'Action Matrix', detail: 'Bullet rewrite suggestions (Planned)' },
+    { num: '01', name: 'PDF Parser', detail: 'Planned · not shipped' },
+    { num: '02', name: 'LLM Evaluator', detail: 'Planned · not shipped' },
+    { num: '03', name: 'Action Matrix', detail: 'Planned · not shipped' },
   ];
 
   return (
@@ -19,7 +19,7 @@ export default function ResumeRoastPreview({ isVisible }) {
       <div className="flex items-center justify-between px-3 py-1.5 bg-amber-500/10 border-b border-amber-500/20 text-[11px] font-mono">
         <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-semibold">
           <AlertTriangle size={12} />
-          CONCEPT SIMULATION · IN ACTIVE DEVELOPMENT
+          CONCEPT PREVIEW · PIPELINE NOT SHIPPED
         </span>
         <span className="text-[10px] text-text-muted">Planned Architecture</span>
       </div>
@@ -84,7 +84,7 @@ export default function ResumeRoastPreview({ isVisible }) {
                 sample_resume.pdf → {selectedRole}
               </span>
               <span className="text-amber-600 dark:text-amber-400 font-semibold text-[10px]">
-                PLANNED AUDIT SPEC
+                PLANNED DESIGN
               </span>
             </div>
             <p className="text-[11px] text-text-muted leading-relaxed">
@@ -99,14 +99,14 @@ export default function ResumeRoastPreview({ isVisible }) {
         </div>
 
         <div className="text-[11px] text-text-muted font-mono bg-bg-secondary/40 px-2.5 py-1 rounded border border-border">
-          Status: Backend and prompt pipeline currently in engineering stage.
+          Current repository status: backend foundation exists; resume-analysis features remain planned.
         </div>
       </div>
 
       {/* Footer Simulation Tag */}
       <div className="px-3 py-1 bg-bg-secondary/60 border-t border-border text-[10px] font-mono text-text-muted flex justify-between">
         <span>Stack: Python · FastAPI · React · LLM Pipeline</span>
-        <span>Illustrative concept mockup</span>
+        <span>Illustrative · not functional</span>
       </div>
     </div>
   );
