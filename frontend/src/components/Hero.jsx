@@ -43,7 +43,7 @@ export default function Hero() {
   const [portraitReveal, setPortraitReveal] = useState(0);
   const ribbonDrag = useRef(null);
   const ribbonDidDrag = useRef(false);
-  const portraitTravel = 382;
+  const portraitTravel = 360;
 
   const handleRibbonPointerDown = (event) => {
     event.preventDefault();
@@ -364,8 +364,8 @@ export default function Hero() {
               <div className="hero-reveal-window">
               <motion.div
                 className="hero-reveal-frame hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
-                initial={shouldReduceMotion ? false : { y: -portraitTravel }}
-                animate={{ y: shouldReduceMotion || viewMode === 'workspace' ? 0 : -portraitTravel + portraitReveal * portraitTravel }}
+                initial={shouldReduceMotion ? false : { y: '-100%' }}
+                animate={{ y: shouldReduceMotion || viewMode === 'workspace' ? '0%' : `${-100 + portraitReveal * 100}%` }}
                 transition={shouldReduceMotion
                   ? { duration: 0 }
                   : { type: 'spring', stiffness: 115, damping: 22, mass: 0.9 }}
