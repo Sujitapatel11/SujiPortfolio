@@ -838,8 +838,16 @@ button {
   position: relative;
   width: 100%;
   height: 454px;
-  overflow: hidden;
+  overflow: visible;
   padding-top: 0;
+}
+#home .hero-reveal-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
 }
 #home .hero-reveal-frame {
   z-index: 12;
