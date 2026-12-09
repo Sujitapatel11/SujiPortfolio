@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Icosahedron, Torus } from '@react-three/drei';
+import { Float, Torus } from '@react-three/drei';
 
 function OrbitCore() {
   const core = useRef(null);
