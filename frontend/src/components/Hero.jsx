@@ -19,12 +19,22 @@ const HeroOrbitScene = lazy(() => import('./HeroOrbitScene'));
 import { personalInfo } from '../data/portfolio';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 20 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, delay, ease: [0.25, 0.4, 0.25, 1] },
+    transition: { duration: 0.58, delay, ease: [0.22, 0.7, 0.25, 1] },
   }),
+};
+
+const headlineWord = {
+  hidden: { opacity: 0, y: 18, filter: 'blur(5px)' },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.55, ease: [0.22, 0.7, 0.25, 1] },
+  },
 };
 
 export default function Hero() {
@@ -82,7 +92,7 @@ export default function Hero() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              custom={0.1}
+              custom={0.08}
               className="space-y-2"
             >
               <div className="flex items-center gap-2">
@@ -91,9 +101,27 @@ export default function Hero() {
                 </span>
                 <span className="h-px w-12 bg-border-accent" />
               </div>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight text-text-main">
-                {personalInfo.headline}
-              </h1>
+              <motion.h1
+                aria-label={personalInfo.headline}
+                variants={{
+                  hidden: {},
+                  visible: { transition: { delayChildren: 0.16, staggerChildren: 0.055 } },
+                }}
+                initial="hidden"
+                animate="visible"
+                className="hero-headline text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight text-text-main"
+              >
+                {personalInfo.headline.split(/\\s+/).map((word, index) => (
+                  <motion.span
+                    key={`${word}-${index}`}
+                    variants={headlineWord}
+                    className="inline-block"
+                    style={{ marginRight: index === personalInfo.headline.split(/\\s+/).length - 1 ? 0 : '0.22em' }}
+                  >
+                    {word}
+                  </motion.span>
+                ))}
+              </motion.h1>
             </motion.div>
 
             {/* Technical Role Chips */}
@@ -101,17 +129,20 @@ export default function Hero() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              custom={0.2}
+              custom={0.22}
               className="flex flex-wrap gap-2"
             >
-              {personalInfo.roles.map((role) => (
-                <span
+              {personalInfo.roles.map((role, index) => (
+                <motion.span
                   key={role}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.42, delay: 0.32 + index * 0.07, ease: [0.22, 0.7, 0.25, 1] }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs text-text-secondary bg-bg-secondary/70 border border-border hover:border-brand-purple/40 transition-colors"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-purple" />
                   {role}
-                </span>
+                </motion.span>
               ))}
             </motion.div>
 
@@ -120,7 +151,7 @@ export default function Hero() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              custom={0.25}
+              custom={0.72}
               className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-xl"
             >
               {personalInfo.description}
@@ -130,7 +161,7 @@ export default function Hero() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              custom={0.3}
+              custom={0.49}
               className="max-w-xl border-l-2 border-brand-purple/50 pl-4 text-sm leading-relaxed text-text-secondary"
             >
               <span className="font-semibold text-text-main">Engineering focus:</span>{' '}
@@ -142,7 +173,7 @@ export default function Hero() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              custom={0.35}
+              custom={0.6}
               className="flex flex-wrap items-center gap-3 pt-1"
             >
               <a
@@ -269,13 +300,18 @@ export default function Hero() {
                 const bounds = stage.getBoundingClientRect();
                 const x = (event.clientX - bounds.left) / bounds.width;
                 const y = (event.clientY - bounds.top) / bounds.height;
+                stage.style.setProperty('--hero-pointer-x', `${x * 100}%`);
+                stage.style.setProperty('--hero-pointer-y', `${y * 100}%`);
                 const frame = stage.querySelector('.hero-depth-frame');
                 if (!frame) return;
                 frame.style.transform = `perspective(1100px) rotateX(${(0.5 - y) * 9}deg) rotateY(${(x - 0.5) * 11}deg) translateZ(12px)`;
               }}
               onPointerLeave={(event) => {
-                const frame = event.currentTarget.querySelector('.hero-depth-frame');
+                const stage = event.currentTarget;
+                const frame = stage.querySelector('.hero-depth-frame');
                 if (frame) frame.style.transform = '';
+                stage.style.removeProperty('--hero-pointer-x');
+                stage.style.removeProperty('--hero-pointer-y');
               }}
             >
               {/* Quiet 3D backplate gives the hero visual a little physical depth. */}
