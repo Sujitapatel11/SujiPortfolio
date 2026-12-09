@@ -12,6 +12,7 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import PointerSpotlight from './components/PointerSpotlight';
+import DepthAtmosphere from './components/DepthAtmosphere';
 import ChatDrawer from './components/ChatDrawer';
 import { AdminAuthProvider } from './admin/AdminAuthContext';
 
@@ -36,6 +37,7 @@ function PublicPortfolio() {
   return (
     <div className="relative min-h-screen bg-bg-primary text-text-main transition-colors duration-200">
       <div className="ambient-glow" />
+      <DepthAtmosphere />
       <PointerSpotlight />
       <Navbar />
       <main className="relative z-10">
@@ -52,7 +54,7 @@ function PublicPortfolio() {
       {!chatOpen && (
         <button
           onClick={() => setChatOpen(true)}
-          className="fixed bottom-6 right-6 z-40 rounded-full flex items-center justify-center text-white transition-all duration-200 hover:scale-105 shadow-xl cursor-pointer"
+          className="floating-depth-action fixed bottom-6 right-6 z-40 rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-xl cursor-pointer"
           style={{
             background: 'var(--accent-violet)',
             boxShadow: '0 4px 16px rgba(118, 97, 143, 0.22)',
