@@ -362,6 +362,7 @@ export default function Hero() {
 
               {/* Fixed reveal window clips the portrait until its ribbon is pulled down. */}
               <div className="hero-reveal-window">
+                <div className="hero-reveal-clip">
               <motion.div
                 className="hero-reveal-frame hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
                 initial={shouldReduceMotion ? false : { y: '-100%' }}
@@ -418,6 +419,7 @@ export default function Hero() {
                   </div>
                 </div>
               </motion.div>
+                </div>
               {viewMode === 'portrait' && <button
                 type="button"
                 className="hero-pull-ribbon"
