@@ -1,5 +1,5 @@
-import React, { lazy, Suspense, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   Github,
@@ -38,44 +38,26 @@ const headlineWord = {
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
-  const [portraitReveal, setPortraitReveal] = useState(0);
-  const ribbonDrag = useRef(null);
-  const ribbonDidDrag = useRef(false);
-  const portraitTravel = 360;
+  const [activeRoleIndex, setActiveRoleIndex] = useState(0);
 
-  const handleRibbonPointerDown = (event) => {
-    event.preventDefault();
-    event.currentTarget.setPointerCapture(event.pointerId);
-    ribbonDrag.current = { startY: event.clientY, startProgress: portraitReveal };
-    ribbonDidDrag.current = false;
-  };
+  useEffect(() => {
+    if (personalInfo.roles.length < 2) return undefined;
+    const intervalId = window.setInterval(() => {
+      setActiveRoleIndex((current) => (current + 1) % personalInfo.roles.length);
+    }, 3000);
+    return () => window.clearInterval(intervalId);
+  }, []);
 
-  const handleRibbonPointerMove = (event) => {
-    if (!ribbonDrag.current) return;
-    const delta = event.clientY - ribbonDrag.current.startY;
-    if (Math.abs(delta) > 4) ribbonDidDrag.current = true;
-    const next = Math.max(0, Math.min(1, ribbonDrag.current.startProgress + delta / portraitTravel));
-    setPortraitReveal(next);
-  };
-
-  const handleRibbonPointerUp = () => {
-    if (!ribbonDrag.current) return;
-    const wasDragged = ribbonDidDrag.current;
-    ribbonDrag.current = null;
-    setPortraitReveal((progress) => {
-      if (!wasDragged) return progress >= 0.5 ? 0 : 1;
-      return progress >= 0.42 ? 1 : 0;
-    });
-  };
   return (
     <section
       id="home"
       className="portfolio-section relative flex min-h-[92vh] items-center overflow-hidden pt-28 pb-16"
     >
+      <div className="hero-hanging-pull" aria-hidden="true" />
       <div className="site-container relative z-10">
         <div className="flex flex-col gap-8 lg:gap-10 items-center">
           {/* Supporting introduction follows the portrait and identity. */}
-          <div className="order-2 w-full max-w-4xl flex flex-col gap-6 text-center items-center">
+          <div className="order-1 w-full max-w-4xl flex flex-col gap-6 text-center items-center">
             {/* Terminal greeting badge */}
             <motion.div
               variants={fadeUp}
@@ -125,26 +107,26 @@ export default function Hero() {
               </motion.h1>
             </motion.div>
 
-            {/* Technical Role Chips */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0.22}
-              className="flex flex-wrap gap-2"
-            >
-              {personalInfo.roles.map((role, index) => (
-                <motion.span
-                  key={role}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.42, delay: 0.32 + index * 0.07, ease: [0.22, 0.7, 0.25, 1] }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs text-text-secondary bg-bg-secondary/70 border border-border hover:border-brand-purple/40 transition-colors"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-purple" />
-                  {role}
-                </motion.span>
-              ))}
+            {/* Spiral-bound role card — rotates through verified profile roles. */}
+            <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.22}
+              className="hero-role-card-wrap" aria-label="Professional roles">
+              <div className="hero-role-spirals" aria-hidden="true">
+                {Array.from({ length: 11 }, (_, index) => <span key={index} />)}
+              </div>
+              <div className="hero-role-paper">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div key={personalInfo.roles[activeRoleIndex]} className="hero-role-title"
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12, rotateX: -7 }}
+                    animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10, rotateX: 6 }}
+                    transition={{ duration: shouldReduceMotion ? 0 : 0.38, ease: [0.22, 0.7, 0.25, 1] }}>
+                    {personalInfo.roles[activeRoleIndex]}
+                  </motion.div>
+                </AnimatePresence>
+                <span className="hero-role-counter">
+                  {String(activeRoleIndex + 1).padStart(2, '0')} / {String(personalInfo.roles.length).padStart(2, '0')}
+                </span>
+              </div>
             </motion.div>
 
             {/* Description */}
@@ -241,7 +223,7 @@ export default function Hero() {
           </div>
 
           {/* Portrait is the first and primary element in the hero. */}
-          <div className="order-1 relative w-full max-w-[560px]">
+          <div className="order-2 relative w-full max-w-[560px]">
             {/* Main Visual Container */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -331,13 +313,13 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Fixed reveal window clips the portrait until its ribbon is pulled down. */}
+              {/* Portrait follows the role card as the primary visual. */}
               <div className="hero-reveal-window">
                 <div className="hero-reveal-clip">
               <motion.div
                 className="hero-reveal-frame hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
                 initial={shouldReduceMotion ? false : { y: '-100%' }}
-                animate={{ y: shouldReduceMotion ? '0%' : `${-100 + portraitReveal * 100}%` }}
+                animate={{ y: '0%' }}
                 transition={shouldReduceMotion
                   ? { duration: 0 }
                   : { type: 'spring', stiffness: 115, damping: 22, mass: 0.9 }}
@@ -373,24 +355,7 @@ export default function Hero() {
                 </div>
               </motion.div>
                 </div>
-              <button
-                type="button"
-                className="hero-pull-ribbon"
-                aria-label={portraitReveal >= 0.5 ? "Pull ribbon up to hide portrait" : "Pull ribbon down to reveal portrait"}
-                aria-expanded={portraitReveal >= 0.5}
-                onPointerDown={handleRibbonPointerDown}
-                onPointerMove={handleRibbonPointerMove}
-                onPointerUp={handleRibbonPointerUp}
-                onPointerCancel={handleRibbonPointerUp}
-                onClick={(event) => {
-                  if (event.detail !== 0) return;
-                  setPortraitReveal((progress) => progress >= 0.5 ? 0 : 1);
-                }}
-              >
-                <span className="hero-pull-ribbon-tail" aria-hidden="true" />
-                <span className="hero-pull-ribbon-label">{portraitReveal >= 0.5 ? 'PULL UP' : 'PULL DOWN'}</span>
-                <span className="hero-pull-ribbon-arrow" aria-hidden="true">{portraitReveal >= 0.5 ? '↑' : '↓'}</span>
-              </button>
+
               </div>
             {/* Identity nameplate replaces the old visual-mode switcher. */}
             <div className="hero-portrait-nameplate" aria-label={personalInfo.fullName}>
@@ -400,11 +365,6 @@ export default function Hero() {
 
               <div className="mt-6 text-center space-y-3">
                 <p className="text-base sm:text-xl font-semibold text-text-secondary">Backend Engineer · Applied AI Engineer</p>
-                <div className="flex flex-wrap justify-center gap-2 pt-1">
-                  {personalInfo.roles.map((role) => (
-                    <span key={role} className="rounded-full border border-border bg-bg-secondary/80 px-3 py-1.5 text-xs font-mono text-text-secondary">{role}</span>
-                  ))}
-                </div>
               </div>
             </motion.div>
           </div>
