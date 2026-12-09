@@ -14,6 +14,7 @@ const previews = {
   urminexus: UrmiNexusPreview,
   sujiportfolio: SujiPortfolioPreview,
   resumeroast: ResumeRoastPreview,
+  careeros: ResumeRoastPreview,
 };
 
 const filters = [

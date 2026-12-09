@@ -1,13 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import SectionHeading from './SectionHeading';
-import { GraduationCap, FolderGit2, Sparkles, CheckCircle2 } from 'lucide-react';
+import { GraduationCap, FolderGit2, Sparkles, Briefcase } from 'lucide-react';
 import { experience } from '../data/portfolio';
 
 const typeIcons = {
   education: GraduationCap,
   project: FolderGit2,
   concept: Sparkles,
+  work: Briefcase,
 };
 
 export default function Experience() {
