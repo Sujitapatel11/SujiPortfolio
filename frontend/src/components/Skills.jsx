@@ -126,8 +126,27 @@ export default function Skills() {
                     onClick={() => {
                       if (!isActive) setActiveIndex(index);
                     }}
+                    onPointerMove={(event) => {
+                      if (event.pointerType !== 'mouse') return;
+                      const inner = event.currentTarget.querySelector('.skill-depth-inner');
+                      if (!inner) return;
+                      const bounds = inner.getBoundingClientRect();
+                      const x = (event.clientX - bounds.left) / bounds.width;
+                      const y = (event.clientY - bounds.top) / bounds.height;
+                      inner.style.setProperty('--skill-tilt-x', `${(0.5 - y) * 13}deg`);
+                      inner.style.setProperty('--skill-tilt-y', `${(x - 0.5) * 15}deg`);
+                      inner.style.setProperty('--skill-pointer-x', `${x * 100}%`);
+                      inner.style.setProperty('--skill-pointer-y', `${y * 100}%`);
+                    }}
+                    onPointerLeave={(event) => {
+                      const inner = event.currentTarget.querySelector('.skill-depth-inner');
+                      if (!inner) return;
+                      inner.style.setProperty('--skill-tilt-x', '0deg');
+                      inner.style.setProperty('--skill-tilt-y', '0deg');
+                    }}
                     aria-label={`${skill.name}, ${skill.categoryLabel}`}
                   >
+                    <div className="skill-depth-inner">
                     <div className="mb-5 flex w-full items-center justify-between">
                       <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-text-muted">
                         {String(index + 1).padStart(2, '0')} / {String(filteredSkills.length).padStart(2, '0')}
@@ -160,6 +179,7 @@ export default function Skills() {
                         <div className="h-full w-full rounded-full bg-brand-violet" />
                       </div>
                     )}
+                    </div>
                   </motion.article>
                 );
               })}
