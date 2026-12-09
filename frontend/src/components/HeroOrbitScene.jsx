@@ -19,10 +19,10 @@ function OrbitCore() {
   });
 
   return (
-    <Float speed={0.7} rotationIntensity={0.08} floatIntensity={0.12}>
+    <Float speed={1.05} rotationIntensity={0.18} floatIntensity={0.22}>
       <group>
         <mesh ref={core}>
-          <icosahedronGeometry args={[0.72, 1]} />
+          <icosahedronGeometry args={[0.9, 1]} />
           <meshPhysicalMaterial
             color="#A895B8"
             metalness={0.62}
@@ -32,10 +32,10 @@ function OrbitCore() {
             flatShading
           />
         </mesh>
-        <Torus ref={outer} args={[1.08, 0.012, 8, 96]} rotation={[0.82, 0.25, 0.2]}>
+        <Torus ref={outer} args={[1.32, 0.018, 8, 96]} rotation={[0.82, 0.25, 0.2]}>
           <meshStandardMaterial color="#DCD2E8" metalness={0.7} roughness={0.28} />
         </Torus>
-        <Torus ref={inner} args={[0.91, 0.009, 8, 96]} rotation={[1.15, -0.55, 0.5]}>
+        <Torus ref={inner} args={[1.08, 0.014, 8, 96]} rotation={[1.15, -0.55, 0.5]}>
           <meshStandardMaterial color="#76618F" metalness={0.65} roughness={0.3} />
         </Torus>
         <pointLight color="#A895B8" intensity={1.2} distance={4} />
@@ -49,6 +49,7 @@ function StaticFallback() {
     <div className="hero-orbit-fallback" aria-hidden="true">
       <span />
       <i />
+      <b />
     </div>
   );
 }
