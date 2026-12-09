@@ -833,3 +833,13 @@ button {
 @media (prefers-reduced-motion: reduce) {
   #home .hero-reveal-frame { will-change: auto; }
 }
+
+#home .hero-reveal-window {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  padding-top: 0;
+}
+#home .hero-reveal-frame {
+  z-index: 12;
+}
