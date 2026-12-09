@@ -758,3 +758,62 @@ button {
   }
 }
 
+
+
+/* Hanging portrait reveal — lightweight CSS hardware, animated as one assembly. */
+#home .hero-hanging-assembly {
+  position: relative;
+  z-index: 12;
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+}
+#home .hero-hanging-hook {
+  position: absolute;
+  z-index: 14;
+  top: -3.15rem;
+  left: 50%;
+  width: 1.15rem;
+  height: 1.45rem;
+  border: 2px solid #9b8aab;
+  border-bottom-color: transparent;
+  border-radius: 0.7rem 0.7rem 0.25rem 0.25rem;
+  transform: translateX(-50%) rotate(180deg);
+  filter: drop-shadow(0 2px 2px rgba(8, 5, 12, 0.22));
+}
+#home .hero-hanging-hook::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.3rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border: 1.5px solid #b7a8c4;
+  border-radius: 50%;
+  background: #76618f;
+  transform: translateX(-50%);
+}
+#home .hero-hanging-cord {
+  position: absolute;
+  z-index: 13;
+  top: -1.95rem;
+  left: 50%;
+  width: 2px;
+  height: 1.98rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #71647d 0%, #e2d8e9 48%, #76618f 100%);
+  box-shadow: 0 0 3px rgba(220, 210, 232, 0.38);
+  transform: translateX(-50%);
+  transform-origin: 50% 0%;
+}
+#home .hero-hanging-assembly .hero-depth-frame {
+  position: relative;
+}
+@media (max-width: 639px) {
+  #home .hero-hanging-hook { top: -2.75rem; }
+  #home .hero-hanging-cord { top: -1.65rem; height: 1.68rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .hero-hanging-assembly {
+    will-change: auto;
+  }
+}
