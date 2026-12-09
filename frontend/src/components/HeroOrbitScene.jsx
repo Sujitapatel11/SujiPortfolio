@@ -10,10 +10,17 @@ function OrbitCore() {
   const halo = useRef(null);
   const pointer = useRef({ x: 0, y: 0 });
 
+  useEffect(() => {
+    const onPointerMove = (event) => {
+      pointer.current.x = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+      pointer.current.y = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onPointerMove);
+  }, []);
+
   useFrame((state, delta) => {
     const step = Math.min(delta, 0.035);
-    pointer.current.x = state.pointer.x;
-    pointer.current.y = state.pointer.y;
 
     if (core.current) {
       core.current.rotation.x += (pointer.current.y * 0.12 - core.current.rotation.x) * 0.025;
