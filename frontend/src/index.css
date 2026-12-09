@@ -856,3 +856,70 @@ button {
 @media (max-width: 639px) {
   #home .hero-reveal-window { height: 374px; }
 }
+
+
+/* Nameplate occupies the former portrait/workspace switcher position. */
+#home .hero-portrait-nameplate {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 30rem);
+  min-height: 4.1rem;
+  margin: 0.8rem auto 0;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid rgba(220, 210, 232, 0.82);
+  border-radius: 1rem;
+  color: var(--text-primary);
+  background: linear-gradient(110deg, rgba(118, 97, 143, 0.30), rgba(168, 149, 184, 0.18) 52%, rgba(118, 97, 143, 0.28));
+  box-shadow: 0 10px 26px rgba(8, 5, 12, 0.20), inset 0 1px rgba(255,255,255,0.16);
+  text-align: center;
+  font-size: clamp(1.05rem, 3.4vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: 0.035em;
+}
+#home .hero-pull-ribbon {
+  top: calc(100% - 0.35rem);
+}
+@media (max-width: 639px) {
+  #home .hero-portrait-nameplate {
+    width: min(94%, 30rem);
+    min-height: 3.55rem;
+    margin-top: 0.65rem;
+    padding: 0.65rem 0.9rem;
+    font-size: 1.12rem;
+  }
+}
+
+
+/* Keep the portrait identity label in the former visual-mode switcher position. */
+#home .hero-portrait-nameplate {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 30rem);
+  min-height: 4.1rem;
+  margin: 0.8rem auto 0;
+  padding: 0.8rem 1.25rem;
+  border: 1px solid rgba(220, 210, 232, 0.82);
+  border-radius: 1rem;
+  color: var(--text-primary);
+  background: linear-gradient(110deg, rgba(118, 97, 143, 0.30), rgba(168, 149, 184, 0.18) 52%, rgba(118, 97, 143, 0.28));
+  box-shadow: 0 10px 26px rgba(8, 5, 12, 0.20), inset 0 1px rgba(255,255,255,0.16);
+  text-align: center;
+  font-size: clamp(1.05rem, 3.4vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: 0.035em;
+}
+@media (max-width: 639px) {
+  #home .hero-portrait-nameplate {
+    width: min(94%, 30rem);
+    min-height: 3.55rem;
+    margin-top: 0.65rem;
+    padding: 0.65rem 0.9rem;
+    font-size: 1.12rem;
+  }
+}
