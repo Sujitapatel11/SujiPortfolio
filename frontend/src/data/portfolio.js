@@ -34,7 +34,7 @@ export const navLinks = [
 
 /* Portfolio highlights — kept intentionally factual and modest */
 export const stats = [
-  { label: 'Featured builds', value: '03', icon: 'projects' },
+  { label: 'Featured builds', value: '05', icon: 'projects' },
   { label: 'Python backend frameworks', value: '02', icon: 'tech' },
   { label: 'Education', value: 'B.Tech CSE', icon: 'status' },
 ];
@@ -176,6 +176,79 @@ export const projects = [
           'Separate public and authenticated admin tool contexts.',
           'FastAPI backend, PostgreSQL persistence, and Alembic migrations.',
           'Responsive React portfolio with an accessible muted-purple design system.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'careeros',
+    number: '04',
+    group: 'engineering',
+    name: 'CareerOS',
+    contextLabel: 'AI-assisted career product · ResumeRoast repository',
+    category: 'CareerTech & Resume Intelligence',
+    description:
+      'An ATS-focused resume analysis product intended to help job seekers identify resume weaknesses and improve application readiness. The linked ResumeRoast repository currently contains the FastAPI and PostgreSQL foundation, SQLModel data layer, Docker setup, and initial job APIs. Resume upload, parsing, ATS scoring, AI feedback, rewriting, authentication, and SaaS billing remain on the development roadmap.',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'SQLModel', 'SQLAlchemy', 'Docker'],
+    github: 'https://github.com/Sujitapatel11/ResumeRoast',
+    isPrivateRepo: false,
+    status: 'in-development',
+    statusLabel: 'In development',
+    featureGroups: [
+      {
+        title: 'Implemented foundation · repository README',
+        status: 'implemented',
+        items: [
+          'FastAPI application setup, routing, health check, and dependency-injection basics.',
+          'PostgreSQL integration with SQLModel, Pydantic models, and database sessions.',
+          'Initial Create Job and Read Jobs API endpoints.',
+          'Docker infrastructure and local development setup.',
+        ],
+      },
+      {
+        title: 'Planned · not yet shipped',
+        status: 'planned',
+        items: [
+          'Resume upload, storage, parsing, and versioning.',
+          'ATS scoring, AI resume feedback, suggestions, and resume rewriting.',
+          'Authentication, JWT authorization, dashboard, subscription plans, and payments.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'habitflow',
+    number: '05',
+    group: 'engineering',
+    name: 'HabitFlow',
+    contextLabel: 'Social habit-tracking product',
+    category: 'Community & Productivity Platform',
+    description:
+      'A social habit-tracking platform designed around daily consistency and community accountability. Its documented product scope includes habit streaks, completion analytics, goal-based groups, community activity, connections, leaderboards, AI-generated motivational messages, and optional WhatsApp reminders.',
+    tech: ['Angular', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'Socket.IO', 'Twilio'],
+    github: 'https://github.com/Sujitapatel11/HabitFlow',
+    isPrivateRepo: false,
+    status: 'in-development',
+    statusLabel: 'In development',
+    featureGroups: [
+      {
+        title: 'Documented product scope',
+        status: 'planned',
+        items: [
+          'Email and password authentication, daily habit tracking, streaks, and completion rates.',
+          'Community feed activity when habits are completed, plus goal-based groups and live member activity.',
+          'Find people with similar goals, send connection requests, and compare streaks on leaderboards.',
+          'Dashboard analytics and AI-coach motivational messages based on progress.',
+          'Optional WhatsApp reminders through Twilio.',
+        ],
+      },
+      {
+        title: 'Repository technology and release status',
+        status: 'partial',
+        items: [
+          'README documents Angular 21, Node.js with Express 4, MongoDB Atlas with Mongoose, and Socket.IO client.',
+          'The README describes Render and Netlify deployment steps; a verified public production URL is not currently listed.',
+          'Feature descriptions are documented in the repository README; individual end-to-end implementation and production readiness are not independently verified here.',
         ],
       },
     ],
