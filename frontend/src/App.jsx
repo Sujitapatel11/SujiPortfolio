@@ -52,7 +52,7 @@ function PublicPortfolio() {
       {!chatOpen && (
         <button
           onClick={() => setChatOpen(true)}
-          className="fixed bottom-6 right-6 z-40 rounded-full flex items-center justify-center text-white transition-all duration-200 hover:scale-105 shadow-xl cursor-pointer"
+          className="floating-depth-action fixed bottom-6 right-6 z-40 rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-xl cursor-pointer"
           style={{
             background: 'var(--accent-violet)',
             boxShadow: '0 4px 16px rgba(118, 97, 143, 0.22)',
