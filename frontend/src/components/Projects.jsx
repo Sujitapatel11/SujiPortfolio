@@ -41,17 +41,25 @@ function ProjectCard({ project, index }) {
     <motion.article
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -3, rotateX: 0.8, rotateY: -0.8 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.38, delay: index * 0.06 }}
-      onMouseMove={(event) => {
-        const bounds = event.currentTarget.getBoundingClientRect();
-        event.currentTarget.style.setProperty('--card-pointer-x', `${event.clientX - bounds.left}px`);
-        event.currentTarget.style.setProperty('--card-pointer-y', `${event.clientY - bounds.top}px`);
+      onPointerMove={(event) => {
+        if (event.pointerType !== 'mouse') return;
+        const card = event.currentTarget;
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        const rotateY = (x - 0.5) * 12;
+        const rotateX = (0.5 - y) * 10;
+        card.style.setProperty('--card-pointer-x', `${x * 100}%`);
+        card.style.setProperty('--card-pointer-y', `${y * 100}%`);
+        card.style.transform = `perspective(1200px) translateY(-7px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
       }}
-      onMouseLeave={(event) => {
-        event.currentTarget.style.removeProperty('--card-pointer-x');
-        event.currentTarget.style.removeProperty('--card-pointer-y');
+      onPointerLeave={(event) => {
+        const card = event.currentTarget;
+        card.style.transform = '';
+        card.style.removeProperty('--card-pointer-x');
+        card.style.removeProperty('--card-pointer-y');
       }}
       style={{ transformStyle: 'preserve-3d' }}
       className="surface-card project-depth-card flex min-w-0 h-full flex-col overflow-hidden"
