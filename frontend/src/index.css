@@ -611,3 +611,150 @@ button {
     transform: translateY(1px) scale(.96);
   }
 }
+
+/* Stage 1 — cinematic hero polish. Scoped to the existing hero only. */
+#home {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 42% 48% at 78% 43%, rgba(118, 97, 143, 0.105), transparent 74%),
+    radial-gradient(ellipse 38% 32% at 12% 20%, rgba(168, 149, 184, 0.055), transparent 76%);
+}
+
+#home::before {
+  content: '';
+  position: absolute;
+  inset: 8% 2% 8% 48%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.62;
+  background:
+    radial-gradient(ellipse at 58% 44%, rgba(168, 149, 184, 0.14), transparent 42%),
+    radial-gradient(ellipse at 48% 55%, rgba(118, 97, 143, 0.11), transparent 64%);
+  filter: blur(28px);
+  transform: translate3d(var(--hero-parallax-x, 0px), var(--hero-parallax-y, 0px), 0);
+  transition: opacity 260ms ease;
+}
+
+#home .hero-headline {
+  text-wrap: balance;
+  perspective: 900px;
+}
+
+#home .hero-headline > span {
+  transform-origin: 50% 100%;
+  will-change: transform, opacity, filter;
+}
+
+#home .hero-depth-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+#home .hero-depth-stage::before {
+  content: '';
+  position: absolute;
+  inset: 7% -5% 2% 8%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 48%;
+  background: radial-gradient(ellipse, rgba(168, 149, 184, 0.16), rgba(118, 97, 143, 0.045) 46%, transparent 72%);
+  filter: blur(24px);
+  transform: translate3d(
+    var(--hero-light-x, 0px),
+    var(--hero-light-y, 0px),
+    -18px
+  );
+  transition: transform 320ms ease-out;
+}
+
+#home .hero-depth-frame {
+  box-shadow:
+    0 28px 72px rgba(8, 5, 12, 0.28),
+    0 0 0 1px rgba(220, 210, 232, 0.055),
+    0 0 48px rgba(118, 97, 143, 0.10);
+}
+
+#home .hero-depth-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(132deg, rgba(255,255,255,0.13), transparent 24%, transparent 70%, rgba(168,149,184,0.09));
+  opacity: 0.62;
+}
+
+#home .hero-orbit-anchor {
+  filter: drop-shadow(0 12px 24px rgba(118, 97, 143, 0.2));
+  transform: translate3d(
+    var(--hero-orbit-x, 0px),
+    var(--hero-orbit-y, 0px),
+    24px
+  );
+  transition: transform 340ms cubic-bezier(.2,.75,.25,1);
+}
+
+#home .hero-orbit-fallback b {
+  position: absolute;
+  width: 5.8rem;
+  height: 2.2rem;
+  border: 1px solid rgba(220, 210, 232, 0.26);
+  border-radius: 50%;
+  transform: rotate(54deg);
+}
+
+#home .hero-depth-cube {
+  filter: drop-shadow(0 8px 14px rgba(118, 97, 143, 0.2));
+}
+
+#home .hero-depth-backplate {
+  border-color: rgba(220, 210, 232, 0.22);
+  background: linear-gradient(145deg, rgba(168, 149, 184, 0.13), rgba(118, 97, 143, 0.035));
+}
+
+#home .btn-primary,
+#home .btn-ghost {
+  transition:
+    transform 240ms cubic-bezier(.2,.75,.25,1),
+    box-shadow 240ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #home .btn-primary:hover,
+  #home .btn-ghost:hover {
+    transform: translateY(-3px) perspective(600px) rotateX(2deg);
+  }
+}
+
+@media (max-width: 639px) {
+  #home::before {
+    inset: 34% -18% 4% 26%;
+    opacity: 0.4;
+  }
+  #home .hero-depth-stage::before {
+    filter: blur(18px);
+  }
+  #home .hero-depth-frame {
+    box-shadow: 0 18px 42px rgba(8, 5, 12, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home::before,
+  #home .hero-depth-stage::before {
+    transform: none;
+    transition: none;
+  }
+  #home .hero-orbit-anchor {
+    transform: none;
+    transition: none;
+  }
+  #home .hero-headline > span {
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
