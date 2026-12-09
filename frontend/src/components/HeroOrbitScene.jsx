@@ -1,4 +1,5 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, Icosahedron, Torus } from '@react-three/drei';
 
@@ -53,6 +54,19 @@ function StaticFallback() {
 }
 
 export default function HeroOrbitScene() {
+  const [desktopPointer, setDesktopPointer] = useState(false);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 640px) and (pointer: fine)');
+    const update = () => setDesktopPointer(query.matches);
+    update();
+    query.addEventListener?.('change', update);
+    return () => query.removeEventListener?.('change', update);
+  }, []);
+
+  if (!desktopPointer || reducedMotion) return <StaticFallback />;
+
   return (
     <div className="hero-orbit-canvas" aria-hidden="true">
       <Canvas
