@@ -1,373 +1,181 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import {
-  ArrowRight,
-  Github,
-  Linkedin,
-  Terminal,
-  Sparkles,
-  Download,
-  Server,
-  Cpu,
-  Layers,
-  Code2,
-  CheckCircle2,
-} from 'lucide-react';
-
-const HeroOrbitScene = lazy(() => import('./HeroOrbitScene'));
+import { ArrowRight, Download, Github, Linkedin } from 'lucide-react';
 import { personalInfo } from '../data/portfolio';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 18 },
   visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.58, delay, ease: [0.22, 0.7, 0.25, 1] },
+    opacity: 1, y: 0,
+    transition: { duration: 0.55, delay, ease: [0.22, 0.7, 0.25, 1] },
   }),
 };
 
-const headlineWord = {
-  hidden: { opacity: 0, y: 18, filter: 'blur(5px)' },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.55, ease: [0.22, 0.7, 0.25, 1] },
-  },
-};
-
 export default function Hero() {
-  const shouldReduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion();
   const [activeRoleIndex, setActiveRoleIndex] = useState(0);
+  const [portraitReveal, setPortraitReveal] = useState(0);
+  const portraitFrameRef = useRef(null);
+  const pullDragRef = useRef(null);
 
   useEffect(() => {
     if (personalInfo.roles.length < 2) return undefined;
-    const intervalId = window.setInterval(() => {
-      setActiveRoleIndex((current) => (current + 1) % personalInfo.roles.length);
+    const timer = window.setInterval(() => {
+      setActiveRoleIndex((index) => (index + 1) % personalInfo.roles.length);
     }, 3000);
-    return () => window.clearInterval(intervalId);
+    return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <section
-      id="home"
-      className="portfolio-section relative flex min-h-[92vh] items-center overflow-hidden pt-28 pb-16"
-    >
+    <section id="home" className="portfolio-section relative min-h-[92vh] overflow-hidden pt-28 pb-16">
       <div className="hero-hanging-pull" aria-hidden="true" />
       <div className="site-container relative z-10">
-        <div className="flex flex-col gap-8 lg:gap-10 items-center">
-          {/* Supporting introduction follows the portrait and identity. */}
-          <div className="order-1 w-full max-w-4xl flex flex-col gap-6 text-center items-center">
-            {/* Terminal greeting badge */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-secondary/90 border border-brand-violet/30 w-fit font-mono text-xs text-brand-purple shadow-sm"
-            >
-              <Terminal size={13} className="text-brand-violet" />
-              <span>{personalInfo.greeting}</span>
-              <span className="w-1.5 h-3.5 bg-brand-purple animate-blink" />
-            </motion.div>
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center gap-7 text-center">
+          <motion.p variants={fadeUp} initial="hidden" animate="visible" custom={0}
+            className="flex items-center gap-2 text-sm sm:text-base font-medium text-text-secondary">
+            <span className="h-2 w-2 rounded-full bg-text-muted" />
+            Backend &amp; Applied AI Engineer
+          </motion.p>
 
-            {/* Brand Title & Hero Headline */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0.08}
-              className="space-y-2"
-            >
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs uppercase tracking-widest text-brand-violet font-semibold">
-                  // {personalInfo.brand} ARCHITECTURE
-                </span>
-                <span className="h-px w-12 bg-border-accent" />
-              </div>
-              <motion.h1
-                aria-label={personalInfo.headline}
-                variants={{
-                  hidden: {},
-                  visible: { transition: { delayChildren: 0.16, staggerChildren: 0.055 } },
+          <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.08}
+            className="w-full space-y-3">
+            <h1 className="hero-headline text-4xl font-extrabold leading-[1.08] tracking-tight text-text-main sm:text-5xl lg:text-6xl">
+              Hi, I'm {personalInfo.fullName}.
+            </h1>
+            <p className="mx-auto max-w-2xl text-base leading-relaxed text-text-secondary sm:text-xl">
+              {personalInfo.headline}
+            </p>
+          </motion.div>
+
+          <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.18}
+            className="hero-role-card-wrap" aria-label="Professional roles">
+            <div className="hero-role-spirals" aria-hidden="true">
+              {Array.from({ length: 11 }, (_, index) => <span key={index} />)}
+            </div>
+            <div className="hero-role-paper">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div key={personalInfo.roles[activeRoleIndex]} className="hero-role-title"
+                  initial={reduceMotion ? false : { opacity: 0, y: 10, rotateX: -6 }}
+                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -8, rotateX: 5 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.36 }}>
+                  {personalInfo.roles[activeRoleIndex]}
+                </motion.div>
+              </AnimatePresence>
+              <span className="hero-role-counter">
+                {String(activeRoleIndex + 1).padStart(2, '0')} / {String(personalInfo.roles.length).padStart(2, '0')}
+              </span>
+            </div>
+          </motion.div>
+
+          <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.28}
+            className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <a href="#contact" className="btn-primary inline-flex items-center gap-3">
+              Hire me <ArrowRight size={16} />
+            </a>
+            <a href="#projects" onClick={(event) => {
+              event.preventDefault();
+              document.querySelector('#projects')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+            }} className="btn-ghost inline-flex items-center gap-2">
+              See my work
+            </a>
+          </motion.div>
+
+          <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.34}
+            className="flex items-center justify-center gap-2">
+            <a href={personalInfo.resume} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs text-text-secondary transition-colors hover:border-brand-purple/50 hover:text-text-main">
+              <Download size={14} /> Resume PDF
+            </a>
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub Profile" className="rounded-full border border-border p-2 text-text-secondary hover:text-text-main">
+              <Github size={15} />
+            </a>
+            {personalInfo.linkedin && <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn Profile" className="rounded-full border border-border p-2 text-text-secondary hover:text-text-main">
+              <Linkedin size={15} />
+            </a>}
+          </motion.div>
+
+          <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.42}
+            className="hero-reference-portrait mt-3 w-full max-w-[560px]">
+            <div ref={portraitFrameRef} className="portrait-reveal-frame relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border-accent bg-bg-secondary shadow-xl">
+              <img src="/assets/suji-portrait.jpg"
+                alt="Sujita Patel portrait in black and white"
+                className="portrait-reveal-image portrait-reveal-base"
+                draggable="false"
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = '/sujita.png';
+                }} />
+              <img src="/assets/suji-portrait.jpg"
+                alt=""
+                aria-hidden="true"
+                className="portrait-reveal-image portrait-reveal-colour"
+                draggable="false"
+                style={{ clipPath: `inset(0 0 ${100 - portraitReveal * 100}% 0)` }}
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = '/sujita.png';
+                }} />
+              <div className="portrait-pull-track" style={{ height: `${8 + portraitReveal * 78}%` }} aria-hidden="true" />
+              <button
+                type="button"
+                className="portrait-pull-handle"
+                style={{ top: `${8 + portraitReveal * 78}%` }}
+                aria-label="Pull down to reveal the colour portrait"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(portraitReveal * 100)}
+                onPointerDown={(event) => {
+                  event.preventDefault();
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  pullDragRef.current = { startY: event.clientY, startProgress: portraitReveal };
                 }}
-                initial="hidden"
-                animate="visible"
-                className="hero-headline text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight text-text-main"
+                onPointerMove={(event) => {
+                  if (!pullDragRef.current || !portraitFrameRef.current) return;
+                  const height = portraitFrameRef.current.getBoundingClientRect().height;
+                  const delta = (event.clientY - pullDragRef.current.startY) / height;
+                  setPortraitReveal(Math.max(0, Math.min(1, pullDragRef.current.startProgress + delta)));
+                }}
+                onPointerUp={() => { pullDragRef.current = null; }}
+                onPointerCancel={() => { pullDragRef.current = null; }}
+                onLostPointerCapture={() => { pullDragRef.current = null; }}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    setPortraitReveal((value) => Math.min(1, value + 0.1));
+                  } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    setPortraitReveal((value) => Math.max(0, value - 0.1));
+                  } else if (event.key === 'Home') {
+                    event.preventDefault();
+                    setPortraitReveal(0);
+                  } else if (event.key === 'End' || event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setPortraitReveal((value) => value >= 0.5 ? 0 : 1);
+                  }
+                }}
               >
-                {personalInfo.headline.split(/\s+/).map((word, index) => (
-                  <motion.span
-                    key={`${word}-${index}`}
-                    variants={headlineWord}
-                    className="inline-block"
-                    style={{ marginRight: index === personalInfo.headline.split(/\s+/).length - 1 ? 0 : '0.22em' }}
-                  >
-                    {word}
-                  </motion.span>
-                ))}
-              </motion.h1>
-            </motion.div>
-
-            {/* Spiral-bound role card — rotates through verified profile roles. */}
-            <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.22}
-              className="hero-role-card-wrap" aria-label="Professional roles">
-              <div className="hero-role-spirals" aria-hidden="true">
-                {Array.from({ length: 11 }, (_, index) => <span key={index} />)}
+                <span className="portrait-pull-knob" aria-hidden="true" />
+                <span className="portrait-pull-label">PULL</span>
+                <span className="portrait-pull-arrow" aria-hidden="true">↓</span>
+              </button>
+              <div className="portrait-reveal-hint" aria-live="polite">
+                {portraitReveal >= 0.98 ? 'COLOUR REVEALED' : 'DRAG DOWN TO REVEAL COLOUR'}
               </div>
-              <div className="hero-role-paper">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div key={personalInfo.roles[activeRoleIndex]} className="hero-role-title"
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12, rotateX: -7 }}
-                    animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10, rotateX: 6 }}
-                    transition={{ duration: shouldReduceMotion ? 0 : 0.38, ease: [0.22, 0.7, 0.25, 1] }}>
-                    {personalInfo.roles[activeRoleIndex]}
-                  </motion.div>
-                </AnimatePresence>
-                <span className="hero-role-counter">
-                  {String(activeRoleIndex + 1).padStart(2, '0')} / {String(personalInfo.roles.length).padStart(2, '0')}
-                </span>
-              </div>
-            </motion.div>
+            </div>
+          </motion.div>
 
-            {/* Description */}
-            <motion.p
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0.4}
-              className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-xl"
-            >
-              {personalInfo.description}
-            </motion.p>
-
-            <motion.p
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0.49}
-              className="max-w-xl border-l-2 border-brand-purple/50 pl-4 text-sm leading-relaxed text-text-secondary"
-            >
+          <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.5}
+            className="max-w-2xl space-y-3 text-center">
+            <p className="text-sm leading-relaxed text-text-secondary sm:text-base">{personalInfo.description}</p>
+            <p className="text-sm leading-relaxed text-text-secondary">
               <span className="font-semibold text-text-main">Engineering focus:</span>{' '}
               Python APIs, PostgreSQL data modelling, authentication boundaries, and practical AI integrations.
-            </motion.p>
-
-            {/* Recruiter-first actions */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0.6}
-              className="flex flex-wrap items-center gap-3 pt-1"
-            >
-              <a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="btn-primary"
-              >
-                View engineering work
-                <ArrowRight size={15} />
-              </a>
-              <a
-                href={personalInfo.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost inline-flex items-center gap-2"
-              >
-                Resume PDF
-                <Download size={15} />
-              </a>
-              <div className="flex items-center gap-2">
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-bg-card border border-border text-text-secondary hover:text-text-main hover:border-brand-purple/50 transition-colors"
-                  aria-label="GitHub Profile"
-                  title="GitHub Profile"
-                >
-                  <Github size={16} />
-                </a>
-                {personalInfo.linkedin && (
-                  <a
-                    href={personalInfo.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-bg-card border border-border text-text-secondary hover:text-text-main hover:border-brand-purple/50 transition-colors"
-                    aria-label="LinkedIn Profile"
-                    title="LinkedIn Profile"
-                  >
-                    <Linkedin size={16} />
-                  </a>
-                )}
-              </div>
-            </motion.div>
-
-            {/* Verified Availability Indicator */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0.4}
-              className="flex items-center gap-2 pt-1 text-xs font-mono text-text-secondary"
-            >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
-              </span>
-              <span className="text-text-main font-semibold">{personalInfo.availability}</span>
-              <span className="text-text-muted">&#8212; Full-Stack & Applied AI</span>
-            </motion.div>
-          </div>
-
-          {/* Portrait is the first and primary element in the hero. */}
-          <div className="order-2 relative w-full max-w-[560px]">
-            {/* Main Visual Container */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="relative hero-depth-stage"
-              style={{ perspective: 1100, transformStyle: 'preserve-3d' }}
-              onPointerMove={(event) => {
-                if (event.pointerType !== 'mouse') return;
-                const stage = event.currentTarget;
-                const bounds = stage.getBoundingClientRect();
-                const x = (event.clientX - bounds.left) / bounds.width;
-                const y = (event.clientY - bounds.top) / bounds.height;
-                stage.style.setProperty('--hero-parallax-x', `${(x - 0.5) * 14}px`);
-                stage.style.setProperty('--hero-parallax-y', `${(y - 0.5) * 14}px`);
-                stage.style.setProperty('--hero-light-x', `${(x - 0.5) * 9}px`);
-                stage.style.setProperty('--hero-light-y', `${(y - 0.5) * 9}px`);
-                stage.style.setProperty('--hero-orbit-x', `${(x - 0.5) * 12}px`);
-                stage.style.setProperty('--hero-orbit-y', `${(y - 0.5) * 12}px`);
-                const frame = stage.querySelector('.hero-depth-frame');
-                if (!frame) return;
-                frame.style.transform = `perspective(1100px) rotateX(${(0.5 - y) * 9}deg) rotateY(${(x - 0.5) * 11}deg) translateZ(12px)`;
-              }}
-              onPointerLeave={(event) => {
-                const stage = event.currentTarget;
-                const frame = stage.querySelector('.hero-depth-frame');
-                if (frame) frame.style.transform = '';
-                stage.style.removeProperty('--hero-parallax-x');
-                stage.style.removeProperty('--hero-parallax-y');
-                stage.style.removeProperty('--hero-light-x');
-                stage.style.removeProperty('--hero-light-y');
-                stage.style.removeProperty('--hero-orbit-x');
-                stage.style.removeProperty('--hero-orbit-y');
-              }}
-            >
-              {/* Quiet 3D backplate gives the hero visual a little physical depth. */}
-              <div className="hero-depth-backplate" aria-hidden="true" />
-
-              {/* Small, slow-moving plum glass cube — decorative, not a WebGL canvas. */}
-              <div className="hero-depth-cube hidden sm:block" aria-hidden="true">
-                <span className="hero-cube-face hero-cube-front" />
-                <span className="hero-cube-face hero-cube-back" />
-                <span className="hero-cube-face hero-cube-right" />
-                <span className="hero-cube-face hero-cube-left" />
-                <span className="hero-cube-face hero-cube-top" />
-                <span className="hero-cube-face hero-cube-bottom" />
-              </div>
-
-              {/* Lightweight WebGL accent; hidden on small screens and decorative only. */}
-              <div className="hero-orbit-anchor" aria-hidden="true">
-                <Suspense fallback={<div className="hero-orbit-fallback"><span /><i /></div>}>
-                  <HeroOrbitScene />
-                </Suspense>
-              </div>
-
-              {/* Floating Status Card 1: Top Left */}
-              <div className="absolute -top-5 -left-6 z-20 hidden max-w-[210px] items-center gap-3 rounded-2xl border border-brand-violet/30 bg-bg-card/95 p-3 shadow-lg backdrop-blur-md sm:flex animate-float">
-                <div className="w-9 h-9 rounded-xl bg-brand-violet/20 border border-brand-violet/40 flex items-center justify-center text-brand-lavender flex-shrink-0">
-                  <Server size={18} />
-                </div>
-                <div>
-                  <p className="font-mono text-[10px] text-brand-purple font-semibold uppercase tracking-wider">
-                    Core Backend
-                  </p>
-                  <p className="text-xs font-bold text-text-main">FastAPI & PostgreSQL</p>
-                  <p className="font-mono text-[9px] text-emerald-400 flex items-center gap-1 mt-0.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
-                    Backend project
-                  </p>
-                </div>
-              </div>
-
-              {/* Floating Status Card 2: Bottom Right */}
-              <div className="absolute -bottom-5 -right-6 z-20 hidden max-w-[220px] items-center gap-3 rounded-2xl border border-brand-purple/30 bg-bg-card/95 p-3 shadow-lg backdrop-blur-md sm:flex animate-float-slow">
-                <div className="w-9 h-9 rounded-xl bg-brand-purple/20 border border-brand-purple/40 flex items-center justify-center text-brand-purple flex-shrink-0">
-                  <Sparkles size={18} />
-                </div>
-                <div>
-                  <p className="font-mono text-[10px] text-brand-violet font-semibold uppercase tracking-wider">
-                    Applied AI Agent
-                  </p>
-                  <p className="text-xs font-bold text-text-main">pgvector RAG Intake</p>
-                  <p className="font-mono text-[9px] text-text-muted flex items-center gap-1 mt-0.5">
-                    <CheckCircle2 size={10} className="text-emerald-400" />
-                    AI-assisted intake
-                  </p>
-                </div>
-              </div>
-
-              {/* Portrait follows the role card as the primary visual. */}
-              <div className="hero-reveal-window">
-                <div className="hero-reveal-clip">
-              <motion.div
-                className="hero-reveal-frame hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
-                initial={shouldReduceMotion ? false : { y: '-100%' }}
-                animate={{ y: '0%' }}
-                transition={shouldReduceMotion
-                  ? { duration: 0 }
-                  : { type: 'spring', stiffness: 115, damping: 22, mass: 0.9 }}
-                style={{ transformStyle: 'preserve-3d' }}
-              >
-                <div className="relative rounded-[22px] overflow-hidden bg-bg-secondary">
-                  <div
-                    className="flex w-full min-h-[360px] sm:min-h-[440px] items-center justify-center"
-                  >
-                    <div className="relative w-full h-full min-h-[360px] sm:min-h-[440px] flex flex-col items-center justify-center p-4">
-                      {/* Ambient developer glow behind portrait */}
-                      <div className="absolute inset-0 bg-brand-violet/5 pointer-events-none" />
-                      <img
-                        src="/assets/suji-portrait.jpg"
-                        alt="Sujita Patel — Software Engineer & Applied AI"
-                        className="w-full max-h-[420px] object-cover rounded-2xl shadow-lg border border-border"
-                        onError={(e) => {
-                          e.target.onerror = null;
-                          e.target.src = '/sujita.png';
-                        }}
-                      />
-                      <div className="absolute bottom-6 left-6 right-6 p-3 rounded-xl bg-bg-card/90 border border-border/80 backdrop-blur-md flex items-center justify-between">
-                        <div>
-                          <p className="text-xs font-bold text-text-main">{personalInfo.fullName}</p>
-                          <p className="font-mono text-[11px] text-brand-lavender">B.Tech CSE &#8226; Parul University</p>
-                        </div>
-                        <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-brand-purple/20 text-brand-purple border border-brand-purple/40 font-semibold">
-                          SUJI
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-                </div>
-
-              </div>
-            {/* Identity nameplate replaces the old visual-mode switcher. */}
-            <div className="hero-portrait-nameplate" aria-label={personalInfo.fullName}>
-              <span>{personalInfo.fullName}</span>
-            </div>
-
-
-              <div className="mt-6 text-center space-y-3">
-                <p className="text-base sm:text-xl font-semibold text-text-secondary">Backend Engineer · Applied AI Engineer</p>
-              </div>
-            </motion.div>
-          </div>
+            </p>
+            <p className="pt-1 text-xs font-mono text-text-secondary">{personalInfo.availability}</p>
+          </motion.div>
         </div>
       </div>
     </section>
