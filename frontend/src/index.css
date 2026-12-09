@@ -869,3 +869,72 @@ button {
     font-size: 1.12rem;
   }
 }
+
+
+/* Reference-matched hero composition: heading -> spiral card -> actions -> portrait. */
+#home { isolation: isolate; }
+#home .hero-role-card-wrap {
+  position: relative;
+  width: min(100%, 38rem);
+  margin: .6rem auto .25rem;
+  padding-top: 1rem;
+  perspective: 900px;
+}
+#home .hero-role-spirals {
+  position: absolute; z-index: 3; top: 0; left: 2.5%; right: 2.5%;
+  display: flex; justify-content: space-between; padding-inline: .2rem; pointer-events: none;
+}
+#home .hero-role-spirals span {
+  display: block; width: .8rem; height: 1.4rem; border: 2px solid #858585;
+  border-bottom-color: #3f3f3f; border-radius: 999px;
+  background: linear-gradient(90deg,#f4f1eb 0%,#777 28%,#f8f8f6 54%,#555 100%);
+  box-shadow: 1px 2px 2px rgba(0,0,0,.25); transform: rotate(4deg);
+}
+#home .hero-role-paper {
+  position: relative; display: grid; min-height: clamp(5.8rem,14vw,8.2rem);
+  place-items: center; padding: 1.05rem 1.4rem 1.35rem;
+  border: 1px solid rgba(20,18,16,.16); border-radius: .8rem; color: #171514;
+  background: linear-gradient(180deg,#fffefa 0%,#f0eee8 100%);
+  box-shadow: 0 4px 0 #d7d4cc,0 7px 0 #c9c6be,0 13px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.95);
+  transform: rotate(-.7deg);
+}
+#home .hero-role-paper::after {
+  content: ''; position: absolute; inset: auto 0 -.42rem; height: .5rem; z-index: -1;
+  border-radius: 0 0 .8rem .8rem; background: #d4d1c9; box-shadow: 0 3px 0 #bcb9b1;
+}
+#home .hero-role-title {
+  width: 100%; color: #171514; font-size: clamp(1.5rem,5.2vw,3.1rem);
+  font-weight: 800; line-height: 1.08; letter-spacing: -.045em; text-align: center;
+  overflow-wrap: anywhere; transform-origin: center;
+}
+#home .hero-role-counter {
+  position: absolute; right: .75rem; bottom: .35rem; color: #8b8983;
+  font: 500 .68rem/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing: .08em;
+}
+#home .hero-hanging-pull {
+  position: absolute; z-index: 1; top: 0; right: clamp(1.25rem,7vw,6rem);
+  width: 1rem; height: clamp(7rem,17vw,11rem); pointer-events: none;
+}
+#home .hero-hanging-pull::before {
+  content: ''; position: absolute; top: 0; left: 50%; width: 3px;
+  height: calc(100% - 1.25rem);
+  background: linear-gradient(90deg,#6c655a,#e2d6bd 45%,#756c5e); transform: translateX(-50%);
+}
+#home .hero-hanging-pull::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; width: .95rem; height: 1.45rem;
+  border-radius: 48% 48% 42% 42%; background: linear-gradient(90deg,#50311e,#b47b43 45%,#6a3e23);
+  box-shadow: 3px 5px 7px rgba(0,0,0,.25),inset 1px 0 rgba(255,255,255,.25); transform: translateX(-50%);
+}
+#home .hero-reference-portrait { position: relative; }
+#home .hero-reference-portrait img { object-position: center top; }
+@media (max-width: 639px) {
+  #home .hero-role-card-wrap { width: 100%; margin-top: .35rem; }
+  #home .hero-role-paper { padding-inline: .8rem; }
+  #home .hero-role-title { font-size: clamp(1.4rem,7vw,2.35rem); }
+  #home .hero-role-spirals span { width: .65rem; height: 1.2rem; }
+  #home .hero-hanging-pull { right: 7%; height: 7.5rem; }
+  #home .hero-reference-portrait { margin-top: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .hero-role-title { transition: none; }
+}
