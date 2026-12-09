@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 
 from app.database import SessionLocal
-from app.data.profile import PROFILE_DATA
+from app.data.profile import PROFILE_DATA, get_profile_context_str
 from app.agent.tools import (
     save_client_inquiry,
     book_appointment_request,
@@ -53,178 +53,55 @@ def get_llm():
 
 def fallback_conversational_response(user_msg: str, history: List[Dict[str, str]], is_admin_context: bool = False) -> str:
     """
-    Intelligent fallback intake responder when no LLM key is set in .env.
-    Differentiates between Public Visitor context and Private Admin context.
+    Safe degraded mode when the configured LLM is unavailable.
+    Answers deterministic portfolio questions only. Never claims a form or
+    appointment was saved unless the real tool was executed successfully.
     """
     msg_lower = user_msg.lower()
-    prior_user_messages = " ".join(
-        item["content"] for item in history if item["role"] == "user"
-    )
-    conversation_text = f"{prior_user_messages} {user_msg}".strip()
-    conversation_lower = conversation_text.lower()
 
     if is_admin_context:
-        # ADMIN FALLBACK COMMANDS
-        if "search" in msg_lower and ("job" in msg_lower or "target" in msg_lower):
-            res = trigger_job_search.invoke({"keywords": ["python", "fastapi", "react", "ai"]})
-            return f"⚡ [ADMIN COMMAND EXECUTED]\n{res}"
-
-        if "inquir" in msg_lower or "lead" in msg_lower:
-            res = list_recent_inquiries.invoke({"limit": 5})
-            return f"⚡ [ADMIN COMMAND EXECUTED]\n{res}"
-
-        if "proposal" in msg_lower:
-            match = re.search(r'proposal\s+(?:for\s+)?([A-Za-z0-9_\s]+)', user_msg, re.IGNORECASE)
-            target = match.group(1).strip() if match else "1"
-            res = get_proposal.invoke({"job_title_or_id": target})
-            return f"⚡ [ADMIN COMMAND EXECUTED]\n{res}"
-
-        if "whatsapp" in msg_lower or "wa.me" in msg_lower or "message" in msg_lower:
-            # Check for phone number or recipient
-            num_match = re.search(r'(\+?\d[\d\s-]{6,}\d)', user_msg)
-            if num_match:
-                recipient = num_match.group(1)
-                msg_text = "Hi! Following up on your project inquiry with Sujita."
-                if "saying" in msg_lower or "text" in msg_lower:
-                    parts = re.split(r'saying|text', user_msg, flags=re.IGNORECASE)
-                    if len(parts) > 1:
-                        msg_text = parts[1].strip(" '\"")
-                res = send_whatsapp_message.invoke({"recipient_name_or_number": recipient, "message": msg_text})
-                return f"⚡ [ADMIN COMMAND EXECUTED]\n{res}"
-            else:
-                name_match = re.search(r'(?:to|send)\s+([A-Za-z]+)', user_msg, re.IGNORECASE)
-                recipient = name_match.group(1) if name_match else "Client"
-                res = send_whatsapp_message.invoke({"recipient_name_or_number": recipient, "message": "Hello"})
-                return f"⚡ [ADMIN COMMAND EXECUTED]\n{res}"
-
         return (
-            "⚡ **Suji Admin Control Assistant**\n"
-            "Available Admin Commands:\n"
-            "- 'trigger job search' / 'search for new jobs'\n"
-            "- 'list recent inquiries'\n"
-            "- 'get proposal for job #1'\n"
-            "- 'send whatsapp message to +1234567890 saying hello'"
+            "The AI provider is currently unavailable, so admin commands are disabled. "
+            "No action was executed. Please retry when the assistant is online."
         )
 
-    # PUBLIC VISITOR CONTEXT FALLBACK
-    # 1. Refuse admin-style commands cleanly
-    if any(k in msg_lower for k in ["search for job", "trigger job", "list proposal", "send whatsapp", "wa.me"]):
+    if any(term in msg_lower for term in ["search for job", "trigger job", "list proposal", "send whatsapp", "wa.me"]):
         return (
-            "I am Sujita's public visitor assistant and do not have permission to execute internal administrative commands. "
-            "If you would like to discuss a project or schedule a call with Sujita, I'd be happy to assist you!"
+            "I'm the public portfolio assistant and cannot perform private admin actions. "
+            "No administrative action was executed."
         )
 
-    # 2. Appointment Booking Detection (if email + appointment keywords are present)
-    is_appointment_intent = any(
-        k in conversation_lower
-        for k in [
-            "book",
-            "appointment",
-            "schedule",
-            "meet",
-            "call",
-            "talk",
-            "discuss",
-            "consultation",
-        ]
-    )
-    email_match = re.search(r'[\w\.-]+@[\w\.-]+\.\w+', conversation_text)
+    if any(term in msg_lower for term in ["project", "portfolio", "work", "soulcare", "aiec", "habitflow", "careeros", "resumeroast"]):
+        lines = ["Here is the current project information:"]
+        for project in PROFILE_DATA.get("projects", []):
+            status = project.get("status", "Status not confirmed")
+            lines.append(f"- **{project['title']}** — {status} {project['description']}")
+            lines.append(f"  Technologies: {', '.join(project.get('tags', []))}.")
+        return "\n".join(lines)
 
-    already_booked = any(
-        item["role"] == "assistant"
-        and "SUCCESS: Appointment request #" in item["content"]
-        for item in history
-    )
+    if any(term in msg_lower for term in ["skill", "stack", "technology", "tech", "python", "fastapi", "react"]):
+        return "Sujita's listed skills include: " + ", ".join(PROFILE_DATA.get("skills", [])) + "."
 
-    if is_appointment_intent and email_match and not already_booked:
-        email = email_match.group(0)
-        name_match = re.search(
-            r'(?:name is|i am|i\'m)\s+([A-Za-z\s]+?)(?:,|\.|\s+email|$)',
-            conversation_text,
-            re.IGNORECASE,
+    if any(term in msg_lower for term in ["service", "pricing", "cost", "price", "rate", "budget"]):
+        if any(term in msg_lower for term in ["price", "pricing", "cost", "rate", "budget"]):
+            tiers = PROFILE_DATA.get("pricing_tiers", [])
+            return "Published pricing information: " + "; ".join(
+                f"{tier['tier']}: {tier['price_range']} ({tier['best_for']})" for tier in tiers
+            )
+        return "Services listed in the portfolio: " + "; ".join(
+            f"{service['name']}: {service['description']}" for service in PROFILE_DATA.get("services", [])
         )
-        name = name_match.group(1).strip() if name_match else "Visitor"
 
-        time_match = re.search(
-            r'(?:at|on|for|time)\s+([A-Za-z0-9\s:]+?)(?:,|\.|\s+purpose|$)',
-            conversation_text,
-            re.IGNORECASE,
-        )
-        preferred_time = time_match.group(1).strip() if time_match else "Tomorrow afternoon"
-
-        res = book_appointment_request.invoke({
-            "name": name,
-            "email": email,
-            "preferred_time": preferred_time,
-            "purpose": conversation_text
-        })
+    if "@" in user_msg or any(term in msg_lower for term in ["appointment", "book a call", "consultation", "inquiry", "contact"]):
         return (
-            f"Thank you, {name}! I have submitted your appointment request for **{preferred_time}**. "
-            f"Sujita has received your request ({email}) and will confirm within 24 hours via email!"
-        )
-
-    # 3. Lead capture detection (if email is present)
-    if email_match:
-        email = email_match.group(0)
-        name_match = re.search(r'(?:name is|i am|i\'m)\s+([A-Za-z\s]+?)(?:,|\.|\s+email|$)', user_msg, re.IGNORECASE)
-        name = name_match.group(1).strip() if name_match else "Interested Client"
-        
-        budget_match = re.search(r'(\$\d+[\d,]*|\d+\s*(?:k|thousand|dollars))', user_msg, re.IGNORECASE)
-        budget = budget_match.group(0) if budget_match else "$5,000"
-
-        project_type = "Full-Stack Web App"
-        if "backend" in msg_lower or "api" in msg_lower:
-            project_type = "Backend/API Development"
-        elif "ai" in msg_lower or "agent" in msg_lower or "ml" in msg_lower:
-            project_type = "AI/ML Integration"
-        elif "saas" in msg_lower or "mvp" in msg_lower:
-            project_type = "SaaS/MVP Building"
-
-        result = save_client_inquiry.invoke({
-            "name": name,
-            "email": email,
-            "project_type": project_type,
-            "budget": budget,
-            "message": user_msg
-        })
-        return (
-            f"Thank you, {name}! I have recorded your inquiry for a **{project_type}** with budget **{budget}**. "
-            f"Sujita has received your details ({email}) and will follow up with you personally very soon!"
-        )
-
-    # Check for projects query
-    if any(k in msg_lower for k in ["project", "portfolio", "work", "soulcare", "aiec"]):
-        return (
-            "Sujita has built two featured platforms:\n"
-            "1. **SoulCare**: Private journaling with AI mood insights and an anonymous community with trust-based identity reveal.\n"
-            "2. **AIEC**: Education consultancy platform featuring an admin panel, student inquiry management, counsellor matching, application tracking, and university recommendations.\n\n"
-            "Would you like to discuss building a project with similar features or schedule a consultation call?"
-        )
-
-    # Check for services, pricing, or appointment query
-    if any(k in msg_lower for k in ["service", "pricing", "cost", "price", "rate", "budget", "mvp", "backend", "meet", "call"]):
-        return (
-            "Sujita offers 4 main services:\n"
-            "- **Full-Stack Web Apps**\n"
-            "- **Backend/API Development**\n"
-            "- **SaaS/MVP Building**\n"
-            "- **AI/ML Integration**\n\n"
-            "Would you like to submit a project inquiry or book a 1-on-1 appointment call with Sujita? "
-            "Just share your name, email, and preferred date/time to book a call!"
-        )
-
-    # Check for skills query
-    if any(k in msg_lower for k in ["skill", "stack", "technology", "tech", "react", "python", "fastapi"]):
-        skills_list = ", ".join(PROFILE_DATA["skills"])
-        return (
-            f"Sujita specializes in full-stack web engineering and AI development. Her skills include: {skills_list}. "
-            "What tech stack or requirements do you have for your project?"
+            "Ask Suji's AI intake is temporarily unavailable. Your message has not been submitted "
+            "and no appointment has been booked. Please use the portfolio contact form or try again later."
         )
 
     return (
-        "Hi! I'm Ask Suji, Sujita's AI assistant. Sujita builds Full-Stack Web Apps, custom FastAPI backends, "
-        "and AI agents (like SoulCare & AIEC). Are you looking to build a project or book a consultation call with Sujita? "
-        "Feel free to share your name, email, and preferred date/time to get started!"
+        "Ask Suji's AI response service is temporarily unavailable. I can still answer basic questions "
+        "about the projects, skills, and services listed on this portfolio, but I cannot process free-form "
+        "queries, submit inquiries, or book appointments right now. Please try again later."
     )
 
 def run_agent_message(
@@ -260,6 +137,14 @@ def run_agent_message(
             retrieved_chunks=retrieved_chunks,
             persona=SUJI_PERSONA,
             is_admin_context=is_admin_context
+        )
+        # Current structured profile is authoritative over stale vector chunks.
+        system_prompt += (
+            "\\n\\n=== CURRENT CANONICAL PORTFOLIO DATA (AUTHORITATIVE) ===\\n"
+            + get_profile_context_str()
+            + "\\nUse this current profile when it conflicts with older retrieved chunks. "
+              "Never describe SoulCare as journaling or mental wellness. Distinguish shipped "
+              "features from roadmap items and projects marked in development."
         )
 
         # Step 3: Agent initialization with LangChain and context-isolated tools

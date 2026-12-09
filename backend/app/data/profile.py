@@ -26,49 +26,71 @@ PROFILE_DATA = {
     "projects": [
         {
             "title": "SoulCare",
+            "status": "Production demo available; evolving social entertainment and creator monetization platform.",
             "description": (
-                "A social creator platform architected around an introspective journaling core, "
-                "empowering creators to publish authentic long-form reflections, build trusted communities, "
-                "and monetize content with real-time interactions."
+                "A social entertainment platform for creators and communities, focused on content discovery, "
+                "community interaction, real-time communication, and creator earnings. It is not a journaling "
+                "or mental-wellness product."
             ),
             "features": [
-                "Core journaling module with personal reflection workflows",
-                "Creator publishing tools and subscriber community feeds",
-                "Identity privacy controls and trust-based community mechanisms",
-                "Real-time interactions, comments, and notification pipeline"
+                "Community feed and social interaction",
+                "Creator monetization through virtual gifting and coins",
+                "Live voice and video experiences using LiveKit",
+                "Notifications and messaging workflows",
+                "Cloud media storage architecture"
             ],
             "tags": ["Django", "PostgreSQL", "Redis", "React"],
             "featured": True
         },
         {
-            "title": "ResumeRoast",
+            "title": "CareerOS (ResumeRoast repository)",
+            "status": "In development; no public production demo verified.",
             "description": (
-                "An AI-powered resume critique engine designed to analyze tech resumes, "
-                "deliver candid actionable feedback, and highlight impact gaps before job applications. "
-                "(Currently in active development)."
+                "An AI-assisted career and resume platform. The current repository documents a FastAPI backend "
+                "foundation with job creation and retrieval endpoints, PostgreSQL/SQLModel integration, "
+                "dependency injection, and Docker setup. Resume parsing, ATS analysis, and LLM feedback are roadmap work."
             ),
             "features": [
-                "Planned: Automated resume parsing pipeline (In development)",
-                "Planned: Dual-mode LLM critique engine (constructive vs candid roast)",
-                "Planned: Keyword alignment analysis for target role descriptions",
-                "Planned: Modular action-item suggestions for bullet-point impact"
+                "Implemented foundation: FastAPI application and health endpoint",
+                "Implemented foundation: create-job and list-jobs API flows",
+                "Implemented foundation: PostgreSQL and SQLModel integration",
+                "Roadmap: resume upload and parsing",
+                "Roadmap: ATS scoring and AI resume feedback"
             ],
-            "tags": ["Python", "FastAPI", "React", "LLM Pipeline"],
+            "tags": ["Python", "FastAPI", "PostgreSQL", "SQLModel", "Docker"],
+            "featured": True
+        },
+        {
+            "title": "HabitFlow",
+            "status": "In development; no verified public production demo.",
+            "description": (
+                "A social habit-tracking application. Its README describes a MEAN-style architecture with "
+                "Angular, Express, MongoDB, and Socket.IO, alongside habit streaks and community features."
+            ),
+            "features": [
+                "README-described scope: habit tracking and streaks",
+                "README-described scope: groups, community feed, and connections",
+                "README-described scope: leaderboards",
+                "README-described scope: motivational AI coach messages",
+                "README-described scope: optional WhatsApp reminders"
+            ],
+            "tags": ["Angular", "Node.js", "Express", "MongoDB", "Socket.IO"],
             "featured": True
         },
         {
             "title": "UrmiNexus (AIEC)",
+            "status": "Application demo available.",
             "description": (
-                "A full-scale education consultancy management system connecting students and overseas advisors "
-                "with structured intake workflows, document pipelines, and program recommendations."
+                "A multi-tenant study-abroad consultancy platform. AIEC is its first consultancy tenant, "
+                "using structured student intake and consultancy workflows."
             ),
             "features": [
-                "Student inquiry lifecycle management & tracking dashboard",
-                "Administrative portal with counsellor-student matching engine",
-                "Application progress tracking and document intake flows",
-                "Course and university recommendation filtering system"
+                "Student inquiry lifecycle management",
+                "Administrative and counsellor workflows",
+                "Application progress tracking",
+                "Study program and university recommendation workflows"
             ],
-            "tags": ["Python", "FastAPI", "React", "PostgreSQL", "Matching Engine"],
+            "tags": ["Python", "FastAPI", "React", "PostgreSQL"],
             "featured": True
         }
     ],
@@ -150,6 +172,8 @@ def get_profile_context_str() -> str:
     lines.append("=== FEATURED PROJECTS ===")
     for p in PROFILE_DATA["projects"]:
         lines.append(f"Project Name: {p['title']}")
+        if p.get("status"):
+            lines.append(f"Project Status: {p['status']}")
         lines.append(f"Description: {p['description']}")
         lines.append(f"Key Features: {', '.join(p['features'])}")
         lines.append(f"Technologies: {', '.join(p['tags'])}\n")
