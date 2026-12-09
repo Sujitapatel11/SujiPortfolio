@@ -365,7 +365,7 @@ export default function Hero() {
               <motion.div
                 className="hero-reveal-frame hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
                 initial={shouldReduceMotion ? false : { y: -portraitTravel }}
-                animate={{ y: shouldReduceMotion ? 0 : -portraitTravel + portraitReveal * portraitTravel }}
+                animate={{ y: shouldReduceMotion || viewMode === 'workspace' ? 0 : -portraitTravel + portraitReveal * portraitTravel }}
                 transition={shouldReduceMotion
                   ? { duration: 0 }
                   : { type: 'spring', stiffness: 115, damping: 22, mass: 0.9 }}
@@ -418,7 +418,7 @@ export default function Hero() {
                   </div>
                 </div>
               </motion.div>
-              <button
+              {viewMode === 'portrait' && <button
                 type="button"
                 className="hero-pull-ribbon"
                 aria-label={portraitReveal >= 0.5 ? "Pull ribbon up to hide portrait" : "Pull ribbon down to reveal portrait"}
@@ -427,18 +427,15 @@ export default function Hero() {
                 onPointerMove={handleRibbonPointerMove}
                 onPointerUp={handleRibbonPointerUp}
                 onPointerCancel={handleRibbonPointerUp}
-                onClick={() => {
-                  if (ribbonDidDrag.current) {
-                    ribbonDidDrag.current = false;
-                    return;
-                  }
+                onClick={(event) => {
+                  if (event.detail !== 0) return;
                   setPortraitReveal((progress) => progress >= 0.5 ? 0 : 1);
                 }}
               >
                 <span className="hero-pull-ribbon-tail" aria-hidden="true" />
                 <span className="hero-pull-ribbon-label">{portraitReveal >= 0.5 ? 'PULL UP' : 'PULL DOWN'}</span>
                 <span className="hero-pull-ribbon-arrow" aria-hidden="true">{portraitReveal >= 0.5 ? '↑' : '↓'}</span>
-              </button>
+              </button>}
               </div>
             {/* View Switcher: Portrait vs Workspace */}
             <div className="flex items-center justify-end mb-2.5">
