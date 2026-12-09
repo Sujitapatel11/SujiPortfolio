@@ -119,7 +119,20 @@ export default function Contact() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: i * 0.04 }}
-                className="flex min-h-[126px] min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-bg-card px-2.5 py-4 text-center shadow-md transition-all duration-200 group hover:-translate-y-1 hover:border-brand-purple/50 sm:min-h-[136px] sm:px-3.5"
+                className="interactive-depth-card flex min-h-[126px] min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-bg-card px-2.5 py-4 text-center shadow-md transition-all duration-200 group hover:border-brand-purple/50 sm:min-h-[136px] sm:px-3.5"
+                onPointerMove={(event) => {
+                  if (event.pointerType !== 'mouse') return;
+                  const card = event.currentTarget;
+                  const bounds = card.getBoundingClientRect();
+                  const x = (event.clientX - bounds.left) / bounds.width;
+                  const y = (event.clientY - bounds.top) / bounds.height;
+                  card.style.transform = `perspective(850px) translateY(-6px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg)`;
+                  card.style.setProperty('--card-pointer-x', `${x * 100}%`);
+                  card.style.setProperty('--card-pointer-y', `${y * 100}%`);
+                }}
+                onPointerLeave={(event) => {
+                  event.currentTarget.style.transform = '';
+                }}
               >
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-bg-secondary border border-border group-hover:scale-110 transition-transform">
                   <Icon size={18} className={card.accentClass} />
@@ -145,7 +158,20 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35, delay: contactCards.length * 0.04 }}
-            className="flex min-h-[126px] min-w-0 items-center justify-center rounded-2xl border border-border bg-bg-card px-2.5 py-4 text-center shadow-md transition-all duration-200 group hover:-translate-y-1 hover:border-brand-purple/50 sm:min-h-[136px] sm:px-3.5"
+            className="interactive-depth-card flex min-h-[126px] min-w-0 items-center justify-center rounded-2xl border border-border bg-bg-card px-2.5 py-4 text-center shadow-md transition-all duration-200 group hover:border-brand-purple/50 sm:min-h-[136px] sm:px-3.5"
+            onPointerMove={(event) => {
+              if (event.pointerType !== 'mouse') return;
+              const card = event.currentTarget;
+              const bounds = card.getBoundingClientRect();
+              const x = (event.clientX - bounds.left) / bounds.width;
+              const y = (event.clientY - bounds.top) / bounds.height;
+              card.style.transform = `perspective(850px) translateY(-6px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 12}deg)`;
+              card.style.setProperty('--card-pointer-x', `${x * 100}%`);
+              card.style.setProperty('--card-pointer-y', `${y * 100}%`);
+            }}
+            onPointerLeave={(event) => {
+              event.currentTarget.style.transform = '';
+            }}
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-bg-secondary text-emerald-400 transition-transform group-hover:scale-110">
               <MessageCircle size={23} aria-hidden="true" />
