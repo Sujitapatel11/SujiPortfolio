@@ -631,11 +631,7 @@ button {
     radial-gradient(ellipse at 58% 44%, rgba(168, 149, 184, 0.14), transparent 42%),
     radial-gradient(ellipse at 48% 55%, rgba(118, 97, 143, 0.11), transparent 64%);
   filter: blur(28px);
-  transform: translate3d(
-    calc((var(--hero-pointer-x, 50%) - 50%) * 0.035),
-    calc((var(--hero-pointer-y, 50%) - 50%) * 0.035),
-    0
-  );
+  transform: translate3d(var(--hero-parallax-x, 0px), var(--hero-parallax-y, 0px), 0);
   transition: opacity 260ms ease;
 }
 
@@ -664,8 +660,8 @@ button {
   background: radial-gradient(ellipse, rgba(168, 149, 184, 0.16), rgba(118, 97, 143, 0.045) 46%, transparent 72%);
   filter: blur(24px);
   transform: translate3d(
-    calc((var(--hero-pointer-x, 50%) - 50%) * 0.055),
-    calc((var(--hero-pointer-y, 50%) - 50%) * 0.055),
+    var(--hero-light-x, 0px),
+    var(--hero-light-y, 0px),
     -18px
   );
   transition: transform 320ms ease-out;
@@ -692,8 +688,8 @@ button {
 #home .hero-orbit-anchor {
   filter: drop-shadow(0 12px 24px rgba(118, 97, 143, 0.2));
   transform: translate3d(
-    calc((var(--hero-pointer-x, 50%) - 50%) * 0.045),
-    calc((var(--hero-pointer-y, 50%) - 50%) * 0.045),
+    var(--hero-orbit-x, 0px),
+    var(--hero-orbit-y, 0px),
     24px
   );
   transition: transform 340ms cubic-bezier(.2,.75,.25,1);
