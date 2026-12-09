@@ -276,8 +276,8 @@ export const experience = [
     type: 'work',
     title: 'Marketing Director',
     org: 'Aradhya International Education Consultancy (AIEC) · Birgunj, Nepal',
-    period: 'Dates to confirm',
-    description: 'Marketing leadership role at an education consultancy focused on study-abroad services. Role title and organization are provided; employment dates and specific responsibilities are pending confirmation.',
+    period: 'Jun 2025 — Oct 2026',
+    description: 'Led marketing initiatives for a study-abroad consultancy, supporting brand visibility and student-facing outreach. Listed as a completed role; specific campaign results and team scope are not quantified here.',
     current: false,
   },
   {
