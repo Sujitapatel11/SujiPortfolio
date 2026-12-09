@@ -302,6 +302,10 @@ export default function Hero() {
                 const y = (event.clientY - bounds.top) / bounds.height;
                 stage.style.setProperty('--hero-parallax-x', `${(x - 0.5) * 14}px`);
                 stage.style.setProperty('--hero-parallax-y', `${(y - 0.5) * 14}px`);
+                stage.style.setProperty('--hero-light-x', `${(x - 0.5) * 9}px`);
+                stage.style.setProperty('--hero-light-y', `${(y - 0.5) * 9}px`);
+                stage.style.setProperty('--hero-orbit-x', `${(x - 0.5) * 12}px`);
+                stage.style.setProperty('--hero-orbit-y', `${(y - 0.5) * 12}px`);
                 const frame = stage.querySelector('.hero-depth-frame');
                 if (!frame) return;
                 frame.style.transform = `perspective(1100px) rotateX(${(0.5 - y) * 9}deg) rotateY(${(x - 0.5) * 11}deg) translateZ(12px)`;
@@ -312,6 +316,10 @@ export default function Hero() {
                 if (frame) frame.style.transform = '';
                 stage.style.removeProperty('--hero-parallax-x');
                 stage.style.removeProperty('--hero-parallax-y');
+                stage.style.removeProperty('--hero-light-x');
+                stage.style.removeProperty('--hero-light-y');
+                stage.style.removeProperty('--hero-orbit-x');
+                stage.style.removeProperty('--hero-orbit-y');
               }}
             >
               {/* Quiet 3D backplate gives the hero visual a little physical depth. */}
