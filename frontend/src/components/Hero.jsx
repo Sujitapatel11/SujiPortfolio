@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useId, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   Github,
@@ -38,6 +38,7 @@ const headlineWord = {
 };
 
 export default function Hero() {
+  const shouldReduceMotion = useReducedMotion();
   const [viewMode, setViewMode] = useState('portrait'); // 'portrait' | 'workspace'
   const tabsId = useId();
   const portraitTabId = `${tabsId}-portrait-tab`;
@@ -330,12 +331,25 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Visual Frame */}
+              {/* The portrait hangs from a fixed hook; the whole assembly drops and settles as one piece. */}
               <motion.div
-                transition={{ type: 'spring', stiffness: 150, damping: 24 }}
-                style={{ transformStyle: 'preserve-3d' }}
-                className="hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
+                className="hero-hanging-assembly relative"
+                initial={shouldReduceMotion ? false : { y: -112, rotate: 0, opacity: 0.82 }}
+                animate={shouldReduceMotion
+                  ? { y: 0, rotate: 0, opacity: 1 }
+                  : { y: [ -112, 0, 0 ], rotate: [ 0, 2.4, -1.35, 0 ], opacity: [ 0.82, 1, 1, 1 ] }}
+                transition={shouldReduceMotion
+                  ? { duration: 0 }
+                  : { y: { duration: 1.05, delay: 0.22, ease: [0.22, 0.72, 0.24, 1] }, rotate: { duration: 1.85, delay: 0.92, times: [0, 0.28, 0.62, 1], ease: [0.2, 0.72, 0.25, 1] }, opacity: { duration: 0.5, delay: 0.22 } }}
+                style={{ transformOrigin: '50% 0%', transformStyle: 'preserve-3d' }}
               >
+                <span className="hero-hanging-hook" aria-hidden="true" />
+                <span className="hero-hanging-cord" aria-hidden="true" />
+                <motion.div
+                  transition={{ type: 'spring', stiffness: 150, damping: 24 }}
+                  style={{ transformStyle: 'preserve-3d' }}
+                  className="hero-depth-frame relative rounded-3xl border border-border-accent bg-brand-violet/10 p-1.5 shadow-xl"
+                >
                 <div className="relative rounded-[22px] overflow-hidden bg-bg-secondary">
                   <div
                     id={portraitPanelId}
@@ -382,6 +396,7 @@ export default function Hero() {
                     <WorkspaceScene />
                   </div>
                 </div>
+                </motion.div>
               </motion.div>
             {/* View Switcher: Portrait vs Workspace */}
             <div className="flex items-center justify-end mb-2.5">
