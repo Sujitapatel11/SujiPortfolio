@@ -137,12 +137,12 @@ export default function Skills() {
                       zIndex: 10 - Math.abs(offset),
                     }}
                     transition={{ type: 'spring', stiffness: 230, damping: 25, mass: 0.8 }}
-                    className={'absolute left-1/2 top-1/2 flex h-[310px] w-[220px] -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-3xl border p-5 text-center text-left backdrop-blur-xl sm:h-[350px] sm:w-[260px] sm:p-6 ' + (
+                    className={'absolute left-1/2 top-1/2 flex h-[310px] w-[220px] flex-col items-center rounded-3xl border p-5 text-center backdrop-blur-xl sm:h-[350px] sm:w-[260px] sm:p-6 ' + (
                       isActive
                         ? 'border-brand-purple/70 bg-bg-card shadow-[0_0_35px_rgba(118,97,143,0.16),0_0_12px_rgba(118,97,143,0.10)]'
                         : 'border-border bg-bg-card/85 shadow-xl'
                     )}
-                    style={{ transformStyle: 'preserve-3d' }}
+                    style={{ transformStyle: 'preserve-3d', translate: '-50% -50%' }}
                     onClick={() => selectSkill(index)}
                     onPointerMove={(event) => {
                       if (event.pointerType !== 'mouse') return;
