@@ -53,16 +53,17 @@ export default function Hero() {
               {Array.from({ length: 11 }, (_, index) => <span key={index} />)}
             </div>
             <div className="hero-role-paper">
-              <AnimatePresence mode="wait" initial={false}>
+              <AnimatePresence mode="sync" initial={false}>
                 <motion.div
                   key={personalInfo.roles[activeRoleIndex]}
                   className="hero-role-page"
                   aria-live="polite"
                   aria-atomic="true"
-                  initial={reduceMotion ? false : { opacity: 0, rotateX: 82, y: 5 }}
-                  animate={{ opacity: 1, rotateX: 0, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, rotateX: -88, y: -3 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.72, ease: [0.22, 0.72, 0.18, 1] }}
+                  initial={false}
+                  animate={{ rotateX: 0, y: 0, zIndex: 1 }}
+                  exit={reduceMotion ? { opacity: 0 } : { rotateX: -178, y: -2, zIndex: 4 }}
+                  transition={{ duration: reduceMotion ? 0 : 1.05, ease: [0.45, 0.02, 0.2, 1] }}
+                  style={{ transformOrigin: '50% 0%', transformStyle: 'preserve-3d', backfaceVisibility: 'hidden' }}
                 >
                   <span className="hero-role-page-title">{personalInfo.roles[activeRoleIndex]}</span>
                 </motion.div>

@@ -1048,3 +1048,39 @@ button {
 @media (prefers-reduced-motion: reduce) {
   #home .hero-role-page { will-change: auto; }
 }
+
+
+/* Physical spiral-bound page turn: front and reverse faces rotate together. */
+#home .hero-role-paper {
+  overflow: visible;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+#home .hero-role-page {
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  box-shadow: 0 3px 8px rgba(25,18,12,.16), inset 0 1px rgba(255,255,255,.9);
+}
+#home .hero-role-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(32,25,18,.1);
+  border-radius: inherit;
+  background: linear-gradient(180deg,#e7e3da 0%,#f6f3ec 100%);
+  transform: rotateX(180deg) translateZ(-1px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+#home .hero-role-page-title {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px rgba(255,255,255,.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .hero-role-page { will-change: auto; }
+}
