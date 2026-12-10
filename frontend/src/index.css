@@ -1098,3 +1098,67 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .project-galaxy-node { transition: none; }
 }
+
+
+/* Skills: premium dimensional technology cards. */
+.skill-tilt-card {
+  overflow: visible;
+  transform-style: preserve-3d;
+  background:
+    radial-gradient(ellipse at 18% 8%, rgba(220,210,232,.13), transparent 42%),
+    linear-gradient(145deg, rgba(49,39,61,.97), rgba(25,20,33,.98)) !important;
+  box-shadow:
+    0 28px 55px rgba(5,3,10,.38),
+    0 9px 18px rgba(5,3,10,.24),
+    inset 0 1px 0 rgba(255,255,255,.17),
+    inset 0 -1px 0 rgba(0,0,0,.35);
+  backface-visibility: hidden;
+}
+.skill-tilt-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 1.35rem;
+  border: 1px solid rgba(220,210,232,.10);
+  transform: translateZ(3px);
+  pointer-events: none;
+}
+.skill-tilt-card::after {
+  z-index: 2;
+  opacity: .0;
+  background: radial-gradient(260px circle at var(--card-pointer-x,50%) var(--card-pointer-y,50%), rgba(220,210,232,.22), transparent 72%);
+}
+.skill-tilt-card:hover::after,
+.skill-tilt-card:focus-visible::after { opacity: 1; }
+.skill-tilt-card .skill-depth-inner {
+  overflow: hidden;
+  background:
+    radial-gradient(260px circle at var(--skill-pointer-x,50%) var(--skill-pointer-y,50%), rgba(220,210,232,.17), transparent 70%),
+    linear-gradient(155deg, rgba(255,255,255,.035), transparent 45%);
+}
+.skill-tilt-card .skill-icon-pedestal {
+  position: relative;
+  transform: translateZ(44px);
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(25,20,33,.8));
+  box-shadow: 0 13px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.skill-tilt-card .skill-icon-pedestal::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 1.2rem;
+  border: 1px solid rgba(220,210,232,.12);
+  transform: translateZ(-8px);
+  pointer-events: none;
+}
+.skill-tilt-card h3 { text-shadow: 0 4px 18px rgba(0,0,0,.32); }
+.skill-tilt-card:hover {
+  border-color: rgba(220,210,232,.58) !important;
+  box-shadow: 0 34px 70px rgba(5,3,10,.46), 0 0 34px rgba(118,97,143,.22), inset 0 1px 0 rgba(255,255,255,.2);
+}
+@media (hover: none), (pointer: coarse) {
+  .skill-tilt-card { box-shadow: 0 15px 32px rgba(5,3,10,.26), inset 0 1px 0 rgba(255,255,255,.13); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-tilt-card, .skill-tilt-card .skill-depth-inner { transition: none !important; }
+}
