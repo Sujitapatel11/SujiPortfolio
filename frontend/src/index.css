@@ -1098,3 +1098,31 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .project-galaxy-node { transition: none; }
 }
+
+
+/* Circular project planets and the immersive per-project universe. */
+.project-galaxy-orbit { --galaxy-radius: clamp(104px, 35vw, 132px); }
+.project-galaxy-position { transform-style: preserve-3d; }
+.project-galaxy-planet {
+  transform-style: preserve-3d;
+  transition: filter .25s ease, box-shadow .25s ease;
+}
+.project-galaxy-position button:hover .project-galaxy-planet {
+  filter: brightness(1.12) saturate(1.12);
+  box-shadow: inset -14px -14px 25px rgba(0,0,0,.42), 0 0 34px rgba(139,92,246,.42);
+}
+.project-universe-scene {
+  background: radial-gradient(ellipse at 50% 18%, rgba(118,97,143,.16), transparent 44%),
+    linear-gradient(145deg, rgba(118,97,143,.045), transparent 58%);
+}
+.project-universe-content .project-showcase-slide {
+  min-height: auto;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+@media (min-width: 640px) {
+  .project-galaxy-orbit { --galaxy-radius: 218px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-galaxy-planet { transition: none; }
+}
