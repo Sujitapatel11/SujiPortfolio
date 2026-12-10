@@ -238,15 +238,41 @@ export default function Projects() {
 
         <AnimatePresence mode="wait" initial={false}>
           {selectedProject ? (
-            <motion.div key={selectedProject.id} initial={reducedMotion ? false : { opacity: 0, y: 28, scale: .985 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .99 }}
-              transition={{ duration: reducedMotion ? 0 : .32 }}>
-              <button type="button" onClick={() => setSelectedProjectId(null)}
-                className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-bg-card/70 px-4 py-2 text-xs font-semibold text-text-secondary transition hover:border-brand-purple/50 hover:text-text-main">
-                <ArrowDown size={13} className="rotate-90" /> Back to galaxy
-              </button>
-              <ProjectSlide project={selectedProject} index={filteredProjects.findIndex((item) => item.id === selectedProject.id)}
-                total={filteredProjects.length} reducedMotion={reducedMotion} />
+            <motion.div key={selectedProject.id} className="project-universe-scene relative isolate overflow-hidden rounded-[2rem] border border-brand-purple/20"
+              initial={reducedMotion ? false : { opacity: 0, scale: .94, filter: 'blur(12px)' }}
+              animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+              exit={reducedMotion ? undefined : { opacity: 0, scale: .96, filter: 'blur(8px)' }}
+              transition={{ duration: reducedMotion ? 0 : .65, ease: [0.2, 0.75, 0.25, 1] }}>
+              <div className="project-galaxy-stars pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+              <motion.div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[22%] -z-10 h-[340px] w-[340px] -translate-x-1/2 rounded-full border border-brand-purple/20"
+                initial={reducedMotion ? false : { scale: .25, opacity: 0, rotate: -70 }}
+                animate={{ scale: 1, opacity: .8, rotate: 0 }}
+                transition={{ duration: reducedMotion ? 0 : .9, ease: 'easeOut' }}>
+                <span className="absolute inset-4 rounded-full border border-dashed border-brand-purple/20" />
+                <span className="absolute inset-10 rounded-full border border-brand-purple/10" />
+              </motion.div>
+              <div className="relative z-10 px-4 pt-5 sm:px-7 sm:pt-7">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <button type="button" onClick={() => setSelectedProjectId(null)}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-card/75 px-4 py-2 text-xs font-semibold text-text-secondary backdrop-blur-xl transition hover:border-brand-purple/50 hover:text-text-main">
+                    <ArrowDown size={13} className="rotate-90" /> Return to galaxy
+                  </button>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-brand-purple/25 bg-brand-purple/10 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[.16em] text-brand-purple">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-purple" /> Entered project universe
+                  </span>
+                </div>
+                <motion.div className="mx-auto mt-7 max-w-2xl text-center"
+                  initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }} transition={{ delay: reducedMotion ? 0 : .18, duration: .45 }}>
+                  <p className="font-mono text-[10px] uppercase tracking-[.24em] text-brand-purple">Now exploring</p>
+                  <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-text-main sm:text-4xl">{selectedProject.name}</h3>
+                  <p className="mt-2 text-xs text-text-secondary sm:text-sm">{selectedProject.contextLabel || selectedProject.category}</p>
+                </motion.div>
+                <div className="project-universe-content mt-2">
+                  <ProjectSlide project={selectedProject} index={filteredProjects.findIndex((item) => item.id === selectedProject.id)}
+                    total={filteredProjects.length} reducedMotion={reducedMotion} />
+                </div>
+              </div>
             </motion.div>
           ) : (
             <motion.div key={filter} initial={reducedMotion ? false : { opacity: 0, scale: .97 }}
@@ -254,48 +280,59 @@ export default function Projects() {
               transition={{ duration: reducedMotion ? 0 : .3 }} className="relative mx-auto my-8 max-w-5xl">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3 px-1">
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[.2em] text-brand-purple">Interactive project universe</p>
-                  <p className="mt-1 text-sm text-text-secondary">Choose a world to explore its product, engineering and live links.</p>
+                  <p className="font-mono text-[10px] uppercase tracking-[.2em] text-brand-purple">Project galaxy · {filteredProjects.length} worlds</p>
+                  <p className="mt-1 text-sm text-text-secondary">Every project has its own world. Choose one to enter.</p>
                 </div>
-                <span className="rounded-full border border-border bg-bg-card/60 px-3 py-1.5 font-mono text-[10px] text-text-muted">SELECT A PROJECT NODE</span>
+                <span className="rounded-full border border-border bg-bg-card/60 px-3 py-1.5 font-mono text-[10px] text-text-muted">TAP A PLANET TO EXPLORE</span>
               </div>
 
-              <div className="project-galaxy relative isolate mx-auto h-[430px] overflow-hidden rounded-[2rem] border border-brand-purple/15 bg-[radial-gradient(ellipse_at_50%_48%,rgba(118,97,143,.17),transparent_58%),linear-gradient(145deg,rgba(255,255,255,.025),transparent_55%)] sm:h-[540px]"
-                aria-label="Interactive galaxy of portfolio projects">
+              <div className="project-galaxy project-galaxy-orbit relative isolate mx-auto h-[450px] overflow-hidden rounded-[2rem] border border-brand-purple/15 bg-[radial-gradient(ellipse_at_50%_50%,rgba(118,97,143,.2),transparent_45%),linear-gradient(145deg,rgba(255,255,255,.025),transparent_55%)] sm:h-[590px]"
+                aria-label="Circular project galaxy. Select a project planet to enter its universe.">
                 <div className="project-galaxy-stars pointer-events-none absolute inset-0" aria-hidden="true" />
-                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-purple/10 sm:h-[330px] sm:w-[330px]" />
-                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-brand-purple/15 sm:h-[470px] sm:w-[470px]" />
-                <motion.div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-brand-purple/35 bg-bg-card/80 text-center shadow-[0_0_65px_rgba(118,97,143,.22)] backdrop-blur-xl sm:h-32 sm:w-32"
-                  animate={reducedMotion ? undefined : { boxShadow: ['0 0 35px rgba(118,97,143,.12)', '0 0 70px rgba(118,97,143,.28)', '0 0 35px rgba(118,97,143,.12)'] }}
+                <motion.div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-purple/10 sm:h-[440px] sm:w-[440px]"
+                  animate={reducedMotion ? undefined : { rotate: 360 }} transition={{ duration: 90, repeat: Infinity, ease: 'linear' }} />
+                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[190px] w-[190px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-brand-purple/20 sm:h-[310px] sm:w-[310px]" />
+                <motion.div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-brand-purple/35 bg-bg-card/85 text-center shadow-[0_0_65px_rgba(118,97,143,.24)] backdrop-blur-xl sm:h-36 sm:w-36"
+                  animate={reducedMotion ? undefined : { boxShadow: ['0 0 35px rgba(118,97,143,.12)', '0 0 80px rgba(118,97,143,.3)', '0 0 35px rgba(118,97,143,.12)'] }}
                   transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
-                  <span><span className="block font-mono text-[9px] tracking-[.2em] text-brand-purple">SUJI'S</span><span className="mt-1 block text-sm font-extrabold tracking-tight text-text-main sm:text-base">UNIVERSE</span><span className="mt-1 block text-[8px] text-text-muted">BUILD · EXPLORE</span></span>
+                  <span><span className="block font-mono text-[9px] tracking-[.2em] text-brand-purple">SUJI'S</span><span className="mt-1 block text-sm font-extrabold tracking-tight text-text-main sm:text-lg">UNIVERSE</span><span className="mt-1 block text-[8px] text-text-muted">5 WORLDS · ONE MIND</span></span>
                 </motion.div>
 
                 {filteredProjects.map((project, index) => {
                   const angle = (360 / filteredProjects.length) * index - 90;
+                  const orbStyles = [
+                    'from-violet-300/80 via-purple-500/70 to-indigo-950',
+                    'from-cyan-200/80 via-sky-500/70 to-blue-950',
+                    'from-fuchsia-200/80 via-pink-500/65 to-purple-950',
+                    'from-amber-200/80 via-orange-500/65 to-rose-950',
+                    'from-emerald-200/80 via-teal-500/65 to-cyan-950',
+                  ];
                   return (
-                    <div key={project.id} className="absolute left-1/2 top-1/2 z-20"
-                      style={{ transform: `rotate(${angle}deg) translateY(-clamp(118px, 28vw, 205px)) rotate(${-angle}deg)` }}>
+                    <div key={project.id} className="project-galaxy-position absolute left-1/2 top-1/2 z-20"
+                      style={{ transform: `rotate(${angle}deg) translateY(calc(-1 * var(--galaxy-radius))) rotate(${-angle}deg)` }}>
                       <motion.button type="button" onClick={() => setSelectedProjectId(project.id)}
-                        whileHover={reducedMotion ? undefined : { scale: 1.1, y: -5 }}
-                        whileTap={{ scale: .96 }}
-                        aria-label={`Explore ${project.name}`}
-                        className="project-galaxy-node -translate-x-1/2 -translate-y-1/2 flex w-[104px] flex-col items-center gap-2 rounded-2xl border border-brand-purple/25 bg-bg-card/85 px-2 py-3 text-center shadow-[0_12px_35px_rgba(0,0,0,.18)] backdrop-blur-xl transition-colors hover:border-brand-purple/70 hover:bg-bg-card sm:w-[136px] sm:px-3 sm:py-4">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-purple/30 bg-brand-purple/10 font-mono text-xs font-bold text-brand-purple sm:h-11 sm:w-11">{project.number}</span>
-                        <span className="text-[11px] font-bold leading-tight text-text-main sm:text-sm">{project.name}</span>
-                        <span className="max-w-full truncate text-[8px] text-text-muted sm:text-[9px]">{project.category}</span>
-                        <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-brand-purple">Explore <ArrowUpRight size={10} /></span>
+                        whileHover={reducedMotion ? undefined : { scale: 1.1, y: -7, rotateY: 12, rotateX: -8 }}
+                        whileTap={{ scale: .94 }}
+                        aria-label={`Enter the ${project.name} project universe`}
+                        className="group flex w-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-purple sm:w-[116px]">
+                        <span className="project-galaxy-planet relative flex h-[68px] w-[68px] items-center justify-center rounded-full border border-white/35 bg-gradient-to-br ${orbStyles[index % orbStyles.length]} shadow-[inset_-12px_-12px_22px_rgba(0,0,0,.42),0_0_25px_rgba(139,92,246,.22)] sm:h-[86px] sm:w-[86px]">
+                          <span className="absolute inset-[5px] rounded-full border border-white/25" />
+                          <span className="absolute -inset-2 rounded-full border border-brand-purple/25 opacity-0 transition duration-300 group-hover:scale-110 group-hover:opacity-100" />
+                          <span className="relative font-mono text-sm font-black text-white drop-shadow-md sm:text-base">{project.number}</span>
+                        </span>
+                        <span className="max-w-full rounded-full border border-border/70 bg-bg-card/85 px-2.5 py-1 text-[9px] font-bold leading-tight text-text-main shadow-lg backdrop-blur-md sm:text-[11px]">{project.name}</span>
+                        <span className="text-[8px] font-semibold uppercase tracking-[.12em] text-brand-purple opacity-90">Enter world ↗</span>
                       </motion.button>
                     </div>
                   );
                 })}
               </div>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] text-text-muted sm:text-xs">
-                <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-brand-purple" /> Select any project node</span>
+                <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-brand-purple" /> {filteredProjects.length} planets · circular orbit</span>
                 <span>Touch-friendly · Keyboard accessible</span>
                 <span>Reduced-motion supported</span>
               </div>
-              <div className="sr-only" aria-live="polite">{filteredProjects.length} projects available to explore.</div>
+              <div className="sr-only" aria-live="polite">{filteredProjects.length} projects arranged around a circular orbit. Select one to enter its universe.</div>
             </motion.div>
           )}
         </AnimatePresence>
