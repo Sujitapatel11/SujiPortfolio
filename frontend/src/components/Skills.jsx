@@ -137,7 +137,7 @@ export default function Skills() {
                       zIndex: 10 - Math.abs(offset),
                     }}
                     transition={{ type: 'spring', stiffness: 230, damping: 25, mass: 0.8 }}
-                    className={'skill-tilt-card interactive-depth-card absolute left-1/2 top-1/2 flex h-[310px] w-[220px] flex-col items-center rounded-3xl border p-5 text-center backdrop-blur-xl sm:h-[350px] sm:w-[260px] sm:p-6 ' + (
+                    className={'absolute left-1/2 top-1/2 flex h-[310px] w-[220px] flex-col items-center rounded-3xl border p-5 text-center backdrop-blur-xl sm:h-[350px] sm:w-[260px] sm:p-6 ' + (
                       isActive
                         ? 'border-brand-purple/70 bg-bg-card shadow-[0_0_35px_rgba(118,97,143,0.16),0_0_12px_rgba(118,97,143,0.10)]'
                         : 'border-border bg-bg-card/85 shadow-xl'
@@ -155,8 +155,6 @@ export default function Skills() {
                       inner.style.setProperty('--skill-tilt-y', ((x - 0.5) * 15) + 'deg');
                       inner.style.setProperty('--skill-pointer-x', (x * 100) + '%');
                       inner.style.setProperty('--skill-pointer-y', (y * 100) + '%');
-                      event.currentTarget.style.setProperty('--card-pointer-x', (x * 100) + '%');
-                      event.currentTarget.style.setProperty('--card-pointer-y', (y * 100) + '%');
                     }}
                     onPointerLeave={(event) => {
                       const inner = event.currentTarget.querySelector('.skill-depth-inner');
@@ -180,7 +178,7 @@ export default function Skills() {
                       </div>
 
                       <div
-                        className="skill-icon-pedestal mb-4 flex h-20 w-20 items-center justify-center rounded-2xl border border-border bg-bg-secondary/90 sm:h-24 sm:w-24"
+                        className="mb-4 flex h-20 w-20 items-center justify-center rounded-2xl border border-border bg-bg-secondary/90 sm:h-24 sm:w-24"
                         style={{ boxShadow: isActive ? '0 0 28px ' + skill.brandColor + '35' : 'none' }}
                       >
                         <Icon size={isActive ? 52 : 44} style={{ color: skill.brandColor }} aria-hidden="true" />
