@@ -103,7 +103,7 @@ export default function Hero() {
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.42}
             className="hero-reference-portrait mt-3 w-full max-w-[560px]">
             <div className="puzzle-portrait" role="img" aria-label="Sujita Patel portrait assembling from puzzle pieces">
-              <img className="sr-only" src="/assets/suji-portrait.jpg" alt="Portrait of Sujita Patel" />
+              <img className="sr-only" src="/assets/suji-portrait-transparent.webp" alt="Portrait of Sujita Patel" />
               <div className="puzzle-portrait-grid" aria-hidden="true">
                 {Array.from({ length: 16 }, (_, index) => {
                   const row = Math.floor(index / 4);
