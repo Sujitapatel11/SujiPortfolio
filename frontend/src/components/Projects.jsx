@@ -9,6 +9,8 @@ import HabitFlowPreview from './previews/HabitFlowPreview';
 import UrmiNexusPreview from './previews/UrmiNexusPreview';
 import SujiPortfolioPreview from './previews/SujiPortfolioPreview';
 import LiveFramePreview from './previews/LiveFramePreview';
+import ProjectGalaxy3D from './ProjectGalaxy3D';
+import './ProjectGalaxy3D.css';
 
 const previews = {
   soulcare: SoulCarePreview,
@@ -260,36 +262,7 @@ export default function Projects() {
                 <span className="rounded-full border border-border bg-bg-card/60 px-3 py-1.5 font-mono text-[10px] text-text-muted">SELECT A PROJECT NODE</span>
               </div>
 
-              <div className="project-galaxy relative isolate mx-auto h-[430px] overflow-hidden rounded-[2rem] border border-brand-purple/15 bg-[radial-gradient(ellipse_at_50%_48%,rgba(118,97,143,.17),transparent_58%),linear-gradient(145deg,rgba(255,255,255,.025),transparent_55%)] sm:h-[540px]"
-                aria-label="Interactive galaxy of portfolio projects">
-                <div className="project-galaxy-stars pointer-events-none absolute inset-0" aria-hidden="true" />
-                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-purple/10 sm:h-[330px] sm:w-[330px]" />
-                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-brand-purple/15 sm:h-[470px] sm:w-[470px]" />
-                <motion.div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-brand-purple/35 bg-bg-card/80 text-center shadow-[0_0_65px_rgba(118,97,143,.22)] backdrop-blur-xl sm:h-32 sm:w-32"
-                  animate={reducedMotion ? undefined : { boxShadow: ['0 0 35px rgba(118,97,143,.12)', '0 0 70px rgba(118,97,143,.28)', '0 0 35px rgba(118,97,143,.12)'] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
-                  <span><span className="block font-mono text-[9px] tracking-[.2em] text-brand-purple">SUJI'S</span><span className="mt-1 block text-sm font-extrabold tracking-tight text-text-main sm:text-base">UNIVERSE</span><span className="mt-1 block text-[8px] text-text-muted">BUILD · EXPLORE</span></span>
-                </motion.div>
-
-                {filteredProjects.map((project, index) => {
-                  const angle = (360 / filteredProjects.length) * index - 90;
-                  return (
-                    <div key={project.id} className="absolute left-1/2 top-1/2 z-20"
-                      style={{ transform: `rotate(${angle}deg) translateY(-clamp(118px, 28vw, 205px)) rotate(${-angle}deg)` }}>
-                      <motion.button type="button" onClick={() => setSelectedProjectId(project.id)}
-                        whileHover={reducedMotion ? undefined : { scale: 1.1, y: -5 }}
-                        whileTap={{ scale: .96 }}
-                        aria-label={`Explore ${project.name}`}
-                        className="project-galaxy-node -translate-x-1/2 -translate-y-1/2 flex w-[104px] flex-col items-center gap-2 rounded-2xl border border-brand-purple/25 bg-bg-card/85 px-2 py-3 text-center shadow-[0_12px_35px_rgba(0,0,0,.18)] backdrop-blur-xl transition-colors hover:border-brand-purple/70 hover:bg-bg-card sm:w-[136px] sm:px-3 sm:py-4">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-purple/30 bg-brand-purple/10 font-mono text-xs font-bold text-brand-purple sm:h-11 sm:w-11">{project.number}</span>
-                        <span className="text-[11px] font-bold leading-tight text-text-main sm:text-sm">{project.name}</span>
-                        <span className="max-w-full truncate text-[8px] text-text-muted sm:text-[9px]">{project.category}</span>
-                        <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-brand-purple">Explore <ArrowUpRight size={10} /></span>
-                      </motion.button>
-                    </div>
-                  );
-                })}
-              </div>
+              <ProjectGalaxy3D projects={filteredProjects} onSelect={setSelectedProjectId} reducedMotion={reducedMotion} />
               <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] text-text-muted sm:text-xs">
                 <span className="inline-flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-brand-purple" /> Select any project node</span>
                 <span>Touch-friendly · Keyboard accessible</span>
