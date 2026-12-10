@@ -983,3 +983,68 @@ button {
 @media (prefers-reduced-motion: reduce) {
   #home .portrait-reveal-colour { transition: none; }
 }
+
+ 
+/* Real spiral-bound role page turn — only the existing Hero role card. */
+#home .hero-role-paper {
+  position: relative;
+  display: block;
+  min-height: clamp(5.8rem, 14vw, 8.2rem);
+  padding: 1rem 1.4rem 1.35rem;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+#home .hero-role-page {
+  position: absolute;
+  inset: .4rem .75rem 1.05rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: .35rem .5rem;
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: .35rem;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 22%),
+    linear-gradient(180deg, #fffefa 0%, #f0eee8 100%);
+  box-shadow: 0 2px 5px rgba(34, 26, 18, .12), inset 0 1px rgba(255,255,255,.9);
+  will-change: transform, opacity;
+}
+#home .hero-role-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid rgba(20,18,16,.08);
+  border-radius: inherit;
+  background: linear-gradient(180deg, #e8e4dc, #f8f6f0);
+  transform: translateZ(-1px) rotateX(180deg);
+  backface-visibility: hidden;
+}
+#home .hero-role-page-title {
+  display: block;
+  width: 100%;
+  color: #171514;
+  font-size: clamp(1.5rem, 5.2vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#home .hero-role-counter {
+  z-index: 4;
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  #home .hero-role-paper { padding-inline: .8rem; }
+  #home .hero-role-page { inset-inline: .45rem; }
+  #home .hero-role-page-title { font-size: clamp(1.4rem, 7vw, 2.35rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .hero-role-page { will-change: auto; }
+}

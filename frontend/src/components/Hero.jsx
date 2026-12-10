@@ -19,12 +19,12 @@ export default function Hero() {
   const pullDragRef = useRef(null);
 
   useEffect(() => {
-    if (personalInfo.roles.length < 2) return undefined;
+    if (reduceMotion || personalInfo.roles.length < 2) return undefined;
     const timer = window.setInterval(() => {
       setActiveRoleIndex((index) => (index + 1) % personalInfo.roles.length);
-    }, 3000);
+    }, 3600);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <section id="home" className="portfolio-section relative min-h-[92vh] overflow-hidden pt-28 pb-16">
@@ -54,12 +54,17 @@ export default function Hero() {
             </div>
             <div className="hero-role-paper">
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={personalInfo.roles[activeRoleIndex]} className="hero-role-title"
-                  initial={reduceMotion ? false : { opacity: 0, y: 10, rotateX: -6 }}
-                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -8, rotateX: 5 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.36 }}>
-                  {personalInfo.roles[activeRoleIndex]}
+                <motion.div
+                  key={personalInfo.roles[activeRoleIndex]}
+                  className="hero-role-page"
+                  aria-live="polite"
+                  aria-atomic="true"
+                  initial={reduceMotion ? false : { opacity: 0, rotateX: 82, y: 5 }}
+                  animate={{ opacity: 1, rotateX: 0, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, rotateX: -88, y: -3 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.72, ease: [0.22, 0.72, 0.18, 1] }}
+                >
+                  <span className="hero-role-page-title">{personalInfo.roles[activeRoleIndex]}</span>
                 </motion.div>
               </AnimatePresence>
               <span className="hero-role-counter">
