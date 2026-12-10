@@ -295,7 +295,7 @@ export default function Projects() {
                 <motion.div className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-brand-purple/35 bg-bg-card/85 text-center shadow-[0_0_65px_rgba(118,97,143,.24)] backdrop-blur-xl sm:h-36 sm:w-36"
                   animate={reducedMotion ? undefined : { boxShadow: ['0 0 35px rgba(118,97,143,.12)', '0 0 80px rgba(118,97,143,.3)', '0 0 35px rgba(118,97,143,.12)'] }}
                   transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
-                  <span><span className="block font-mono text-[9px] tracking-[.2em] text-brand-purple">SUJI'S</span><span className="mt-1 block text-sm font-extrabold tracking-tight text-text-main sm:text-lg">UNIVERSE</span><span className="mt-1 block text-[8px] text-text-muted">5 WORLDS · ONE MIND</span></span>
+                  <span><span className="block font-mono text-[9px] tracking-[.2em] text-brand-purple">SUJI'S</span><span className="mt-1 block text-sm font-extrabold tracking-tight text-text-main sm:text-lg">UNIVERSE</span><span className="mt-1 block text-[8px] text-text-muted">{filteredProjects.length} WORLDS · ONE MIND</span></span>
                 </motion.div>
 
                 {filteredProjects.map((project, index) => {
@@ -315,7 +315,7 @@ export default function Projects() {
                         whileTap={{ scale: .94 }}
                         aria-label={`Enter the ${project.name} project universe`}
                         className="group flex w-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-purple sm:w-[116px]">
-                        <span className="project-galaxy-planet relative flex h-[68px] w-[68px] items-center justify-center rounded-full border border-white/35 bg-gradient-to-br ${orbStyles[index % orbStyles.length]} shadow-[inset_-12px_-12px_22px_rgba(0,0,0,.42),0_0_25px_rgba(139,92,246,.22)] sm:h-[86px] sm:w-[86px]">
+                        <span className={`project-galaxy-planet relative flex h-[68px] w-[68px] items-center justify-center rounded-full border border-white/35 bg-gradient-to-br ${orbStyles[index % orbStyles.length]} shadow-[inset_-12px_-12px_22px_rgba(0,0,0,.42),0_0_25px_rgba(139,92,246,.22)] sm:h-[86px] sm:w-[86px]`}>
                           <span className="absolute inset-[5px] rounded-full border border-white/25" />
                           <span className="absolute -inset-2 rounded-full border border-brand-purple/25 opacity-0 transition duration-300 group-hover:scale-110 group-hover:opacity-100" />
                           <span className="relative font-mono text-sm font-black text-white drop-shadow-md sm:text-base">{project.number}</span>
