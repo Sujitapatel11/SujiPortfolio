@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import './ContactExperience.css';
 import { motion } from 'framer-motion';
 import SectionHeading from './SectionHeading';
 import {
@@ -95,8 +96,9 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="portfolio-section relative overflow-hidden">
-      <div className="site-container relative z-10 max-w-6xl">
+    <section id="contact" className="portfolio-section contact-experience relative overflow-hidden">
+      <div className="contact-scene" aria-hidden="true" />
+      <div className="site-container contact-content relative z-10 max-w-6xl">
         <SectionHeading
           eyebrow="/ Contact & Intake"
           title="Let's Engineer Something"
