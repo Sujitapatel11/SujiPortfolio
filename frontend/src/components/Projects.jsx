@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, Github, Layers, Lock } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, ChevronDown, Github, Layers, Lock, Sparkles } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import { projects } from '../data/portfolio';
 import SoulCarePreview from './previews/SoulCarePreview';
@@ -26,7 +26,7 @@ const filters = [
   { id: 'engineering', label: 'Engineering' },
 ];
 
-function ProjectCard({ project, index, featured = false }) {
+function ProjectSlide({ project, index, total, reducedMotion }) {
   const [expanded, setExpanded] = useState(false);
   const [showLive, setShowLive] = useState(false);
   const Preview = previews[project.id];
@@ -34,169 +34,164 @@ function ProjectCard({ project, index, featured = false }) {
     { title: 'Project notes', status: 'implemented', items: project.features || [] },
   ];
   const statusTone = project.status === 'in-development'
-    ? 'border-amber-500/25 bg-amber-500/10 text-amber-500'
+    ? 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400'
     : project.status === 'live-preview'
-      ? 'border-brand-purple/25 bg-brand-purple/10 text-brand-purple'
-      : 'border-emerald-500/25 bg-emerald-500/10 text-emerald-500';
+      ? 'border-brand-purple/30 bg-brand-purple/10 text-brand-purple'
+      : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400';
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.38, delay: index * 0.06 }}
-      className={`surface-card project-depth-card flex min-w-0 h-full flex-col overflow-hidden ${featured ? 'xl:col-span-3' : 'xl:col-span-2'}`}
+      id={`project-${project.id}`}
+      initial={reducedMotion ? false : { opacity: 0, y: 64, scale: 0.975 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: reducedMotion ? 0 : 0.72, ease: [0.2, 0.75, 0.25, 1] }}
+      className="project-showcase-slide relative flex min-h-[82svh] scroll-mt-24 items-center py-12 sm:py-16 lg:py-20"
     >
-      <div className="flex flex-col gap-3 border-b border-border px-5 py-5 sm:px-6">
-        <div className="flex flex-wrap items-center gap-2">
-          {featured && <span className="rounded-full border border-brand-purple/25 bg-brand-purple/10 px-2.5 py-1 text-[10px] font-semibold text-brand-purple">Featured case study</span>}
-          <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-brand-purple">{project.number}</span>
-          <span className="rounded-full border border-border bg-bg-secondary px-2.5 py-1 text-[10px] font-medium text-text-secondary">{project.category}</span>
-          <span className={`ml-auto rounded-full border px-2.5 py-1 text-[10px] font-semibold ${statusTone}`}>{project.statusLabel || project.status}</span>
-        </div>
-        <div className="flex min-w-0 items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h3 className="text-xl font-bold leading-tight tracking-tight text-text-main sm:text-2xl">{project.name}</h3>
-            <p className="mt-1 text-xs leading-relaxed text-text-muted">{project.contextLabel || 'Independent project'}</p>
-            {project.repositoryName && (
-              <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-secondary px-2 py-1 font-mono text-[10px] text-text-secondary">
-                <Github size={10} /> GitHub repository: {project.repositoryName}
-              </p>
-            )}
+      <div className="pointer-events-none absolute left-[5%] top-[18%] -z-10 h-48 w-48 rounded-full border border-brand-purple/10" />
+      <div className="pointer-events-none absolute bottom-[12%] right-[8%] -z-10 h-32 w-32 rounded-full border border-brand-purple/10" />
+
+      <div className="grid w-full items-center gap-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,.85fr)] lg:gap-14">
+        <motion.div
+          className="project-showcase-visual relative min-w-0"
+          style={{ transformStyle: 'preserve-3d', perspective: 1400 }}
+          whileHover={reducedMotion ? undefined : { y: -5, rotateY: -2, rotateX: 1.2 }}
+          transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+        >
+          <div className="pointer-events-none absolute -inset-5 -z-10 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(118,97,143,0.15),transparent_68%)] blur-2xl" />
+          <div className="project-showcase-frame relative rounded-[1.35rem] border border-white/15 bg-white/[0.035] p-2 shadow-[0_35px_90px_rgba(15,10,25,0.24)] backdrop-blur-[2px] sm:rounded-[1.8rem] sm:p-3">
+            <div className="mb-2 flex items-center justify-between gap-3 px-2 py-1.5">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+                <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+                <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+              </div>
+              <span className="truncate font-mono text-[9px] uppercase tracking-[.16em] text-text-muted sm:text-[10px]">
+                {project.name} / product window
+              </span>
+              <span className="font-mono text-[9px] text-text-muted">{project.number}—{String(total).padStart(2, '0')}</span>
+            </div>
+            <div className="project-showcase-screen overflow-hidden rounded-xl border border-border/70 bg-bg-card shadow-inner sm:rounded-2xl">
+              {showLive ? (
+                <LiveFramePreview url={project.liveDemo} title={project.name} isVisible={showLive} />
+              ) : Preview ? (
+                <Preview isVisible={!showLive} />
+              ) : (
+                <div className="flex min-h-[320px] items-center justify-center p-8 text-center text-sm text-text-muted">
+                  A visual preview is not available for this project yet.
+                </div>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 pt-3">
+              <span className="font-mono text-[9px] uppercase tracking-[.14em] text-text-muted">Interactive project preview</span>
+              <div className="flex items-center gap-2">
+                {project.liveDemo && (
+                  <button type="button" onClick={() => setShowLive((value) => !value)}
+                    aria-pressed={showLive}
+                    className="rounded-full border border-border bg-bg-card/80 px-3 py-1.5 text-[10px] font-semibold text-text-secondary transition hover:border-brand-purple/50 hover:text-text-main">
+                    {showLive ? 'Show overview' : 'Load live view'}
+                  </button>
+                )}
+                <span className="inline-flex items-center gap-1 text-[10px] text-brand-purple"><Sparkles size={11} /> 3D scene</span>
+              </div>
+            </div>
           </div>
-          {project.isPrivateRepo && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-bg-secondary px-2 py-1 text-[10px] text-text-muted">
-              <Lock size={11} /> Private source
-            </span>
+          <div className="pointer-events-none absolute -bottom-5 -right-2 -z-10 h-20 w-3/4 rounded-full bg-brand-purple/10 blur-2xl" />
+        </motion.div>
+
+        <div className="min-w-0">
+          <div className="mb-5 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-xs font-semibold tracking-[.18em] text-brand-purple">PROJECT {project.number}</span>
+            <span className="rounded-full border border-border bg-bg-card/55 px-3 py-1 text-[10px] text-text-secondary">{project.category}</span>
+            <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold ${statusTone}`}>{project.statusLabel || project.status}</span>
+          </div>
+
+          <h3 className="text-3xl font-extrabold leading-[1.04] tracking-tight text-text-main sm:text-4xl lg:text-5xl">
+            {project.name}
+          </h3>
+          <p className="mt-3 text-xs font-medium uppercase tracking-[.1em] text-text-muted">{project.contextLabel || 'Independent project'}</p>
+          {project.repositoryName && (
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-border bg-bg-card/50 px-2 py-1 font-mono text-[10px] text-text-secondary">
+              <Github size={10} /> {project.repositoryName}
+            </p>
           )}
-        </div>
-      </div>
 
-      <div className="border-b border-border bg-bg-secondary/35 p-3 sm:p-4">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-text-muted">
-            {showLive ? 'Live deployment' : 'Product overview'}
-          </span>
-          <div className="inline-flex items-center gap-1 rounded-xl border border-border bg-bg-card p-1 text-[10px]">
-            <button
-              type="button"
-              onClick={() => setShowLive(false)}
-              aria-pressed={!showLive}
-              className={`rounded-lg px-2.5 py-1.5 font-medium transition ${!showLive ? 'bg-brand-violet text-white' : 'text-text-secondary hover:text-text-main'}`}
-            >
-              Overview
-            </button>
-            {project.liveDemo && (
-              <button
-                type="button"
-                onClick={() => setShowLive(true)}
-                aria-pressed={showLive}
-                className={`rounded-lg px-2.5 py-1.5 font-medium transition ${showLive ? 'bg-brand-violet text-white' : 'text-text-secondary hover:text-text-main'}`}
-              >
-                Live view
-              </button>
-            )}
-          </div>
-        </div>
-        <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-bg-card shadow-sm">
-          {showLive ? (
-            <LiveFramePreview url={project.liveDemo} title={project.name} isVisible={showLive} />
-          ) : Preview ? (
-            <Preview isVisible={!showLive} />
-          ) : (
-            <div className="flex min-h-[250px] items-center justify-center p-8 text-center text-sm text-text-muted">
-              Product preview is being prepared.
+          <p className="mt-6 max-w-xl text-sm leading-7 text-text-secondary sm:text-[15px]">{project.description}</p>
+
+          {project.caseStudy && (
+            <div className="mt-5 grid gap-4 border-l-2 border-brand-purple/35 pl-4 sm:grid-cols-2 sm:gap-5">
+              <div>
+                <p className="mb-1.5 font-mono text-[9px] font-semibold uppercase tracking-[.15em] text-brand-purple">Problem</p>
+                <p className="text-xs leading-relaxed text-text-secondary">{project.caseStudy.problem}</p>
+              </div>
+              <div>
+                <p className="mb-1.5 font-mono text-[9px] font-semibold uppercase tracking-[.15em] text-brand-purple">Engineering decision</p>
+                <p className="text-xs leading-relaxed text-text-secondary">{project.caseStudy.decision}</p>
+              </div>
             </div>
           )}
-        </div>
-      </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="text-sm leading-7 text-text-secondary">{project.description}</p>
-
-        {project.caseStudy && (
-          <div className="mt-4 grid gap-3 rounded-xl border border-border bg-bg-secondary/45 p-4 sm:grid-cols-2">
-            <div>
-              <p className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-purple">Engineering problem</p>
-              <p className="text-xs leading-relaxed text-text-secondary">{project.caseStudy.problem}</p>
-            </div>
-            <div>
-              <p className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-purple">Implementation decision</p>
-              <p className="text-xs leading-relaxed text-text-secondary">{project.caseStudy.decision}</p>
-            </div>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {project.tech.map((technology) => (
+              <span key={technology} className="tech-badge rounded-full px-3 py-1.5">{technology}</span>
+            ))}
           </div>
-        )}
 
-        <div className="mt-5 flex flex-wrap gap-2">
-          {project.tech.map((technology) => (
-            <span key={technology} className="tech-badge rounded-full px-3 py-1.5">{technology}</span>
-          ))}
-        </div>
-
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost inline-flex items-center gap-2 px-3.5 py-2 text-xs"
-              title={project.isPrivateRepo ? 'Open repository link (access restricted)' : 'View source on GitHub'}
-            >
-              <Github size={14} />
-              {project.isPrivateRepo ? 'Private repository' : 'Source code'}
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
+            <a href={project.github} target="_blank" rel="noopener noreferrer"
+              className="btn-ghost inline-flex items-center gap-2 px-4 py-2.5 text-xs"
+              title={project.isPrivateRepo ? 'Repository access is restricted' : 'View source on GitHub'}>
+              <Github size={14} /> {project.isPrivateRepo ? 'Private source' : 'View source'}
             </a>
             {project.liveDemo && (
-              <a
-                href={project.liveDemo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary inline-flex items-center gap-2 px-3.5 py-2 text-xs"
-              >
-                Open live site <ArrowUpRight size={13} />
+              <a href={project.liveDemo} target="_blank" rel="noopener noreferrer"
+                className="btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-xs">
+                Visit live project <ArrowUpRight size={14} />
               </a>
             )}
+            {project.isPrivateRepo && <span className="inline-flex items-center gap-1 text-[10px] text-text-muted"><Lock size={11} /> Private repository</span>}
           </div>
-          <button
-            type="button"
-            onClick={() => setExpanded((value) => !value)}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold text-brand-purple transition hover:bg-brand-purple/10"
+
+          <button type="button" onClick={() => setExpanded((value) => !value)}
             aria-expanded={expanded}
-          >
-            {expanded ? 'Hide technical details' : 'Technical details & scope'}
+            className="mt-5 inline-flex items-center gap-2 rounded-lg py-2 text-xs font-semibold text-brand-purple transition hover:text-text-main">
+            {expanded ? 'Hide implementation scope' : 'Explore implementation scope'}
             <ChevronDown size={14} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
           </button>
-        </div>
 
-        <AnimatePresence initial={false}>
-          {expanded && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.22 }}
-              className="overflow-hidden"
-            >
-              <div className="mt-4 space-y-4 border-t border-border pt-4">
-                {featureGroups.map((group) => (
-                  <div key={group.title}>
-                    <p className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-text-muted">
-                      <Layers size={12} className="text-brand-purple" />
-                      {group.title}
-                    </p>
-                    <ul className="space-y-2">
-                      {group.items.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-xs leading-relaxed text-text-secondary">
-                          <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-purple/80" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+          <AnimatePresence initial={false}>
+            {expanded && (
+              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }} transition={{ duration: reducedMotion ? 0 : .24 }}
+                className="overflow-hidden">
+                <div className="mt-2 space-y-4 border-t border-border/70 pt-4">
+                  {featureGroups.map((group) => (
+                    <div key={group.title}>
+                      <p className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-text-muted">
+                        <Layers size={12} className="text-brand-purple" /> {group.title}
+                      </p>
+                      <ul className="space-y-2">
+                        {group.items.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5 text-xs leading-relaxed text-text-secondary">
+                            <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-purple/80" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <div className="mt-6 flex items-center gap-2 font-mono text-[10px] text-text-muted">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <span className="h-px w-12 bg-border" />
+            <span>{String(total).padStart(2, '0')} PROJECTS</span>
+            {index < total - 1 && <span className="ml-auto inline-flex items-center gap-1 text-brand-purple"><ArrowDown size={12} /> Scroll for next</span>}
+          </div>
+        </div>
       </div>
     </motion.article>
   );
@@ -204,51 +199,52 @@ function ProjectCard({ project, index, featured = false }) {
 
 export default function Projects() {
   const [filter, setFilter] = useState('all');
+  const reducedMotion = useReducedMotion();
   const filteredProjects = useMemo(
     () => projects.filter((project) => filter === 'all' || project.group === filter),
     [filter]
   );
 
   return (
-    <section id="projects" className="portfolio-section relative isolate overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_12%,rgba(118,97,143,0.08),transparent_58%)]" />
+    <section id="projects" className="project-showcase-section portfolio-section relative isolate overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_18%_18%,rgba(118,97,143,0.075),transparent_48%),radial-gradient(ellipse_at_84%_72%,rgba(168,149,184,0.065),transparent_44%)]" />
       <div className="site-container">
-        <SectionHeading
-          eyebrow="/ Selected work"
-          title="Products, platforms"
-          accent="& engineering"
-          description="A source-linked view of the products I build. Product scope and implementation status are separated, so planned work is not presented as shipped functionality."
-        />
-
-        <div className="mb-7 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects">
-          {filters.map((item) => {
-            const selected = filter === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setFilter(item.id)}
-                aria-pressed={selected}
-                className={`rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm ${selected ? 'border-brand-purple/45 bg-brand-purple/12 text-text-main' : 'border-border bg-bg-card/70 text-text-secondary hover:border-brand-purple/40 hover:text-text-main'}`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
+        <div className="pt-3">
+          <SectionHeading
+            eyebrow="/ Selected work"
+            title="Built to be explored"
+            accent="& engineered"
+            description="Scroll through selected products, inspect the interactive previews, and explore the engineering decisions behind each build. Scope and release status stay explicit."
+          />
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-6 xl:gap-6">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              featured={project.id === 'soulcare' || project.id === 'urminexus'}
-            />
-          ))}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects">
+            {filters.map((item) => {
+              const selected = filter === item.id;
+              return (
+                <button key={item.id} type="button" onClick={() => setFilter(item.id)}
+                  aria-pressed={selected}
+                  className={`rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm ${selected ? 'border-brand-purple/45 bg-brand-purple/12 text-text-main' : 'border-border bg-bg-card/45 text-text-secondary hover:border-brand-purple/40 hover:text-text-main'}`}>
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+          <span className="font-mono text-[10px] text-text-muted">{filteredProjects.length} / {projects.length} PROJECTS</span>
         </div>
 
-        <div className="mx-auto mt-7 flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-2xl border border-border bg-bg-card/65 px-5 py-4 text-xs text-text-secondary">
+        <AnimatePresence mode="wait">
+          <motion.div key={filter} initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : .2 }}>
+            {filteredProjects.map((project, index) => (
+              <ProjectSlide key={project.id} project={project} index={index}
+                total={filteredProjects.length} reducedMotion={reducedMotion} />
+            ))}
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 border-t border-border/60 py-6 text-[10px] text-text-muted sm:text-xs">
           <span className="font-semibold text-text-main">{projects.length} selected projects</span>
           <span>Repository-backed descriptions</span>
           <span>Implementation status shown explicitly</span>
