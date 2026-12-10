@@ -1084,3 +1084,17 @@ button {
 @media (prefers-reduced-motion: reduce) {
   #home .hero-role-page { will-change: auto; }
 }
+
+
+/* Project Galaxy: lightweight CSS depth, no WebGL scene required. */
+.project-galaxy { isolation: isolate; }
+.project-galaxy-stars {
+  opacity: .52;
+  background-image: radial-gradient(1px 1px at 12% 18%, var(--text-muted) 98%, transparent), radial-gradient(1.5px 1.5px at 78% 22%, var(--accent) 98%, transparent), radial-gradient(1px 1px at 34% 76%, var(--text-muted) 98%, transparent), radial-gradient(1px 1px at 88% 79%, var(--accent) 98%, transparent), radial-gradient(1px 1px at 57% 12%, var(--text-muted) 98%, transparent), radial-gradient(1px 1px at 18% 58%, var(--accent) 98%, transparent);
+  background-size: 230px 210px;
+}
+.project-galaxy-node { transform-style: preserve-3d; transition: border-color .2s ease, box-shadow .2s ease; }
+.project-galaxy-node:hover { box-shadow: 0 16px 42px rgba(118,97,143,.2); }
+@media (prefers-reduced-motion: reduce) {
+  .project-galaxy-node { transition: none; }
+}
