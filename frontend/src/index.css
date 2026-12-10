@@ -1101,7 +1101,7 @@ button {
 
 
 /* Circular project planets and the immersive per-project universe. */
-.project-galaxy-orbit { --galaxy-radius: 132px; }
+.project-galaxy-orbit { --galaxy-radius: clamp(104px, 35vw, 132px); }
 .project-galaxy-position { transform-style: preserve-3d; }
 .project-galaxy-planet {
   transform-style: preserve-3d;
