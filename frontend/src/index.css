@@ -1099,3 +1099,56 @@ button {
   .project-galaxy-node { transition: none; }
 }
 
+
+
+/* Hero portrait: puzzle tiles assemble into a clean photo silhouette.
+   Multiply blending lets the portrait inherit the site's dark surface instead of showing white. */
+#home .puzzle-portrait {
+  position: relative;
+  width: min(100%, 29rem);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  overflow: visible;
+  isolation: isolate;
+  background: transparent;
+}
+#home .puzzle-portrait-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  background: transparent;
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 48%, #000 65%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 78% at 50% 48%, #000 65%, transparent 100%);
+}
+#home .puzzle-portrait-piece {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  background-image: url('/assets/suji-portrait.jpg');
+  background-repeat: no-repeat;
+  background-size: 400% 400%;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: translate3d(var(--piece-x), var(--piece-y), 0) rotate(var(--piece-rotate)) scale(.72);
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,.18));
+  animation: puzzle-portrait-assemble 820ms cubic-bezier(.18,.78,.2,1) forwards;
+  animation-delay: var(--piece-delay);
+}
+@keyframes puzzle-portrait-assemble {
+  0% { opacity: 0; transform: translate3d(var(--piece-x), var(--piece-y), 0) rotate(var(--piece-rotate)) scale(.72); }
+  72% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1.025); }
+  100% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .puzzle-portrait-piece {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+@media (max-width: 639px) {
+  #home .puzzle-portrait { width: min(100%, 22rem); }
+}
