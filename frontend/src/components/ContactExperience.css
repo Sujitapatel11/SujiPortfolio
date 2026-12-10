@@ -1,0 +1,117 @@
+/* Contact section: lightweight cinematic depth, no WebGL dependency. */
+.contact-experience {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(130, 78, 190, .20), transparent 34%),
+    radial-gradient(ellipse at 8% 72%, rgba(83, 48, 139, .15), transparent 35%);
+}
+.contact-experience::before,
+.contact-experience::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(1px);
+}
+.contact-experience::before {
+  width: min(46vw, 620px);
+  aspect-ratio: 1;
+  right: -8%;
+  top: 4%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 68% 63%, rgba(202,165,255,.7) 0 1px, transparent 2px),
+    radial-gradient(circle at 50% 50%, rgba(165,117,220,.30), rgba(83,45,130,.14) 48%, transparent 70%);
+  box-shadow: inset -28px -20px 70px rgba(8,5,18,.55), 0 0 90px rgba(145,91,210,.22);
+  animation: contact-orbit-drift 16s ease-in-out infinite alternate;
+}
+.contact-experience::after {
+  width: min(60vw, 760px);
+  height: 1px;
+  right: -5%;
+  top: 33%;
+  transform: rotate(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(190,145,255,.6), transparent);
+  box-shadow: 0 0 18px rgba(164,113,238,.8);
+}
+.contact-experience .contact-scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.contact-experience .contact-scene::before {
+  content: "";
+  position: absolute;
+  width: 54vw;
+  max-width: 720px;
+  aspect-ratio: 1;
+  right: -12%;
+  top: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(198,163,255,.32);
+  box-shadow: 0 0 32px rgba(149,93,222,.2), inset 0 0 40px rgba(149,93,222,.12);
+  transform: rotateX(68deg) rotateZ(-18deg);
+}
+.contact-experience .contact-scene::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  right: 23%;
+  top: 18%;
+  border-radius: 50%;
+  background: #d7b7ff;
+  box-shadow: 0 0 12px 4px rgba(180,126,255,.7), -190px 100px 0 -2px #b98cff, 140px 160px 0 -2px #c9a4ff, -310px 300px 0 -2px #b98cff;
+}
+.contact-experience .contact-content {
+  position: relative;
+  z-index: 1;
+}
+.contact-experience .contact-content > div:first-child {
+  position: relative;
+}
+.contact-experience .contact-content .interactive-depth-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  background: linear-gradient(145deg, rgba(42,32,54,.82), rgba(22,18,30,.82));
+  border-color: rgba(202,177,226,.32);
+  box-shadow: 0 16px 38px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.12);
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.contact-experience .contact-content .interactive-depth-card:hover {
+  border-color: rgba(194,145,255,.8);
+  box-shadow: 0 22px 46px rgba(77,39,120,.32), inset 0 1px 0 rgba(255,255,255,.2), 0 0 22px rgba(157,104,226,.16);
+}
+.contact-experience .contact-content .surface-card {
+  background: linear-gradient(145deg, rgba(39,29,51,.94), rgba(18,15,25,.94));
+  border: 1px solid rgba(186,145,222,.42);
+  box-shadow: 0 28px 80px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12), 0 0 44px rgba(128,77,181,.12);
+  transform: perspective(1400px) rotateX(1deg);
+  transform-origin: center top;
+}
+.contact-experience .contact-content input,
+.contact-experience .contact-content select,
+.contact-experience .contact-content textarea {
+  background-color: rgba(17,14,23,.72);
+  border-color: rgba(193,166,218,.34);
+}
+.contact-experience .contact-content input:focus,
+.contact-experience .contact-content select:focus,
+.contact-experience .contact-content textarea:focus {
+  box-shadow: 0 0 0 3px rgba(162,112,220,.14), 0 0 18px rgba(162,112,220,.12);
+}
+@keyframes contact-orbit-drift {
+  from { transform: translate3d(0, 0, 0) scale(.98); }
+  to { transform: translate3d(-18px, 14px, 0) scale(1.025); }
+}
+@media (max-width: 640px) {
+  .contact-experience::before { width: 92vw; right: -42%; top: 7%; opacity: .6; }
+  .contact-experience .contact-scene::before { width: 88vw; right: -34%; top: 5%; }
+  .contact-experience .contact-content .surface-card { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-experience::before { animation: none; }
+}
