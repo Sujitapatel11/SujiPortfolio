@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Download, Github, Linkedin } from 'lucide-react';
-import { personalInfo } from '../data/portfolio';
+import { personalInfo, projects } from '../data/portfolio';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -101,32 +101,53 @@ export default function Hero() {
           </motion.div>
 
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.42}
-            className="hero-reference-portrait mt-3 w-full max-w-[560px]">
-            <div className="puzzle-portrait" role="img" aria-label="Sujita Patel portrait assembling from puzzle pieces">
-              <img className="sr-only" src="/assets/suji-portrait-transparent.webp" alt="Portrait of Sujita Patel" />
-              <div className="puzzle-portrait-grid" aria-hidden="true">
-                {Array.from({ length: 16 }, (_, index) => {
-                  const row = Math.floor(index / 4);
-                  const column = index % 4;
-                  const scatterX = ((index * 37) % 7 - 3) * 34;
-                  const scatterY = ((index * 19) % 7 - 3) * 28;
-                  const rotation = ((index * 13) % 9 - 4) * 9;
-                  return (
-                    <span
-                      key={index}
-                      className="puzzle-portrait-piece"
-                      style={{
-                        backgroundPosition: `${column * 100 / 3}% ${row * 100 / 3}%`,
-                        '--piece-x': `${scatterX}px`,
-                        '--piece-y': `${scatterY}px`,
-                        '--piece-rotate': `${rotation}deg`,
-                        '--piece-delay': `${index * 55}ms`,
-                      }}
-                    />
-                  );
-                })}
+            className="hero-universe-stage mt-3 w-full">
+            <div className="hero-universe-orbit hero-universe-orbit-outer" aria-hidden="true" />
+            <div className="hero-universe-orbit hero-universe-orbit-inner" aria-hidden="true" />
+            <div className="hero-universe-core">
+              <div className="hero-reference-portrait w-full">
+                <div className="puzzle-portrait" role="img" aria-label="Sujita Patel portrait assembling from puzzle pieces">
+                  <img className="sr-only" src="/assets/suji-portrait-transparent.webp" alt="Portrait of Sujita Patel" />
+                  <div className="puzzle-portrait-grid" aria-hidden="true">
+                    {Array.from({ length: 16 }, (_, index) => {
+                      const row = Math.floor(index / 4);
+                      const column = index % 4;
+                      const scatterX = ((index * 37) % 7 - 3) * 34;
+                      const scatterY = ((index * 19) % 7 - 3) * 28;
+                      const rotation = ((index * 13) % 9 - 4) * 9;
+                      return (
+                        <span key={index} className="puzzle-portrait-piece"
+                          style={{
+                            backgroundPosition: `${column * 100 / 3}% ${row * 100 / 3}%`,
+                            '--piece-x': `${scatterX}px`,
+                            '--piece-y': `${scatterY}px`,
+                            '--piece-rotate': `${rotation}deg`,
+                            '--piece-delay': `${index * 55}ms`,
+                          }} />
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+              <div className="hero-universe-nameplate">
+                <span>SUJITA PATEL</span>
+                <small>BACKEND · APPLIED AI</small>
               </div>
             </div>
+            <div className="hero-orbit-planets" aria-label="Explore projects">
+              {projects.slice(0, 5).map((project, index) => {
+                const angle = (360 / Math.min(projects.length, 5)) * index;
+                return (
+                  <a key={project.id} href="#projects" className="hero-orbit-planet"
+                    style={{ '--planet-angle': `${angle}deg` }}
+                    aria-label={`Explore ${project.name} project`}>
+                    <span>{project.number || String(index + 1).padStart(2, '0')}</span>
+                    <small>{project.name}</small>
+                  </a>
+                );
+              })}
+            </div>
+            <p className="hero-universe-caption">A PERSONAL UNIVERSE · SELECT A PLANET TO EXPLORE</p>
           </motion.div>
 
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.5}
