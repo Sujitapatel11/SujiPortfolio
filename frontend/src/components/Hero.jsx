@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Download, Github, Linkedin } from 'lucide-react';
-import { personalInfo } from '../data/portfolio';
+import { personalInfo, projects } from '../data/portfolio';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -14,9 +14,6 @@ const fadeUp = {
 export default function Hero() {
   const reduceMotion = useReducedMotion();
   const [activeRoleIndex, setActiveRoleIndex] = useState(0);
-  const [portraitReveal, setPortraitReveal] = useState(0);
-  const portraitFrameRef = useRef(null);
-  const pullDragRef = useRef(null);
 
   useEffect(() => {
     if (reduceMotion || personalInfo.roles.length < 2) return undefined;
@@ -104,73 +101,51 @@ export default function Hero() {
           </motion.div>
 
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.42}
-            className="hero-reference-portrait mt-3 w-full max-w-[560px]">
-            <div ref={portraitFrameRef} className="portrait-reveal-frame relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border-accent bg-bg-secondary shadow-xl">
-              <img src="/assets/suji-portrait.jpg"
-                alt="Sujita Patel portrait in black and white"
-                className="portrait-reveal-image portrait-reveal-base"
-                draggable="false"
-                onError={(event) => {
-                  event.currentTarget.onerror = null;
-                  event.currentTarget.src = '/sujita.png';
-                }} />
-              <img src="/assets/suji-portrait.jpg"
-                alt=""
-                aria-hidden="true"
-                className="portrait-reveal-image portrait-reveal-colour"
-                draggable="false"
-                style={{ clipPath: `inset(0 0 ${100 - portraitReveal * 100}% 0)` }}
-                onError={(event) => {
-                  event.currentTarget.onerror = null;
-                  event.currentTarget.src = '/sujita.png';
-                }} />
-              <div className="portrait-pull-track" style={{ height: `${8 + portraitReveal * 78}%` }} aria-hidden="true" />
-              <button
-                type="button"
-                className="portrait-pull-handle"
-                style={{ top: `${8 + portraitReveal * 78}%` }}
-                aria-label="Pull down to reveal the colour portrait"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={Math.round(portraitReveal * 100)}
-                onPointerDown={(event) => {
-                  event.preventDefault();
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                  pullDragRef.current = { startY: event.clientY, startProgress: portraitReveal };
-                }}
-                onPointerMove={(event) => {
-                  if (!pullDragRef.current || !portraitFrameRef.current) return;
-                  const height = portraitFrameRef.current.getBoundingClientRect().height;
-                  const delta = (event.clientY - pullDragRef.current.startY) / height;
-                  setPortraitReveal(Math.max(0, Math.min(1, pullDragRef.current.startProgress + delta)));
-                }}
-                onPointerUp={() => { pullDragRef.current = null; }}
-                onPointerCancel={() => { pullDragRef.current = null; }}
-                onLostPointerCapture={() => { pullDragRef.current = null; }}
-                onKeyDown={(event) => {
-                  if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
-                    event.preventDefault();
-                    setPortraitReveal((value) => Math.min(1, value + 0.1));
-                  } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
-                    event.preventDefault();
-                    setPortraitReveal((value) => Math.max(0, value - 0.1));
-                  } else if (event.key === 'Home') {
-                    event.preventDefault();
-                    setPortraitReveal(0);
-                  } else if (event.key === 'End' || event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    setPortraitReveal((value) => value >= 0.5 ? 0 : 1);
-                  }
-                }}
-              >
-                <span className="portrait-pull-knob" aria-hidden="true" />
-                <span className="portrait-pull-label">PULL</span>
-                <span className="portrait-pull-arrow" aria-hidden="true">↓</span>
-              </button>
-              <div className="portrait-reveal-hint" aria-live="polite">
-                {portraitReveal >= 0.98 ? 'COLOUR REVEALED' : 'DRAG DOWN TO REVEAL COLOUR'}
+            className="hero-universe-stage mt-3 w-full">
+            <div className="hero-universe-orbit hero-universe-orbit-outer" aria-hidden="true" />
+            <div className="hero-universe-orbit hero-universe-orbit-inner" aria-hidden="true" />
+            <div className="hero-universe-core">
+              <div className="puzzle-portrait" role="img" aria-label="Sujita Patel portrait assembling from puzzle pieces">
+                <img className="sr-only" src="/assets/suji-portrait-transparent.webp" alt="Portrait of Sujita Patel" />
+                <div className="puzzle-portrait-grid" aria-hidden="true">
+                  {Array.from({ length: 16 }, (_, index) => {
+                    const row = Math.floor(index / 4);
+                    const column = index % 4;
+                    const scatterX = ((index * 37) % 7 - 3) * 38;
+                    const scatterY = ((index * 19) % 7 - 3) * 31;
+                    const rotation = ((index * 13) % 9 - 4) * 10;
+                    return (
+                      <span key={index} className="puzzle-portrait-piece"
+                        style={{
+                          backgroundPosition: `${column * 100 / 3}% ${row * 100 / 3}%`,
+                          '--piece-x': `${scatterX}px`,
+                          '--piece-y': `${scatterY}px`,
+                          '--piece-rotate': `${rotation}deg`,
+                          '--piece-delay': `${index * 65}ms`,
+                        }} />
+                    );
+                  })}
+                </div>
+              </div>
+              <div className="hero-universe-nameplate">
+                <span>SUJITA PATEL</span>
+                <small>BACKEND · APPLIED AI</small>
               </div>
             </div>
+            <div className="hero-orbit-planets" aria-label="Explore projects">
+              {projects.slice(0, 5).map((project, index) => {
+                const angle = (360 / Math.min(projects.length, 5)) * index;
+                return (
+                  <a key={project.id} href="#projects" className="hero-orbit-planet"
+                    style={{ '--planet-angle': `${angle}deg` }}
+                    aria-label={`Explore ${project.name} project`}>
+                    <span>{project.number || String(index + 1).padStart(2, '0')}</span>
+                    <small>{project.name}</small>
+                  </a>
+                );
+              })}
+            </div>
+            <p className="hero-universe-caption">A PERSONAL UNIVERSE · SELECT A PLANET TO EXPLORE</p>
           </motion.div>
 
           <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.5}
