@@ -1126,3 +1126,197 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .project-galaxy-planet { transition: none; }
 }
+
+
+/* Holographic solar-system hero */
+.hero-universe-stage {
+  position: relative;
+  width: min(100%, 56rem);
+  min-height: clamp(390px, 58vw, 620px);
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.hero-universe-stage::before {
+  content: "";
+  position: absolute;
+  inset: 8% 5%;
+  z-index: -2;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(118,97,143,.2), rgba(65,45,91,.08) 38%, transparent 72%);
+  filter: blur(18px);
+}
+.hero-universe-orbit {
+  position: absolute;
+  left: 50%; top: 46%;
+  border: 1px solid rgba(188,166,218,.25);
+  border-radius: 50%;
+  transform: translate(-50%,-50%) rotate(-13deg);
+  pointer-events: none;
+}
+.hero-universe-orbit-outer { width: min(94%, 52rem); height: 76%; }
+.hero-universe-orbit-inner { width: min(70%, 38rem); height: 58%; border-style: dashed; opacity: .55; }
+.hero-universe-core {
+  position: relative;
+  z-index: 3;
+  width: min(47%, 19rem);
+  min-width: 180px;
+  padding: 12px;
+  border: 1px solid rgba(208,185,238,.38);
+  border-radius: 1.6rem;
+  background: linear-gradient(145deg,rgba(36,27,51,.56),rgba(18,15,28,.38));
+  box-shadow: 0 0 55px rgba(139,92,246,.18), inset 0 1px rgba(255,255,255,.12);
+  backdrop-filter: blur(16px);
+}
+.hero-universe-core::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  z-index: -1;
+  border: 1px solid rgba(168,145,210,.22);
+  border-radius: 1.9rem;
+  transform: translateZ(-20px);
+}
+#home .puzzle-portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: transparent;
+  isolation: isolate;
+}
+#home .puzzle-portrait-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(4,minmax(0,1fr)) / repeat(4,minmax(0,1fr));
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 80% 84% at 50% 48%,#000 68%,transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 84% at 50% 48%,#000 68%,transparent 100%);
+}
+#home .puzzle-portrait-piece {
+  min-width: 0; min-height: 0;
+  background-image: url('/assets/suji-portrait-transparent.webp');
+  background-repeat: no-repeat;
+  background-size: 400% 400%;
+  opacity: 0;
+  transform: translate3d(var(--piece-x),var(--piece-y),0) rotate(var(--piece-rotate)) scale(.7);
+  filter: drop-shadow(0 7px 9px rgba(0,0,0,.3));
+  animation: suji-puzzle-snap 950ms cubic-bezier(.16,.78,.22,1) forwards;
+  animation-delay: var(--piece-delay);
+}
+@keyframes suji-puzzle-snap {
+  0% { opacity: 0; transform: translate3d(var(--piece-x),var(--piece-y),0) rotate(var(--piece-rotate)) scale(.7); }
+  72% { opacity: 1; transform: translate3d(0,0,12px) rotate(0) scale(1.035); }
+  100% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1); }
+}
+.hero-universe-nameplate {
+  display: flex; flex-direction: column; gap: 3px; align-items: center;
+  padding: .8rem .4rem .35rem; color: var(--text-primary);
+  font: 800 .85rem/1.2 ui-monospace,monospace; letter-spacing: .16em;
+}
+.hero-universe-nameplate small { color: var(--accent); font-size: .55rem; letter-spacing: .18em; }
+.hero-orbit-planets { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.hero-orbit-planet {
+  position: absolute; left: 50%; top: 46%;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  width: 4.7rem; height: 4.7rem; gap: 3px;
+  border: 1px solid rgba(215,195,245,.42); border-radius: 50%;
+  color: #fff; text-decoration: none; pointer-events: auto;
+  background: radial-gradient(circle at 32% 25%,rgba(255,255,255,.75),rgba(151,111,207,.7) 22%,rgba(44,31,70,.96) 72%);
+  box-shadow: inset -10px -9px 18px rgba(0,0,0,.4),0 0 24px rgba(139,92,246,.24);
+  transform: rotate(var(--planet-angle)) translateY(-245px) rotate(calc(-1 * var(--planet-angle))) translate(-50%,-50%);
+  transition: filter .2s ease, box-shadow .2s ease;
+}
+.hero-orbit-planet:nth-child(2) { transform: rotate(var(--planet-angle)) translateY(-185px) rotate(calc(-1 * var(--planet-angle))) translate(-50%,-50%); }
+.hero-orbit-planet:nth-child(3) { transform: rotate(var(--planet-angle)) translateY(-245px) rotate(calc(-1 * var(--planet-angle))) translate(-50%,-50%); }
+.hero-orbit-planet:nth-child(4) { transform: rotate(var(--planet-angle)) translateY(-185px) rotate(calc(-1 * var(--planet-angle))) translate(-50%,-50%); }
+.hero-orbit-planet:nth-child(5) { transform: rotate(var(--planet-angle)) translateY(-245px) rotate(calc(-1 * var(--planet-angle))) translate(-50%,-50%); }
+.hero-orbit-planet:hover { filter: brightness(1.2); box-shadow: 0 0 34px rgba(168,130,240,.55); }
+.hero-orbit-planet span { font: 800 .8rem ui-monospace,monospace; }
+.hero-orbit-planet small { max-width: 4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .48rem; }
+.hero-universe-caption {
+  position: absolute; bottom: 1%; left: 0; right: 0; margin: 0;
+  color: var(--text-muted); text-align: center; font: 600 .55rem ui-monospace,monospace; letter-spacing: .2em;
+}
+
+/* Transparent VS Code-inspired holographic technology console */
+.holo-tech-console {
+  overflow: hidden; border: 1px solid rgba(184,157,220,.38); border-radius: 1.2rem;
+  background: linear-gradient(145deg,rgba(28,22,41,.76),rgba(12,14,27,.62));
+  box-shadow: 0 22px 65px rgba(0,0,0,.22),0 0 45px rgba(118,97,143,.12),inset 0 1px rgba(255,255,255,.09);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+}
+.holo-console-topbar,.holo-console-footer {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  min-height:2.8rem; padding:.55rem 1rem; border-bottom:1px solid rgba(205,190,225,.13);
+  color:#c9bddb; font: .62rem ui-monospace,monospace; letter-spacing:.08em;
+}
+.holo-window-controls { display:flex; gap:6px; }
+.holo-window-controls i { width:8px;height:8px;border-radius:50%;background:#9a7db5;opacity:.8; }
+.holo-window-controls i:nth-child(2) { background:#7799ba; }
+.holo-window-controls i:nth-child(3) { background:#8cb89d; }
+.holo-console-title { display:flex;align-items:center;gap:8px;color:#eee8f6; }
+.holo-console-title span { opacity:.4; }
+.holo-console-status { display:flex;align-items:center;gap:7px;font-size:.54rem;color:#9cc9b1; }
+.holo-console-status span,.holo-readout-dot { width:6px;height:6px;border-radius:50%;background:#7bd6a5;box-shadow:0 0 10px #7bd6a5; }
+.holo-console-workspace { display:grid;grid-template-columns:44px 190px minmax(0,1fr);min-height:440px; }
+.holo-activity-rail { display:flex;flex-direction:column;align-items:center;gap:1.4rem;padding:1.2rem .7rem;border-right:1px solid rgba(205,190,225,.12);color:#81758f; }
+.holo-activity-rail .is-active { color:#d8c3ff; }
+.holo-file-explorer { padding:1rem .65rem;border-right:1px solid rgba(205,190,225,.12);color:#bdb1ce; }
+.holo-pane-label,.holo-folder-label { margin:0 0 .8rem;font: .56rem ui-monospace,monospace;letter-spacing:.12em;color:#a89ab9; }
+.holo-folder-label { margin-bottom:.55rem;color:#e1d8eb;letter-spacing:.04em; }
+.holo-file-item { display:flex;align-items:center;gap:7px;width:100%;padding:.48rem .35rem;border:0;border-radius:5px;background:transparent;color:#bcb1ca;text-align:left;font: .61rem ui-monospace,monospace;cursor:pointer; }
+.holo-file-item:hover,.holo-file-item.is-selected { background:rgba(163,130,210,.14);color:#f1e9ff; }
+.holo-file-glyph { color:#b89ae8; }
+.holo-editor { min-width:0; }
+.holo-editor-tabs { display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.7rem;padding:0 .9rem;border-bottom:1px solid rgba(205,190,225,.12); }
+.holo-editor-tab { display:flex;align-items:center;gap:7px;padding:.75rem .25rem;color:#e6dcf2;font: .61rem ui-monospace,monospace; }
+.holo-editor-tab b { margin-left:8px;color:#8d819b;font-weight:400; }
+.holo-editor-path { color:#81768e;font: .53rem ui-monospace,monospace; }
+.holo-editor-body { padding:1.15rem 1.2rem 1.2rem; }
+.holo-code-gutter { float:left;width:28px;color:#70677e;font: .65rem/1.8 ui-monospace,monospace;user-select:none; }
+.holo-code-intro { overflow:hidden;color:#d6cce2;font: .66rem/1.8 ui-monospace,monospace; }
+.holo-code-indent { padding-left:1.3rem; }
+.holo-code-purple { color:#c5a3f3; }.holo-code-blue { color:#91c9f5; }.holo-code-cyan { color:#8edbd6; }.holo-code-green { color:#a6d6a8; }.holo-code-yellow { color:#e9ce8e; }
+.holo-caret { display:inline-block;width:6px;height:13px;margin-left:5px;vertical-align:middle;background:#c5a3f3;animation:holo-caret-blink 1s steps(2,start) infinite; }
+@keyframes holo-caret-blink { to { visibility:hidden; } }
+.holo-tech-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.55rem;margin-top:1.2rem; }
+.holo-tech-item { display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:7px;padding:.7rem .6rem;border:1px solid rgba(193,171,222,.17);border-radius:9px;background:rgba(255,255,255,.035);color:#eee8f6;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s; }
+.holo-tech-item:hover,.holo-tech-item.is-selected { border-color:rgba(190,157,235,.65);background:rgba(150,112,205,.13);transform:translateY(-2px); }
+.holo-tech-item span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font: .61rem ui-monospace,monospace; }
+.holo-tech-item small { grid-column:2;color:#9f92af;font: .48rem ui-monospace,monospace; }
+.holo-selection-readout { display:flex;align-items:center;gap:9px;margin-top:1rem;padding:.7rem .8rem;border:1px solid rgba(183,155,222,.2);border-radius:8px;background:rgba(255,255,255,.035);color:#c9bddb;font: .58rem ui-monospace,monospace; }
+.holo-selection-readout strong { color:#f2eaff;white-space:nowrap; }
+.holo-selection-readout span:last-child { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.holo-console-footer { min-height:2.3rem;border-top:1px solid rgba(205,190,225,.13);border-bottom:0;color:#9f91af;font-size:.53rem; }
+.holo-console-footer span { display:inline-flex;align-items:center;gap:6px; }
+@media(max-width:760px) {
+  .hero-universe-stage { min-height:420px; }
+  .hero-universe-core { width:48%;min-width:160px; }
+  .hero-orbit-planet { width:3.8rem;height:3.8rem; }
+  .hero-orbit-planet:nth-child(n) { transform: rotate(var(--planet-angle)) translateY(-175px) rotate(calc(-1 * var(--planet-angle))) translate(-50%,-50%); }
+  .holo-console-workspace { grid-template-columns:36px minmax(0,1fr); }
+  .holo-file-explorer { display:none; }
+  .holo-editor-body { padding:.9rem .7rem; }
+  .holo-tech-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .holo-editor-path { display:none; }
+}
+@media(max-width:420px) {
+  .hero-universe-stage { min-height:350px; }
+  .hero-universe-core { width:52%;min-width:145px;padding:8px; }
+  .hero-orbit-planet { width:3.2rem;height:3.2rem; }
+  .hero-orbit-planet:nth-child(n) { transform: rotate(var(--planet-angle)) translateY(-140px) rotate(calc(-1 * var(--planet-angle))) translate(-50%,-50%); }
+  .hero-orbit-planet small { display:none; }
+  .holo-console-topbar { padding-inline:.65rem; }
+  .holo-console-title { font-size:.52rem; }
+  .holo-console-status { font-size:.45rem; }
+  .holo-tech-item { padding:.6rem .45rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #home .puzzle-portrait-piece { opacity:1;transform:none;animation:none; }
+  .holo-caret { animation:none; }
+  .holo-tech-item { transition:none; }
+}
