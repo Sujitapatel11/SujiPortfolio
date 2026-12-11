@@ -1208,3 +1208,11 @@ button {
 @media(max-width:760px){.hero-universe-stage{min-height:420px}.hero-universe-core{width:48%;min-width:160px}.hero-orbit-planet{width:3.8rem;height:3.8rem}.hero-orbit-planet:nth-child(n){transform:rotate(var(--planet-angle)) translateY(-175px) rotate(calc(-1 * var(--planet-angle))) translate(-50%,-50%)}.holo-console-workspace{grid-template-columns:36px minmax(0,1fr)}.holo-file-explorer{display:none}.holo-editor-body{padding:.9rem .7rem}.holo-tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.holo-editor-path{display:none}}
 @media(max-width:420px){.hero-universe-stage{min-height:350px}.hero-universe-core{width:52%;min-width:145px;padding:8px}.hero-orbit-planet{width:3.2rem;height:3.2rem}.hero-orbit-planet:nth-child(n){transform:rotate(var(--planet-angle)) translateY(-140px) rotate(calc(-1 * var(--planet-angle))) translate(-50%,-50%)}.hero-orbit-planet small{display:none}.holo-console-topbar{padding-inline:.65rem}.holo-console-title{font-size:.52rem}.holo-console-status{font-size:.45rem}.holo-tech-item{padding:.6rem .45rem}}
 @media(prefers-reduced-motion:reduce){.holo-caret{animation:none}.holo-tech-item{transition:none}}
+
+
+/* VS Code glass frame around the original interactive skill carousel */
+.skills-vscode-shell{padding:0 1rem 1rem}
+.skills-vscode-shell> .holo-console-topbar{margin:0 -1rem 1.2rem}
+.skills-vscode-shell> .holo-console-footer{margin:1.25rem -1rem -1rem;padding-inline:1rem}
+.skills-vscode-shell #skills{min-width:0}
+@media(max-width:640px){.skills-vscode-shell{padding:0 .55rem .7rem}.skills-vscode-shell>.holo-console-topbar{margin:0 -.55rem 1rem;padding-inline:.65rem}.skills-vscode-shell>.holo-console-footer{margin:1rem -.55rem -.7rem;padding-inline:.65rem;font-size:.45rem}}
