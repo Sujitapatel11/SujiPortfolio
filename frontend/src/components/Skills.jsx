@@ -82,12 +82,6 @@ export default function Skills() {
           description="Explore the languages, frameworks, and tools I use while building projects and growing as an engineer."
         />
 
-        <div className="holo-tech-console skills-vscode-shell">
-          <div className="holo-console-topbar">
-            <div className="holo-window-controls" aria-hidden="true"><i /><i /><i /></div>
-            <div className="holo-console-title"><span>SUJI.PORTFOLIO</span> / <strong>TECH STACK</strong></div>
-            <div className="holo-console-status"><span /> WORKSPACE READY</div>
-          </div>
         <div className="mb-8 flex justify-start">
           <div className="no-scrollbar flex max-w-full gap-2 overflow-x-auto px-1 pb-2">
             {skillCategories.map((category) => {
@@ -237,12 +231,6 @@ export default function Skills() {
             >
               <ArrowRight size={19} />
             </button>
-          </div>
-        </div>
-
-          <div className="holo-console-footer">
-            <span>EXPLORER · TECHNOLOGIES</span>
-            <span>INTERACTIVE 3D VIEW · PRESERVED</span>
           </div>
         </div>
 
